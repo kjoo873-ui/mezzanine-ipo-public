@@ -14,6 +14,11 @@ def export(dest):
     subprocess.run(['node', 'scripts/build-site.mjs'], cwd=ROOT, check=True)
     dest.mkdir()
     shutil.copytree(ROOT / 'dist', dest / 'site')
+    from stage_data import public_ipo_history
+    history = ROOT / 'site/data/ipo_history.json'
+    if history.exists():
+        clean = public_ipo_history(json.loads(history.read_text()))
+        (dest / 'site/data/ipo_history.json').write_text(json.dumps(clean, ensure_ascii=False, sort_keys=True, indent=1))
     for path in subprocess.check_output(['git','ls-files','-z'],cwd=ROOT).decode().split('\0'):
         if not path:
             continue
@@ -24,7 +29,7 @@ def export(dest):
             (dest / p.parent).mkdir(parents=True, exist_ok=True)
             shutil.copyfile(ROOT / p, dest / p)
     (dest / 'PUBLIC_ONLY').write_text('기관 표시명만 저장하는 공개본입니다.\n')
-    (dest / '.gitignore').write_text('__pycache__/\n.env*\n.dev.vars*\n/dist/\n/.wrangler/\n/state/*\n!/state/telegram_sent.json\n/site/data/evidence/\n/site/data/ipo_history.json\n')
+    (dest / '.gitignore').write_text('__pycache__/\n.env*\n.dev.vars*\n/dist/\n/.wrangler/\n/state/*\n!/state/telegram_sent.json\n/site/data/evidence/\n')
     (dest / 'README.md').write_text("""# 딜스코프 공개본
 
 개인 분류, 미분류 인수자, 원문 표, 원본 수집 이력을 제외한 별도 사본입니다.

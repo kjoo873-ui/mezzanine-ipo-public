@@ -1,4 +1,5 @@
 """Prepare collector commits. Only an explicitly private original may store raw rows."""
+import json
 import os
 from pathlib import Path
 import shutil
@@ -7,6 +8,21 @@ import subprocess
 ROOT = Path(__file__).resolve().parents[1]
 DATASETS = ('deals', 'investors', 'monthly', 'status', 'ipo', 'ipo_firstday',
             'issues', 'lockups', 'news', 'prices')
+
+
+def public_ipo_history(history):
+    """Keep the public IPO series needed for monthly totals and lockups."""
+    fields = ('date', 'name', 'spac', 'band_low', 'band_high', 'final_price',
+              'amount_mil', 'inst_ratio', 'lockup_pct', 'offer', 'price', 'open',
+              'vs_offer_pct', 'open_vs_offer_pct', 'first_close', 'seen_at')
+    result = {}
+    for group in ('forecasts', 'listings'):
+        result[group] = {}
+        for row in history.get(group, {}).values():
+            if not isinstance(row.get('name'), str) or not row['name']:
+                raise ValueError('IPO 종목명 누락')
+            result[group][row['name']] = {k: row[k] for k in fields if k in row}
+    return result
 
 
 def stage():
@@ -24,6 +40,11 @@ def stage():
             dest = Path('site/data') / (key + '.json')
             shutil.copyfile(Path('dist/data') / dest.name, dest)
             paths.append(str(dest))
+        history = Path('site/data/ipo_history.json')
+        if history.exists():
+            clean = public_ipo_history(json.loads(history.read_text()))
+            history.write_text(json.dumps(clean, ensure_ascii=False, sort_keys=True, indent=1))
+            paths.append(str(history))
         # Telegram deduplication keys contain event dates, issuer names and filing IDs.
         if Path('state/telegram_sent.json').is_file():
             paths.append('state/telegram_sent.json')

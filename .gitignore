@@ -6,4 +6,3 @@ __pycache__/
 /state/*
 !/state/telegram_sent.json
 /site/data/evidence/
-/site/data/ipo_history.json
