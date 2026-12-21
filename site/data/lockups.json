@@ -332,5 +332,44 @@
     "release_date": "2027-01-06"
    }
   ]
+ },
+ "엠디에스코리아": {
+  "rcept_no": "20261217000189",
+  "listing_date": "2026-12-23",
+  "source": "증권발행실적보고서 기간별 배정",
+  "rows": [
+   {
+    "period": "6개월",
+    "shares": 80680,
+    "release_date": "2027-06-23"
+   },
+   {
+    "period": "3개월",
+    "shares": 1550,
+    "release_date": "2027-03-23"
+   },
+   {
+    "period": "15일",
+    "shares": 20905,
+    "release_date": "2027-01-07"
+   }
+  ]
+ },
+ "제논": {
+  "rcept_no": "20261217000319",
+  "listing_date": "2026-12-24",
+  "source": "증권발행실적보고서 기간별 배정",
+  "rows": [
+   {
+    "period": "3개월",
+    "shares": 1000,
+    "release_date": "2027-03-24"
+   },
+   {
+    "period": "15일",
+    "shares": 1000,
+    "release_date": "2027-01-08"
+   }
+  ]
  }
 }

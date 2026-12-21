@@ -14,5 +14,13 @@
   "close": 1872,
   "open_vs_offer_pct": 20.0,
   "close_vs_offer_pct": -6.4
+ },
+ "다비오": {
+  "date": "2026-12-18",
+  "offer": 10000.0,
+  "open": 15130,
+  "close": 28000,
+  "open_vs_offer_pct": 51.3,
+  "close_vs_offer_pct": 180.0
  }
 }
