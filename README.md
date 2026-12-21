@@ -12,3 +12,8 @@
 - 원문을 재조회하려면 과거 데이터 백필의 refresh와 docs=1을 사용합니다.
 - 배포 시 node scripts/build-site.mjs로 만든 dist만 사용합니다. 로컬 수집 직후 원본 폴더를 직접 올리지 마세요.
 - 기존 Cloudflare Workers 연결은 자동 이전되지 않습니다.
+
+## 운영 배포
+
+이 저장소의 main 브랜치에서 기존 Cloudflare Worker `mezzanine-ipo-site`로 배포합니다. 저장소 이름과 Worker 이름이 다르므로 wrangler.jsonc의 name은 유지합니다.
+평일 한국 시간 08시와 18시에 수집을 예약하며, 변경분이 main에 게시되면 Cloudflare 빌드가 시작됩니다. 배포 후 /data/status.json의 last_success를 확인합니다.
