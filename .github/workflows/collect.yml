@@ -56,6 +56,7 @@ jobs:
       - name: 배포 전 데이터 검사
         run: node scripts/build-site.mjs
       - name: 텔레그램 브리핑 (Secrets에 토큰이 있을 때만, 중복 발송 방지)
+        if: github.event_name == 'schedule'
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
