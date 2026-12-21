@@ -1,0 +1,18 @@
+{
+ "엔키화이트햇": {
+  "date": "2026-12-11",
+  "offer": 16500.0,
+  "open": 40150,
+  "close": 56000,
+  "open_vs_offer_pct": 143.3,
+  "close_vs_offer_pct": 239.4
+ },
+ "신영스팩12호": {
+  "date": "2026-12-03",
+  "offer": 2000.0,
+  "open": 2400,
+  "close": 1872,
+  "open_vs_offer_pct": 20.0,
+  "close_vs_offer_pct": -6.4
+ }
+}

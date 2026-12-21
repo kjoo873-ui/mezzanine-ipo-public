@@ -1,0 +1,242 @@
+:root{--bg:light-dark(#f5f7fa,#101318);--acc:light-dark(#2168f5,#73aaff);--wash:light-dark(#eff5ff,#192b48)}
+body{letter-spacing:-.035em;font-variant-numeric:tabular-nums}
+.nav{background:var(--card);z-index:10}
+.navin,.wrap:has(#v-home:not([hidden])){max-width:1200px}
+.navin{min-height:72px;gap:32px}
+.brand{display:flex;align-items:center;gap:9px;font-size:21px;letter-spacing:-.06em;font-weight:800;color:var(--ink);text-decoration:none}
+.tabs a[aria-current=page]{color:var(--acc);background:var(--wash)}
+.tabs a:hover,.board a:hover{color:var(--acc)}
+.gs{max-width:318px}
+.gs input{padding:11px 15px 11px 40px;border-radius:14px}
+.gs:before{content:'';position:absolute;border:2px solid var(--mute);border-radius:50%;width:11px;height:11px;left:15px;top:13px;pointer-events:none}
+.gs:after{content:'';position:absolute;background:var(--mute);width:7px;height:2px;transform:rotate(45deg);left:26px;top:27px;pointer-events:none}
+.wrap{padding-top:30px}
+.dashTitle,.chartFoot{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.dashTitle{margin:0 3px 20px}
+.dashTitle h1{font-size:27px;margin:0;letter-spacing:-.05em}
+#lede,.chartFoot{color:var(--mute);font-size:13px}
+#lede:before{content:'';display:inline-block;width:7px;height:7px;background:#19bd92;border-radius:50%;margin-right:7px}
+.board{display:grid;grid-template-columns:1.84fr 1fr;gap:18px;margin-bottom:18px}
+#v-home .band{border:1px solid var(--rule);box-shadow:0 2px 6px #243f6204}
+.board .band{padding:24px 26px;margin:0}
+.board h2{margin:0;font-size:20px;letter-spacing:-.04em}
+.board a{text-decoration:none;color:var(--ink)}
+.board .ctl a,.chartFoot a{color:var(--mute);font-size:14px;font-weight:500}
+.board button{border:none;cursor:pointer;color:var(--mute);font:inherit;font-size:13px;font-weight:600;background:none;letter-spacing:inherit}
+.switcher{display:flex;gap:2px;padding:3px;background:var(--bg);border-radius:11px;width:max-content}
+.switcher button{padding:5px 12px;border-radius:8px}
+.switcher button[aria-pressed=true]{color:var(--ink);background:var(--card);box-shadow:0 1px 5px #1d35551a}
+#metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin:20px -5px 30px}
+#metrics button{text-align:left;padding:12px;border-radius:14px;font-size:14px}
+#metrics strong{display:block;color:var(--ink);font-size:clamp(18px,1.8vw,25px);letter-spacing:-.055em;margin:2px 0}
+#metrics small{font-weight:500;color:var(--mute);font-size:12px}
+#metrics button:hover{background:var(--bg)}
+#metrics button[aria-pressed=true]{background:var(--wash);color:var(--acc)}
+#metrics button[aria-pressed=true] strong{color:var(--acc)}
+#trend{position:relative;margin:0 0 42px 57px;height:182px;color:var(--mute);font-size:12px}
+.scale,.bars{position:absolute;inset:0;display:flex;justify-content:space-between}
+.scale{flex-direction:column}
+.scale span{height:0;border-top:1px dashed var(--rule);text-indent:-56px;line-height:0}
+.bars button{flex:1;position:relative;padding:0;font-size:12px;font-weight:500}
+.bars i{position:absolute;bottom:0;left:20%;width:60%;height:var(--height);background:light-dark(#accdff,#365684);border-radius:6px 6px 2px 2px}
+.bars button:last-child i,.bars button:hover i,.bars button:focus i{background:linear-gradient(#539cff,#2168f5)}
+.bars span{position:absolute;top:calc(100% + 8px);left:50%;transform:translateX(-50%);white-space:nowrap}
+.chartFoot{padding-top:14px;border-top:1px solid var(--rule)}
+#eventFilter{margin:20px 0 10px}
+.entry,.leader,.filing{display:grid;gap:12px;align-items:center;font-size:15px;min-height:54px}
+.entry{grid-template-columns:45px 1fr auto;min-height:70px}
+.entry small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13px;color:var(--mute)}
+.entry time{color:var(--acc);font-size:14px;font-weight:600}
+.entry+.entry,.leader+.leader,.filing+.filing{border-top:1px solid var(--rule)}
+.filing{grid-template-columns:52px 1.6fr 1fr 1fr auto}
+.filing time,.filing>span:not(.tag){color:var(--mute);font-size:14px}
+.filing strong{text-align:right;margin-right:8px}
+#filings{margin-top:15px}
+.leader{grid-template-columns:24px 1fr auto}
+.leader em{color:var(--acc);font-style:normal;font-weight:700}
+.status{justify-content:center;margin:16px auto;padding:12px}
+.glance{margin-bottom:18px;gap:18px}
+@media(max-width:1000px){
+.board{grid-template-columns:1fr 1fr}
+.overview,.feed{grid-column:1/-1}
+.leaders{grid-column:2;grid-row:2}
+.navin{gap:10px}
+#metrics strong{font-size:22px}
+}
+@media(max-width:800px){
+.navin{padding-top:12px}
+.tabs{order:3;width:100%;justify-content:space-around;padding-bottom:6px}
+.tabs a{font-size:14px;padding:7px 10px;min-height:36px}
+.gs{min-width:0}
+.brand{font-size:18px}
+.board,.glance{grid-template-columns:100%;gap:12px}
+.leaders{grid-column:auto;grid-row:auto}
+.board .band{padding:18px}
+.wrap{padding:22px 12px}
+.dashTitle h1{font-size:21px}
+#lede,.chartFoot,.chartFoot a{font-size:12px}
+.board h2{font-size:18px}
+#metrics{grid-template-columns:1fr 1fr;margin:12px 0 24px}
+#metrics button{padding:8px 10px}
+#trend{height:144px;margin-left:46px}
+.scale span{text-indent:-46px;font-size:10px}
+.bars button{font-size:10px}
+.bars button:nth-child(odd):not(:last-child) span{display:none}
+.bars:has(button:nth-child(24)) button:nth-child(odd) span{display:block}
+.switcher button{padding:5px 9px}
+.filing{grid-template-columns:38px 1fr auto auto;gap:6px;font-size:13px;padding:10px 0}
+.filing time{grid-row:1/3;font-size:12px}
+.filing>span:not(.tag){grid-column:2;grid-row:2;font-size:12px}
+.filing strong,.filing .tag{grid-row:1/3}
+.filing strong{grid-column:3}
+.filing .tag{grid-column:4}
+}
+.chartFoot a{flex:none}
+@media(max-width:800px){
+.bars:not(:has(button:nth-child(7))) button span{display:block}
+.gs ul{left:auto;width:min(92vw,345px)}
+}
+
+@font-face{font-family:Pretendard;src:url("fonts/PretendardVariable.woff2") format("woff2");font-weight:100 900;font-display:swap}
+body{font:14px/1.55 Pretendard,sans-serif;letter-spacing:-.022em}
+button,input,select,textarea{font-family:inherit}
+.brand,.board h2,h2{font-size:18px}
+.tabs a,.filing,.entry,.leader,.lede{font-size:14px}
+.dashTitle h1,h1{font-size:24px}
+#metrics strong,.kpi b{font-size:21px}
+#metrics button,.board .ctl a,.glance table td,.glance table th,table td,table th,.gs input,.sub,.filters button{font-size:13px}
+html:has(#dealPopup[open]){overflow:hidden}
+#dealPopup{width:min(630px,calc(100% - 24px));max-width:none;max-height:min(88dvh,850px);padding:0;border:0;border-radius:22px;background:var(--bg);color:var(--ink);box-shadow:0 20px 90px #0b1d4938;font-size:13px;overflow:hidden}
+#dealPopup[open]{display:flex;flex-direction:column}
+#dealPopup::backdrop{background:rgba(25,40,80,.38);backdrop-filter:blur(2px)}
+#dealPopup header,.pop-actions{display:flex;align-items:center;gap:10px;padding:14px 20px;flex:none;background:var(--card)}
+#dealPopup header{border-bottom:1px solid var(--rule)}
+#popName{font-size:19px;margin:0;letter-spacing:-.04em}
+.pop-type,.pop-code,#dealPopup small{font-size:12px;font-weight:500;color:var(--mute)}
+.pop-type{color:var(--acc);background:var(--wash);border-radius:6px;font-weight:700;padding:3px 7px;flex:none}
+#dealPopup button{font:400 24px/1 Pretendard;color:var(--mute);cursor:pointer;width:34px;height:34px;border:none;background:var(--bg);border-radius:50%;margin-left:auto;flex:none}
+#dealPopup button:focus:not(:focus-visible){outline:none}
+.pop-body{overflow:auto;overscroll-behavior:contain;padding:16px}
+.pop-panel,.pop-empty{margin:0;background:var(--card);padding:16px 18px;border-radius:14px;box-shadow:0 1px 4px #17305b08}
+.terms{border-left:4px solid var(--acc);margin-bottom:12px}
+.pop-panel h3{display:flex;gap:8px;align-items:center;font-size:15px;margin:0 0 10px}
+.terms strong{margin-left:auto;font-size:19px;flex:none}
+.terms dl,.terms dd{margin:0}
+.terms dl>div{display:flex;padding:6px 0;border-top:1px solid var(--rule)}
+.terms dt{width:46px;color:var(--mute);flex:none}
+.terms dd{display:flex;gap:2px 0;flex-wrap:wrap;font-weight:500}
+.terms dd span{display:flex;align-items:center;margin-right:10px}
+.terms dd span:not(:last-child):after{content:'';height:11px;width:1px;background:var(--rule);margin-left:10px}
+.pop-bar{display:flex;border-radius:8px;overflow:hidden}
+.pop-bar span{text-align:center;color:white;font-size:12px;font-weight:650;height:30px;line-height:30px;overflow:hidden;border-right:1px solid var(--card)}
+.pop-key{display:flex;gap:5px 14px;margin:10px 0 14px;font-size:12px;flex-wrap:wrap}
+.pop-key span:before,.pop-line b:before{content:'';display:inline-block;background:var(--tone);width:8px;height:8px;border-radius:3px;margin-right:5px}
+.pop-groups{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;align-items:start}
+.pop-groups section{border:1px solid var(--rule);border-radius:10px;padding:3px 11px}
+.pop-line{display:grid;grid-template-columns:1fr auto 43px;gap:5px;padding:7px 0;align-items:center;font-size:12px}
+.pop-line+.pop-line{border-top:1px solid var(--rule)}
+.pop-line :not(:first-child){text-align:right}
+.pop-line a,.pop-actions a{text-decoration:none;color:inherit}
+.pop-line a:hover,.pop-actions a:hover{color:var(--acc)}
+.pop-actions{padding:12px 16px;border-top:1px solid var(--rule)}
+.pop-actions a{flex:1;text-align:center;padding:10px 4px;font-weight:600;background:var(--bg);border-radius:10px}
+.pop-actions .pop-full{color:var(--acc);background:var(--wash)}
+@media(max-width:600px){
+ .dashTitle h1{font-size:20px}
+ .board h2,.brand{font-size:17px}
+ #metrics strong{font-size:20px}
+ .tabs a,.entry,.leader,.filing{font-size:13px}
+ #dealPopup{max-height:92dvh;border-radius:18px;font-size:12px}
+ #dealPopup header,.pop-actions{padding:10px 12px;gap:6px}
+ .pop-body{padding:10px}
+ .pop-panel{padding:12px}
+ .pop-groups{grid-template-columns:1fr;gap:7px}
+ .pop-code{display:none}
+ #popName,.terms strong{font-size:17px}
+ .terms dt{width:34px}
+ .terms dd span{margin-right:6px}
+ .terms dd span:not(:last-child):after{margin-left:6px}
+ .pop-line{padding:5px 0}
+ .pop-key{gap:3px 9px}
+}
+.terms dl{display:block;font-size:inherit}
+.terms dd{color:var(--ink)}
+.terms dd span{white-space:nowrap}
+#popName:focus{outline:none}
+@media(min-width:601px){
+ .pop-groups:has(section:nth-child(3):last-child) section:first-child{grid-row:span 2}
+ .pop-groups:has(section:nth-child(3):last-child){grid-template-rows:auto 1fr}
+}
+@media(max-width:600px){
+ .pop-line{padding:4px 0}
+ .terms dl>div{padding:5px 0}
+ .pop-key{margin:7px 0 10px}
+}
+
+/* 발행 목록 */
+.wrap:has(#v-deals:not([hidden]) #dealBox:not([hidden])){max-width:1200px}
+#dealBox{padding:24px}
+#dealBox>.ctl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;margin-bottom:16px}
+#dealBox :is(input,select){min-width:0;height:44px;font-size:14px;background:var(--bg)}
+#dealBox select{min-width:128px}
+#prodSel{gap:8px;margin:0 0 20px}
+#prodSel:empty{display:none}
+#prodSel button{min-height:36px;padding:6px 16px}
+#prodSel button[aria-pressed=true]{background:var(--wash);color:var(--acc);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--acc) 20%,transparent)}
+#dealTable td{min-width:0;white-space:normal}
+#dealTable td small{display:block}
+#dealTable .tag{display:inline-block;white-space:normal}
+#dealTable td[colspan]{padding:24px 8px;text-align:center;color:var(--mute)}
+#dealNote{margin:16px 0 0}
+@media(min-width:960px){
+ #dealTable{table-layout:fixed}
+ #dealTable :is(td,th){padding:12px 6px}
+ #dealTable th{background:var(--bg);font-size:12px;font-weight:600}
+ #dealTable th:first-child{border-radius:9px 0 0 9px}
+ #dealTable th:last-child{border-radius:0 9px 9px 0}
+ #dealTable:not([data-mode=inv]) th:first-child{width:6%}
+ #dealTable:not([data-mode=inv]) th:nth-child(2){width:13%}
+ #dealTable[data-mode=mezz] th:nth-child(3){width:5%}
+ #dealTable[data-mode=mezz] th:nth-child(4){width:7%}
+ #dealTable[data-mode=mezz] th:nth-child(6){width:9%}
+ #dealTable[data-mode=mezz] th:nth-child(8){width:10%}
+ #dealTable[data-mode=mezz] th:nth-child(10){width:10%}
+ #dealTable[data-mode=mezz] th:nth-child(11){width:15%}
+ #dealTable[data-mode=mezz] th:last-child{width:5%}
+ #dealTable[data-mode=rights] th:nth-child(3){width:14%}
+ #dealTable[data-mode=rights] th:nth-child(5){width:12%}
+ #dealTable[data-mode=rights] th:last-child{width:10%}
+ #dealTable[data-mode=inv] th:first-child{width:32%}
+ #dealTable[data-mode=mezz] .tag{font-size:11px;padding:3px 5px}
+ .deal-managers{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:12px;color:var(--mute)}
+}
+@media(max-width:959px){
+ #dealTable,#dealTable tbody{display:block}
+ #dealTable thead{display:none}
+ #dealTable tr{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;padding:16px 0;border-top:1px solid var(--rule);border-bottom:0}
+ #dealTable td{display:block;padding:0;border:0;text-align:left;font-weight:500}
+ #dealTable td::before{content:attr(data-l);float:none;display:block;width:auto;margin:0 0 2px;color:var(--mute);font-size:11px;line-height:1.5}
+ #dealTable td:empty,#dealTable td[colspan]::before{display:none}
+ #dealTable td[colspan],#dealTable td[data-l="인수자"]{grid-column:1/-1}
+ #dealTable td[data-l="회사"],#dealTable td[data-l="인수 기관"]{order:-2;grid-column:1/-1;font-size:16px;font-weight:700}
+ #dealTable td[data-l="회사"]::before,#dealTable td[data-l="인수 기관"]::before{display:none}
+ #dealTable td small{display:inline;margin-left:4px}
+ #dealTable[data-mode=inv] td[data-l="회사"]{order:0;grid-column:auto;font-size:13px;font-weight:500}
+ #dealTable[data-mode=inv] td[data-l="회사"]::before{display:block}
+}
+@media(max-width:600px){
+ #dealBox{padding:16px}
+ #dealBox>.ctl{gap:8px;margin-bottom:12px}
+ #dealBox input{width:100%;padding:0 10px;font-size:16px}
+ #dealBox input::placeholder{font-size:12px}
+ #dealBox select{min-width:0;padding:0 6px;font-size:13px}
+ #prodSel{margin-bottom:14px;gap:6px}
+ #prodSel button{padding:6px 10px;font-size:12px}
+ #dealBox:has([data-mode=mezz]) #prodSel button{flex:1;padding-inline:2px}
+ #dealTable tr{grid-template-columns:repeat(3,minmax(0,1fr))}
+ #dealTab button{flex:1;padding-inline:3px}
+}
+@media(max-width:360px){
+ #dealBox>.ctl{grid-template-columns:1fr}
+ #dealTable tr{grid-template-columns:repeat(2,minmax(0,1fr))}
+}

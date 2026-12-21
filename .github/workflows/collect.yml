@@ -1,0 +1,78 @@
+name: 데이터 수집
+
+on:
+  schedule:
+    - cron: "0 23 * * 0-4"   # UTC 일~목 23:00 = 한국시간 월~금 08:00
+    - cron: "0 9 * * 1-5"    # UTC 월~금 09:00 = 한국시간 월~금 18:00
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency: data   # 백필과 동시에 돌지 않게
+
+jobs:
+  collect:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: 저장소 공개 범위 확인
+        id: repo
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          visibility=$(gh api "repos/$GITHUB_REPOSITORY" --jq .visibility)
+          echo "visibility=$visibility" >> "$GITHUB_OUTPUT"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: 집계 규칙 검증 (실패하면 수집 중단)
+        run: python -m unittest discover -s tests
+      - name: 공모주 (38커뮤니케이션)
+        run: python scripts/collect_ipo.py
+        continue-on-error: true
+      - name: 메자닌·유상증자 (DART OpenAPI, 최근 60일)
+        env:
+          DART_API_KEY: ${{ secrets.DART_API_KEY }}
+        run: python scripts/collect_dart.py
+      - name: IPO 확약 해제 물량 (증권발행실적보고서)
+        env:
+          DART_API_KEY: ${{ secrets.DART_API_KEY }}
+        run: python scripts/collect_lockup.py
+        continue-on-error: true
+      - name: 최근 종가 (KRX Open API, 키가 있을 때만)
+        env:
+          KRX_API_KEY: ${{ secrets.KRX_API_KEY }}
+        run: python scripts/collect_krx.py
+        continue-on-error: true
+      - name: 이슈 뉴스 (구글 뉴스 RSS 제목)
+        run: python scripts/collect_news.py
+        continue-on-error: true
+      - name: 배포 전 데이터 검사
+        run: node scripts/build-site.mjs
+      - name: 텔레그램 브리핑 (Secrets에 토큰이 있을 때만, 중복 발송 방지)
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          SITE_URL: ${{ vars.SITE_URL }}
+        run: python scripts/notify_telegram.py
+        continue-on-error: true
+      - name: 공개 데이터 검증 및 커밋
+        env:
+          REPO_VISIBILITY: ${{ steps.repo.outputs.visibility }}
+        run: |
+          python scripts/stage_data.py
+          git config user.name "data-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git diff --cached --quiet || git commit -m "data: 자동 수집"
+      - name: 변경분 게시
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh auth setup-git
+          git push origin HEAD:main
