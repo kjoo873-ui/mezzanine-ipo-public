@@ -11,7 +11,7 @@ import json
 import os
 import re
 import sys
-import time
+from concurrent.futures import ThreadPoolExecutor, as_completed
 
 sys.path.insert(0, os.path.dirname(__file__))
 import collect_dart as c
@@ -25,6 +25,7 @@ STATE = os.path.join(os.path.dirname(__file__), "..", "state", "ipo_filings.json
 SOURCE = "DART 증권신고서(지분증권)·증권발행실적보고서"
 KST = dt.timezone(dt.timedelta(hours=9))
 FIRST_WINDOW = 150      # 기록이 없을 때 처음 읽는 기간(일)
+WORKERS = 4             # 동시에 읽는 회사 수
 OVERLAP = 7             # 매번 겹쳐 읽는 기간(일). 실패한 원문을 다시 시도하는 기간이기도 하다
 LIMITS = dict(subscriptions=30, forecasts=20, listings=20)
 
@@ -145,26 +146,42 @@ def build(rows):
     return dict(subscriptions=subs, forecasts=fcs, listings=lst)
 
 
-def collect(filings, start, end, now, fetch=None):
-    """새 공시를 읽어 filings에 더한다. (회사별 최신 이름·종목코드, 읽지 못한 건수)를 돌려준다."""
-    fetch = fetch or (lambda no: doc.fetch_text(c.KEY, no))
-    found = c.listing(start, end, "C", lambda r: kind_of(r["report_nm"]) is not None)
-    latest, failed = {}, 0
-    for r in sorted(found, key=lambda r: r["rcept_no"]):
-        latest[r["corp_code"]] = dict(corp_name=r["corp_name"], stock_code=(r.get("stock_code") or "").strip() or None)
+def read_company(rows, known, now, fetch):
+    """한 회사의 새 공시를 접수 순서대로 읽는다. (새 기록, 읽지 못한 건수)"""
+    known, added, failed = dict(known), {}, 0
+    for r in rows:
         no = r["rcept_no"]
-        if no in filings:
-            continue
         try:
-            row = read_filing(r, kind_of(r["report_nm"]), filings, now, fetch)
+            row = read_filing(r, kind_of(r["report_nm"]), known, now, fetch)
         except Exception as e:
             failed += 1
-            print("원문 읽기 실패", no, type(e).__name__)
+            print("원문 읽기 실패", no, type(e).__name__, flush=True)
             continue
         if row["ipo"] or row["kind"] in ("new", "amend", "final"):   # 다른 회사의 실적보고서까지 쌓지 않는다
-            filings[no] = row
-            if row["ipo"]:
-                save_json(STATE, dict(filings=filings))
+            known[no] = added[no] = row
+    return added, failed
+
+
+def collect(filings, start, end, now, fetch=None):
+    """새 공시를 읽어 filings에 더하고 읽지 못한 건수를 돌려준다. DART 응답이 느려 회사별로 나눠 동시에 읽는다."""
+    fetch = fetch or (lambda no: doc.fetch_text(c.KEY, no))
+    found = c.listing(start, end, "C", lambda r: kind_of(r["report_nm"]) is not None)
+    latest, todo, failed = {}, {}, 0
+    for r in sorted(found, key=lambda r: r["rcept_no"]):
+        latest[r["corp_code"]] = dict(corp_name=r["corp_name"], stock_code=(r.get("stock_code") or "").strip() or None)
+        if r["rcept_no"] not in filings:
+            todo.setdefault(r["corp_code"], []).append(r)
+    own = {}
+    for no, f in filings.items():
+        own.setdefault(f["corp_code"], {})[no] = f
+    with ThreadPoolExecutor(max_workers=WORKERS) as pool:
+        jobs = [pool.submit(read_company, rows, own.get(corp, {}), now, fetch) for corp, rows in todo.items()]
+        for job in as_completed(jobs):
+            added, bad = job.result()
+            failed += bad
+            filings.update(added)
+            if added:
+                save_json(STATE, dict(filings=filings))     # 중간에 끊겨도 읽은 만큼은 남긴다
     # 상장하면 이름과 종목코드가 바뀌므로 기록에도 최신 값을 남긴다
     for f in filings.values():
         new = latest.get(f["corp_code"])

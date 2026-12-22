@@ -3,12 +3,17 @@ import base64, json, lzma, os, sys
 sys.path.insert(0, os.path.dirname(__file__))
 import collect_dart as c, dart_document as doc, collect_ipo as ipo
 real = doc.requests.get
+import time, threading
+T0 = time.time()
 class Saved:
     ok = True
     def __init__(self, b): self.content = b
 def get(url, **k):
     p = f"probe/docs/{(k.get('params') or {}).get('rcept_no')}.zip"
-    return Saved(open(p, "rb").read()) if url == doc.URL and os.path.exists(p) else real(url, **k)
+    if url == doc.URL and os.path.exists(p): return Saved(open(p, "rb").read())
+    t = time.time()
+    try: return real(url, **k)
+    finally: print("받기", os.path.basename(p) if url == doc.URL else url.split("/")[-1], round(time.time() - t, 1), "초, 누적", round(time.time() - T0), flush=True)
 doc.requests.get = get
 rows = json.load(open("probe/list.json", encoding="utf-8"))
 live = c.listing
