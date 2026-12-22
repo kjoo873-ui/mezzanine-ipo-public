@@ -14,7 +14,7 @@
   BACKFILL_MONTHS=36 python scripts/collect_dart.py   # 과거 백필
 환경변수 DART_API_KEY 필요.
 """
-import json, os, re, sys, time, datetime as dt
+import datetime as dt, json, os, re, sys, time, traceback
 from functools import lru_cache
 import requests
 import dart_document as doc
@@ -514,7 +514,11 @@ def refix_items(start, end, fetch_doc, corps=None):
     for r in found:
         w = REFIX.search(r["report_nm"].replace(" ", ""))[1]
         soup = fetch_doc(r["rcept_no"])
-        rows = doc.refix(soup) if soup is not None else []
+        try:
+            rows = doc.refix(soup) if soup is not None else []
+        except (ValueError, ArithmeticError) as e:   # 공시 하나 때문에 전체 수집이 멈추지 않게
+            print("가격 조정 읽기 실패", r["rcept_no"], type(e).__name__, flush=True)
+            rows = []
         if rows:
             out.append(dict(corp_code=r["corp_code"], kind={"전환": "CB", "행사": "BW", "교환": "EB"}[w], rcept_no=r["rcept_no"],
                             rcept_dt=ymd(r["rcept_dt"]), report_nm=r["report_nm"].strip(), rows=rows))
@@ -915,4 +919,6 @@ if __name__ == "__main__":
         mark("dart", True)
     except Exception as e:
         mark("dart", False)
-        raise SystemExit(f"dart 수집 실패 ({type(e).__name__})") from None
+        # 오류 문구에는 키가 든 주소가 섞일 수 있어 위치만 남긴다
+        at = " < ".join(f"{os.path.basename(f.filename)}:{f.lineno} {f.name}" for f in reversed(traceback.extract_tb(e.__traceback__)[-4:]))
+        raise SystemExit(f"dart 수집 실패 ({type(e).__name__}) {at}") from None
