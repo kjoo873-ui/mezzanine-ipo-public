@@ -20,10 +20,9 @@ for p in sorted(glob.glob("probe/docs/*.zip")):
         if t.name != "table" and t.find_parent("table"): continue
         if t.name == "table" and t.find_parent("table"): continue
         x = "\n".join(" | ".join(r) for r in d.rows_of(t)) if t.name == "table" else d.clean(t.get_text(" "))
-        if KEY.search(x): bl.append(("T " if t.name == "table" else "P ") + x[:3500])
-        if len(bl) >= 90: break
+        if (t.name == "table" and len(x) > 30) or KEY.search(x): bl.append(("T " if t.name == "table" else "P ") + x[:2500])
+        if len(bl) >= 700: break
     out["docs"][no] = bl; print(no, len(text), len(bl))
-b = base64.b85encode(lzma.compress(json.dumps(out, ensure_ascii=False).encode())).decode()
 b = base64.b64encode(lzma.compress(json.dumps(out, ensure_ascii=False).encode())).decode()
 for i in range(0, len(b), 8000): print("@@" + b[i:i + 8000])
 print("END", len(b))
