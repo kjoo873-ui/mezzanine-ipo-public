@@ -30,5 +30,109 @@
   "close": 12680,
   "open_vs_offer_pct": 121.2,
   "close_vs_offer_pct": 58.5
+ },
+ "우리투자제1호스팩": {
+  "date": "2026-12-14",
+  "offer": 2000.0,
+  "open": 2315,
+  "close": 1852,
+  "open_vs_offer_pct": 15.7,
+  "close_vs_offer_pct": -7.4
+ },
+ "유캐스트": {
+  "date": "2026-11-30",
+  "offer": 19000.0,
+  "open": 14050,
+  "close": 13690,
+  "open_vs_offer_pct": -26.1,
+  "close_vs_offer_pct": -27.9
+ },
+ "엠비디": {
+  "date": "2026-11-24",
+  "offer": 7000.0,
+  "open": 5930,
+  "close": 4230,
+  "open_vs_offer_pct": -15.3,
+  "close_vs_offer_pct": -39.6
+ },
+ "하나에어로": {
+  "date": "2026-11-20",
+  "offer": 5700.0,
+  "open": 10130,
+  "close": 6050,
+  "open_vs_offer_pct": 77.7,
+  "close_vs_offer_pct": 6.1
+ },
+ "에이엘로봇": {
+  "date": "2026-11-18",
+  "offer": 17600.0,
+  "open": 15100,
+  "close": 13320,
+  "open_vs_offer_pct": -14.2,
+  "close_vs_offer_pct": -24.3
+ },
+ "옵토닉스": {
+  "date": "2026-11-17",
+  "offer": 12000.0,
+  "open": 31000,
+  "close": 18170,
+  "open_vs_offer_pct": 158.3,
+  "close_vs_offer_pct": 51.4
+ },
+ "영광와이케이엠씨": {
+  "date": "2026-11-16",
+  "offer": 11000.0,
+  "open": 16170,
+  "close": 9200,
+  "open_vs_offer_pct": 47.0,
+  "close_vs_offer_pct": -16.4
+ },
+ "넥스아이": {
+  "date": "2026-11-12",
+  "offer": 8000.0,
+  "open": 7620,
+  "close": 4810,
+  "open_vs_offer_pct": -4.7,
+  "close_vs_offer_pct": -39.9
+ },
+ "바로팜": {
+  "date": "2026-11-11",
+  "offer": 16400.0,
+  "open": 16000,
+  "close": 11780,
+  "open_vs_offer_pct": -2.4,
+  "close_vs_offer_pct": -28.2
+ },
+ "동원파츠": {
+  "date": "2026-11-10",
+  "offer": 26500.0,
+  "open": 51100,
+  "close": 29400,
+  "open_vs_offer_pct": 92.8,
+  "close_vs_offer_pct": 10.9
+ },
+ "아이엠스팩1호": {
+  "date": "2026-11-04",
+  "offer": 2000.0,
+  "open": 2580,
+  "close": 1863,
+  "open_vs_offer_pct": 29.0,
+  "close_vs_offer_pct": -6.9
+ },
+ "이에스티": {
+  "date": "2026-11-04",
+  "offer": 12400.0,
+  "open": 15890,
+  "close": 9890,
+  "open_vs_offer_pct": 28.1,
+  "close_vs_offer_pct": -20.2
+ },
+ "래블업": {
+  "date": "2026-11-03",
+  "offer": 19000.0,
+  "open": 19000,
+  "close": 14220,
+  "open_vs_offer_pct": 0.0,
+  "close_vs_offer_pct": -25.2
  }
 }
