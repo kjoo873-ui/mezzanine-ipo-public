@@ -22,5 +22,13 @@
   "close": 28000,
   "open_vs_offer_pct": 51.3,
   "close_vs_offer_pct": 180.0
+ },
+ "인터엑스": {
+  "date": "2026-12-21",
+  "offer": 8000.0,
+  "open": 17700,
+  "close": 12680,
+  "open_vs_offer_pct": 121.2,
+  "close_vs_offer_pct": 58.5
  }
 }
