@@ -327,6 +327,9 @@ def _series_cell(v):
     return m[1] if m else None
 
 
+DATE_CELL = re.compile(r"(?:19|20)\d{2}\s*[-./년]\s*\d{1,2}\s*[-./월]\s*\d{1,2}")
+
+
 def refix(soup):
     """'전환가액의조정'·'행사가액조정' 공시에서 회차별 조정 전후 가격과 전환 가능 주식 수를 뽑는다.
     한 표 안에 '1. 조정에 관한 사항(가액)'과 '2. 전환가능주식수 변동'이 같이 있고, 두 머리글 모두 '조정전·조정후'라서
@@ -349,6 +352,8 @@ def refix(soup):
             h = head[-len(r):] if len(head) > len(r) else head
             ci, bi, ai = find_col(h, "회차"), find_col(h, "조정전"), find_col(h, "조정후")
             if bi is None or ai is None or bi >= len(r) or ai >= len(r):
+                continue
+            if DATE_CELL.search(r[bi]) or DATE_CELL.search(r[ai]):   # 같은 표 아래쪽의 '조정가액 적용일' 줄
                 continue
             b, a = num(r[bi]), num(r[ai])
             if not (b and a):

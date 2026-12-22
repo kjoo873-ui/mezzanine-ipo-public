@@ -31,7 +31,7 @@ MONTHS = int(os.environ.get("BACKFILL_MONTHS", "0"))
 DAYS = int(os.environ.get("MEZZ_DAYS", "60"))
 DOCS = os.environ.get("FETCH_DOCS", "1") == "1"
 CALL_V = 2
-REFIX_V = 2   # 가격 조정 공시 파서 버전: 1은 '전환가능주식수' 칸을 전환가로 읽은 오류가 있어 다시 붙인다
+REFIX_V = 3   # 가격 조정 공시 파서 버전: 1은 '전환가능주식수' 칸을, 2는 '적용일' 날짜를 전환가로 읽은 오류가 있어 다시 붙인다
 LOOKBACK = int(os.environ.get("DETAIL_LOOKBACK_DAYS", "1095"))
 
 # 보고서명 키워드 -> (원래 종류, 상세 API, 가격 필드 후보). 필드 이름은 DART 개발가이드 기준(실응답 재확인 필요)
@@ -875,8 +875,9 @@ def run():
         for d in stale:   # 잘못 읽은 조정 내역을 지우고 발행 시 전환가로 되돌린 뒤 원문에서 다시 붙인다
             d.pop("refixes", None)
             d["filings"] = [f for f in d.get("filings", []) if f.get("type") != "가격 조정"]
-            if d.get("conv_price_issue"):
-                d["conv_price"] = d.pop("conv_price_issue")
+            d["conv_price"] = d.pop("conv_price_issue", None)   # 발행 시 가격을 모르면 틀린 값 대신 빈칸
+            if d["id"] in old:   # finalize가 이전 파일의 틀린 전환가를 되살리지 않게
+                old[d["id"]]["conv_price"] = d["conv_price"]
         refix_start = min(start, today - dt.timedelta(days=LOOKBACK)) if stale else start
         if stale:
             print(f"가격 조정 다시 읽기: {len(stale)}건, {refix_start}부터", flush=True)
