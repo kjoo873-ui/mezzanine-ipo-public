@@ -16,6 +16,10 @@ body{letter-spacing:-.035em;font-variant-numeric:tabular-nums}
 .dashTitle h1{font-size:27px;margin:0;letter-spacing:-.05em}
 #lede,.chartFoot{color:var(--mute);font-size:13px}
 #lede:before{content:'';display:inline-block;width:7px;height:7px;background:#19bd92;border-radius:50%;margin-right:7px}
+#lede.stale{color:#b7791f}
+#lede.stale:before{background:#f5a524}
+#leaderFilter{margin:4px 0 6px}
+#recent tr.fold button{border:0;background:none;color:var(--acc);font:inherit;cursor:pointer;padding:6px 0}
 .board{display:grid;grid-template-columns:1.84fr 1fr;gap:18px;margin-bottom:18px}
 #v-home .band{border:1px solid var(--rule);box-shadow:0 2px 6px #243f6204}
 .board .band{padding:24px 26px;margin:0}

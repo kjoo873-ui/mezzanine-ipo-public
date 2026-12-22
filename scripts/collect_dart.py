@@ -31,6 +31,7 @@ MONTHS = int(os.environ.get("BACKFILL_MONTHS", "0"))
 DAYS = int(os.environ.get("MEZZ_DAYS", "60"))
 DOCS = os.environ.get("FETCH_DOCS", "1") == "1"
 CALL_V = 2
+REFIX_V = 2   # 가격 조정 공시 파서 버전: 1은 '전환가능주식수' 칸을 전환가로 읽은 오류가 있어 다시 붙인다
 LOOKBACK = int(os.environ.get("DETAIL_LOOKBACK_DAYS", "1095"))
 
 # 보고서명 키워드 -> (원래 종류, 상세 API, 가격 필드 후보). 필드 이름은 DART 개발가이드 기준(실응답 재확인 필요)
@@ -122,6 +123,19 @@ def listing(start, end, ty, match):
             page += 1
             time.sleep(0.15)
     return out
+
+
+def listing_corp(corp, start, end, ty, match):
+    """회사 하나의 공시 목록. corp_code를 주면 기간 제한(3개월)이 없어 오래된 구간도 몇 쪽이면 된다."""
+    out, page = [], 1
+    while True:
+        j = get("list", corp_code=corp, bgn_de=start.strftime("%Y%m%d"), end_de=end.strftime("%Y%m%d"),
+                pblntf_ty=ty, page_no=page, page_count=100)
+        out += [r for r in j.get("list", []) if match(r)]
+        if page >= int(j.get("total_page", 1)):
+            return out
+        page += 1
+        time.sleep(0.15)
 
 
 def is_target(r):
@@ -491,10 +505,13 @@ def save(name, obj):
 REFIX = re.compile(r"(전환|행사|교환)가액의?조정")
 
 
-def refix_items(start, end, fetch_doc):
-    """전환·행사·교환가액 조정 공시(거래소 공시 I)를 읽어 회차별 조정 전후 값을 돌려준다."""
+def refix_items(start, end, fetch_doc, corps=None):
+    """전환·행사·교환가액 조정 공시(거래소 공시 I)를 읽어 회차별 조정 전후 값을 돌려준다.
+    corps: 주면 그 회사들만 회사별 목록으로 찾는다(오래된 조정 내역을 다시 읽을 때)."""
     out = []
-    for r in listing(start, end, "I", lambda r: bool(REFIX.search(r["report_nm"].replace(" ", ""))) and r.get("corp_cls") in LISTED):
+    match = lambda r: bool(REFIX.search(r["report_nm"].replace(" ", ""))) and r.get("corp_cls") in LISTED
+    found = listing(start, end, "I", match) if corps is None else [r for c in sorted(corps) for r in listing_corp(c, start, end, "I", match)]
+    for r in found:
         w = REFIX.search(r["report_nm"].replace(" ", ""))[1]
         soup = fetch_doc(r["rcept_no"])
         rows = doc.refix(soup) if soup is not None else []
@@ -850,7 +867,23 @@ def run():
     apply_withdrawals(book, wd)
     lc.apply_rights_terms(book, rights_terms(book, start, end))
     if DOCS:
-        lc.apply_refixes(book, refix_items(start, end, fetch_doc))
+        stale = [d for d in book.values() if d.get("refixes") and d.get("refix_v") != REFIX_V]
+        for d in stale:   # 잘못 읽은 조정 내역을 지우고 발행 시 전환가로 되돌린 뒤 원문에서 다시 붙인다
+            d.pop("refixes", None)
+            d["filings"] = [f for f in d.get("filings", []) if f.get("type") != "가격 조정"]
+            if d.get("conv_price_issue"):
+                d["conv_price"] = d.pop("conv_price_issue")
+        refix_start = min(start, today - dt.timedelta(days=LOOKBACK)) if stale else start
+        if stale:
+            print(f"가격 조정 다시 읽기: {len(stale)}건, {refix_start}부터", flush=True)
+        items = refix_items(start, end, fetch_doc)
+        if stale:
+            seen = {it["rcept_no"] for it in items}
+            items += [it for it in refix_items(refix_start, start - dt.timedelta(days=1), fetch_doc,
+                                               corps={d["corp_code"] for d in stale if d.get("corp_code")}) if it["rcept_no"] not in seen]
+        lc.apply_refixes(book, items)
+        for d in book.values():
+            d["refix_v"] = REFIX_V
     evidence = payment_evidence(start, end)
     rows = finalize(deals, old, today, start, fetch_doc if DOCS else None, save_evidence, ledger=ledger, payment_events=evidence)
     validate_book(rows)

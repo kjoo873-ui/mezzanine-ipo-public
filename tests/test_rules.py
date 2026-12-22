@@ -468,5 +468,26 @@ class Chunks(unittest.TestCase):
         self.assertEqual(old["X"]["revisions"], 2)
 
 
+MSDI_REFIX = """<table>
+<tr><td rowspan="2">1. 조정에 관한 사항</td><td>회차</td><td>상장여부</td><td>조정전 전환가액 (원)</td><td>조정후 전환가액 (원)</td></tr>
+<tr><td>8</td><td>비상장</td><td>3,355</td><td>2,992</td></tr>
+<tr><td rowspan="2">2. 전환가능주식수 변동</td><td>회차</td><td colspan="2">미전환사채의 권면(전자등록)총액 (통화단위)</td><td>조정전 전환가능 주식수 (주)</td><td>조정후 전환가능 주식수 (주)</td></tr>
+<tr><td>8</td><td>6,000,000,000</td><td>KRW : South-Korean Won</td><td>1,788,375</td><td>2,005,347</td></tr>
+<tr><td>3. 조정사유</td><td>시가하락에 따른 조정</td></tr>
+<tr><td>5. 조정가액 적용일</td><td>2026-12-11</td></tr></table>"""
+
+
+class RefixTable(unittest.TestCase):
+    def test_price_and_share_sections_are_not_mixed(self):
+        import dart_document as dd
+        rows = dd.refix(BeautifulSoup(MSDI_REFIX, "html.parser"))
+        self.assertEqual(len(rows), 1)
+        r = rows[0]
+        self.assertEqual((r["series"], r["before"], r["after"]), ("8", 3355, 2992))
+        self.assertEqual((r["shares_before"], r["shares_after"]), (1788375, 2005347))
+        self.assertEqual(r["outstanding"], 6000000000)
+        self.assertEqual(r["reason"], "시가하락에 따른 조정")
+
+
 if __name__ == "__main__":
     unittest.main()

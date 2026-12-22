@@ -139,16 +139,19 @@ def near_event_codes(deals, ipo, items, by_name, day, span=7):
 
 def first_days(key, ipo, day, store, fetch=None):
     """신규상장 종목의 상장일 시가·종가(공모가 대비). 상장일 하루치 자료를 한 번만 받아 ipo_firstday.json에 쌓는다.
-    지난 10일 안에 상장했는데 아직 기록이 없으면 그 날짜를 따로 조회한다."""
+    지난 60일 안에 상장했는데 아직 기록이 없으면 그 날짜를 따로 조회한다(수집이 쉬었던 기간도 채운다).
+    종목명은 띄어쓰기·괄호·'주식회사'를 빼고 비교한다."""
+    import re
     fetch = fetch or (lambda d: fetch_day(key, d))
-    lo = (day - dt.timedelta(days=10)).isoformat()
+    norm = lambda x: re.sub(r"\s|\(.*?\)|주식회사|㈜", "", x or "")
+    lo = (day - dt.timedelta(days=60)).isoformat()
     cache = {}
     for l in ipo.get("listings", []):
         dd, name = l.get("date"), l.get("name")
         if not dd or not name or name in store or not (lo <= dd <= day.isoformat()):
             continue
         rows = cache.get(dd) or cache.setdefault(dd, fetch(dt.date.fromisoformat(dd)))
-        hit = next((row_item(r, m) for m, rs in rows.items() for r in rs if (r.get("ISU_NM") or "").strip() == name), None)
+        hit = next((row_item(r, m) for m, rs in rows.items() for r in rs if norm(r.get("ISU_NM")) == norm(name)), None)
         if not hit or not hit.get("close"):
             continue
         offer = l.get("offer")

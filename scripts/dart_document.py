@@ -303,29 +303,67 @@ def disclosed_discount(soup):
     return float(m[1]) if m else None
 
 
+def _span_rows(table):
+    """colspan을 펼친 행들. 머리글 칸과 값 칸의 위치를 맞추는 데 쓴다."""
+    out = []
+    for tr in table.find_all("tr"):
+        cells = []
+        for c in tr.find_all(["td", "th", "te", "tu"]):
+            try:
+                n = max(1, min(int(c.get("colspan") or 1), 20))
+            except ValueError:
+                n = 1
+            cells += [clean(c.get_text(" "))] * n
+        if any(cells):
+            out.append(cells)
+    return out
+
+
+def _series_cell(v):
+    m = re.fullmatch(r"\D{0,3}?(\d{1,4})\s*(?:회차?)?", (v or "").strip())
+    return m[1] if m else None
+
+
 def refix(soup):
-    """'전환가액의조정'·'행사가액조정' 공시에서 회차별 조정 전후 가격과 전환 가능 주식 수를 뽑는다."""
+    """'전환가액의조정'·'행사가액조정' 공시에서 회차별 조정 전후 가격과 전환 가능 주식 수를 뽑는다.
+    한 표 안에 '1. 조정에 관한 사항(가액)'과 '2. 전환가능주식수 변동'이 같이 있고, 두 머리글 모두 '조정전·조정후'라서
+    머리글이 '가액'인지 '주식수'인지로 구분한다. 맨 앞 구역 이름 칸(rowspan)이 값 행에는 없으므로 머리글을 오른쪽 끝에 맞춘다."""
     text = clean(soup.get_text(" "))
     apply = re.search(r"조정\s*가액\s*적용\s*일[^\d]{0,10}(\d{4})\D{1,3}(\d{1,2})\D{1,3}(\d{1,2})", text)
     reason = re.search(r"조정\s*사유\s*[:：]?\s*(.{2,60}?)(?:\s\d\.|\s조정\s*가액|$)", text)
-    rows = _table_rows(soup, lambda h: "조정전" in h and "조정후" in h)
-    out = []
-    if rows:
-        head = rows[0] if len(rows[0]) > 2 else rows[0] + rows[1]
-        c = dict(series=find_col(head, "회차"), bal=find_col(head, "미전환", "미행사", "잔액", "권면"),
-                 before=find_col(head, "조정전전환", "조정전행사", "조정전교환", "조정전"),
-                 after=find_col(head, "조정후전환", "조정후행사", "조정후교환", "조정후"),
-                 sb=find_col(head, "조정전주식", "조정전전환가능", "조정전행사가능"),
-                 sa=find_col(head, "조정후주식", "조정후전환가능", "조정후행사가능"))
-        if c["sb"] == c["before"]: c["sb"] = None
-        if c["sa"] == c["after"]: c["sa"] = None
-        g = lambda r, k: num(r[c[k]]) if c[k] is not None and c[k] < len(r) else None
-        for r in rows[1:]:
-            if g(r, "before") and g(r, "after"):
-                ser = re.search(r"\d+", r[c["series"]]) if c["series"] is not None and c["series"] < len(r) else None
-                out.append(dict(series=ser[0] if ser else None, before=g(r, "before"), after=g(r, "after"),
-                                outstanding=g(r, "bal"), shares_before=g(r, "sb"), shares_after=g(r, "sa")))
-    if not out:  # 표 대신 '항목 | 값' 두 칸 표나 문장으로 적힌 경우
+    by = {}
+    order = []
+    for table in soup.find_all("table"):
+        head, kind = None, None
+        for r in _span_rows(table):
+            joined = "".join(r).replace(" ", "")
+            if "조정전" in joined and "조정후" in joined:
+                head = r
+                kind = "shares" if "주식수" in joined else "price" if ("가액" in joined or "가격" in joined) else None
+                continue
+            if head is None or kind is None:
+                continue
+            h = head[-len(r):] if len(head) > len(r) else head
+            ci, bi, ai = find_col(h, "회차"), find_col(h, "조정전"), find_col(h, "조정후")
+            if bi is None or ai is None or bi >= len(r) or ai >= len(r):
+                continue
+            b, a = num(r[bi]), num(r[ai])
+            if not (b and a):
+                continue
+            ser = _series_cell(r[ci]) if ci is not None and ci < len(r) else None
+            if ser not in by:
+                by[ser] = dict(series=ser, before=None, after=None, outstanding=None, shares_before=None, shares_after=None)
+                order.append(ser)
+            row = by[ser]
+            if kind == "price":
+                row["before"], row["after"] = b, a
+            else:
+                row["shares_before"], row["shares_after"] = int(b), int(a)
+            oi = find_col(h, "권면", "잔액", "미전환사채", "미행사", "미교환")
+            if oi is not None and oi < len(r) and oi not in (bi, ai) and num(r[oi]):
+                row["outstanding"] = num(r[oi])
+    out = [by[k] for k in order if by[k]["before"] and by[k]["after"]]
+    if not out:  # 표 대신 문장으로 적힌 경우: '조정전 전환가액 : 3,355원'
         b = re.search(r"조정\s*전\s*(?:전환|행사|교환)\s*가액[^\d]{0,15}([\d,]{2,})", text)
         a = re.search(r"조정\s*후\s*(?:전환|행사|교환)\s*가액[^\d]{0,15}([\d,]{2,})", text)
         s = re.search(r"(\d+)\s*회차?", text)

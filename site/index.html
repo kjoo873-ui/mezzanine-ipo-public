@@ -177,7 +177,8 @@ details#evBox{margin-top:12px}details#evBox summary{cursor:pointer;color:var(--a
       </section>
       <section class="band leaders">
         <h2>인수기관 순위</h2>
-        <p class="sub">최근 30일 발행 결정 · 메자닌 배정액 기준</p>
+        <p class="sub">최근 30일 발행 결정 · 메자닌 배정액 기준 · 조합·SPC의 운용사(GP)는 원문에 없으면 묶지 않습니다</p>
+        <div class="switcher" id="leaderFilter"></div>
         <div id="leaders"></div>
       </section>
     </div>
@@ -245,7 +246,7 @@ details#evBox{margin-top:12px}details#evBox summary{cursor:pointer;color:var(--a
       <div class="ctl"><h1>월간 발행동향</h1><select id="mSel" aria-label="기준 월"></select></div>
       <p class="lede" id="mBasisNote"></p>
     </header>
-    <div class="filters seg" id="mBasis"><button data-b="paid" aria-pressed="true">발행 실적 (납입 확인)</button><button data-b="decided" aria-pressed="false">발행 결정 (공시일)</button></div>
+    <div class="filters seg" id="mBasis"><button data-b="decided" aria-pressed="true">발행 결정 (공시일)</button><button data-b="paid" aria-pressed="false">발행 실적 (납입 확인)</button></div>
     <div class="mt" id="mTiles"></div>
     <section class="band" id="mBrief"></section>
     <section class="band">
@@ -289,7 +290,7 @@ const INLINE = null; /*INLINE_DATA*/
 const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const $ = id => document.getElementById(id);
 const won = v => v == null ? '–' : Math.round(v).toLocaleString('ko-KR');
-const eok = v => v == null ? '–' : (v / 1e8).toFixed(1);
+const eok = v => { if (v == null) return '–'; const x = Math.round(v / 1e7) / 10; return x.toLocaleString('ko-KR', {maximumFractionDigits: 1}); };
 const fmtE = a => a == null ? '–' : a >= 10000 ? `${(a / 10000).toFixed(2)}조` : `${Math.round(a).toLocaleString('ko-KR')}억`;
 const pct = v => v == null ? '–' : `<span class="${v >= 0 ? 'up' : 'dn'}">${v > 0 ? '+' : ''}${(+v).toFixed(1)}%</span>`;
 
@@ -371,7 +372,15 @@ const institutionLink = name => name === unknownManager ? tag(name, 't-lock')
 function renderDashboard({M, ev, invs, deals, recent, sample}) {
   const m = M.mtd || {}, months = (M.rows || []).filter(r => !m.current_month || r.month <= m.current_month);
   $('lede').textContent = (sample ? '샘플 · ' : '') + (m.day ? m.current_month.replace('-', '.') + '.' + m.day + ' 집계 기준' : '집계 대기');
-  const series = [['메자닌 결정','decided','메자닌'],['유상증자 결정','decided','유상증자'],['IPO 상장','ipo','IPO'],['메자닌 납입 확인','paid','메자닌']];
+  const asOf = m.day && m.current_month ? `${m.current_month}-${String(m.day).padStart(2, '0')}` : null;
+  let lag = 0;   // 기준일 다음 날부터 오늘까지 지난 평일 수 (하루 한 번 수집이면 1까지는 정상)
+  for (let d = asOf && addDays(asOf, 1); d && d <= today; d = addDays(d, 1)) { const w = new Date(d + 'T00:00:00').getDay(); if (w && w < 6) lag++; }
+  $('lede').classList.toggle('stale', lag > 1);
+  if (lag > 1) $('lede').textContent += ` · 수집 지연 (평일 ${lag}일째 갱신 없음)`;
+  const series = [['메자닌 결정','decided','메자닌'],['유상증자 결정','decided','유상증자'],['IPO 상장','ipo','IPO'],['메자닌 납입일 도래','payday','메자닌']];
+  // payday = 납입일이 지난 메자닌(납입 확인 + 예정일 경과·미확인). 사모 CB는 납입 확인 공시가 거의 없어 확인분만 보면 0에 가깝다.
+  const pick = (r, basis, key) => basis !== 'payday' ? r?.[basis]?.[key]
+    : ['paid', 'pending'].reduce((o, b) => { const x = r?.[b]?.[key]; return x ? {amt: (o?.amt || 0) + (x.amt || 0), cnt: (o?.cnt || 0) + (x.cnt || 0)} : o; }, null);
   function switcher(id, choices, draw, active=0) {
     const root = $(id);
     const buttons = choices.map((html, i) => {
@@ -389,7 +398,7 @@ function renderDashboard({M, ev, invs, deals, recent, sample}) {
   let selected = 0, range = 12;
   function chart() {
     const [,basis,key] = series[selected];
-    const data = months.slice(-range).map(r => ({month:r.month, ...r[basis]?.[key]}));
+    const data = months.slice(-range).map(r => ({month:r.month, ...pick(r, basis, key)}));
     const ceiling = Math.max(1,...data.map(r => r.amt || 0));
     const step = 10 ** Math.floor(Math.log10(ceiling/3));
     const tick = Math.max(1,Math.ceil(ceiling/3/step*4)*step/4);
@@ -411,7 +420,8 @@ function renderDashboard({M, ev, invs, deals, recent, sample}) {
     hint(data.at(-1));
   }
   switcher('metrics',series.map(([title,basis,key])=>{
-    const c = m[basis]?.current?.[key], p = m[basis]?.previous?.[key]?.amt;
+    const side = w => basis === 'payday' ? pick({paid: m.paid?.[w], pending: m.pending?.[w]}, 'payday', key) : m[basis]?.[w]?.[key];
+    const c = side('current'), p = side('previous')?.amt;
     return title+'<strong>'+ (m.day ? fmtE(c?.amt || 0)+'원' : '–')+'</strong><small>전월 동기 '+(p ? pct(((c?.amt || 0)/p-1)*100) : '–')+'</small>';
   }),i=>{selected=i;chart()});
   switcher('ranges',['6개월','1년','2년'],i=>{range=[6,12,24][i];chart()},1);
@@ -423,11 +433,15 @@ function renderDashboard({M, ev, invs, deals, recent, sample}) {
   $('filings').innerHTML = recent.slice(0,6).map(d=>
     `<a class="filing" href="#deal/${encodeURIComponent(d.id)}"><time>${md(d.last_rcept_dt)}</time><b>${esc(d.corp_name)}</b><span>${esc(d.product)}</span><strong>${d.amount==null?'–':fmtE(d.amount/1e8)+'원'}</strong>${tag(d.status==='철회'?'철회':d.revisions||d.first_is_correction?'정정':'신규',d.status==='철회'?'t-list':d.revisions||d.first_is_correction?'t-lock':'t-mez')}</a>`).join('') || '<p class="sub">최근 2주간 공시가 없어요.</p>';
   const eligible = new Set(deals.filter(d=> d.group==='메자닌' && d.status!=='철회' && decDt(d)>=addDays(today,-29) && decDt(d)<=today).map(d=>d.id));
-  const totals = new Map();
-  for(const v of invs) if(eligible.has(v.deal_id) && v.name!==unknownManager && v.amount>0)
-    totals.set(v.name,(totals.get(v.name)||0)+v.amount);
-  $('leaders').innerHTML = [...totals].sort((a,b)=>b[1]-a[1]).slice(0,6).map(([name,value],i)=>
-    `<a class="leader" href="#inv/${encodeURIComponent(name)}"><em>${i+1}</em><b>${esc(name)}</b><strong>${fmtE(value/1e8)}원</strong></a>`).join('') || '<p class="sub">확인된 배정 내역이 없어요.</p>';
+  const kinds = [['전체', () => true], ['운용사·증권사', t => ['운용사','증권사','금융기관','캐피탈'].includes(t)],
+                 ['조합·펀드', t => ['펀드','신기사 조합','조합·펀드','VC','VC 조합'].includes(t)], ['SPC·법인', t => t === '일반법인']];
+  switcher('leaderFilter', kinds.map(k => k[0]), i => {
+    const totals = new Map();
+    for(const v of invs) if(eligible.has(v.deal_id) && v.name!==unknownManager && v.amount>0 && kinds[i][1](v.type))
+      totals.set(v.name,(totals.get(v.name)||0)+v.amount);
+    $('leaders').innerHTML = [...totals].sort((a,b)=>b[1]-a[1]).slice(0,6).map(([name,value],j)=>
+      `<a class="leader" href="#inv/${encodeURIComponent(name)}"><em>${j+1}</em><b>${esc(name)}</b><strong>${fmtE(value/1e8)}원</strong></a>`).join('') || '<p class="sub">확인된 배정 내역이 없어요.</p>';
+  });
 }
 
 function start([ipo, dealsF, invF, mo, issues, news, status, px, lockups, firstday]) {
@@ -481,7 +495,13 @@ function start([ipo, dealsF, invF, mo, issues, news, status, px, lockups, firstd
   const recent = deals.filter(d => d.last_rcept_dt >= addDays(today, -14)).sort((a, b) => b.last_rcept_dt.localeCompare(a.last_rcept_dt));
   renderDashboard({M, ev, invs, deals, recent, sample});
   const chg = c => { const f = v => typeof v === 'number' ? (v > 1e6 ? eok(v) + '억' : won(v)) : /^\d{4}-/.test(v) ? md(v) : esc(v); return `${esc(c.field)} ${f(c.before)} → ${f(c.after)}`; };
-  $('recent').tBodies[0].innerHTML = recent.map(d => `<tr data-id="${esc(d.id)}"><td>${md(d.last_rcept_dt)}</td><td>${stk(d.corp_name, d.stock_code)}</td><td>${esc(d.product)}</td><td>${d.status === '철회' ? tag('철회', 't-list') : d.first_is_correction ? tag('기존 회차 정정', 't-lock') : d.revisions ? tag('정정 ' + d.revisions, 't-lock') : tag('신규', 't-mez')}</td><td>${d.changes?.length ? d.changes.map(chg).join(' · ') : d.revisions ? '변경 내용은 원문 확인' : `${eok(d.amount)}억`}</td></tr>`).join('') || '<tr><td colspan="5">최근 공시가 없습니다.</td></tr>';
+  const rowR = d => `<tr data-id="${esc(d.id)}"><td>${md(d.last_rcept_dt)}</td><td>${stk(d.corp_name, d.stock_code)}</td><td>${esc(d.product)}</td><td>${d.status === '철회' ? tag('철회', 't-list') : d.first_is_correction ? tag('기존 회차 정정', 't-lock') : d.revisions ? tag('정정 ' + d.revisions, 't-lock') : tag('신규', 't-mez')}</td><td>${d.changes?.length ? d.changes.map(chg).join(' · ') : d.status === '철회' || d.revisions || d.first_is_correction ? (dart(d.last_rcept_no) ? src(d.last_rcept_no, d.status === '철회' ? '철회 원문' : '정정 원문') : '원문 확인') : d.amount != null ? `${eok(d.amount)}억` : '<span class="est">금액 미확인</span>'}</td></tr>`;
+  const quiet = d => d.status !== '철회' && !d.changes?.length && (d.revisions || d.first_is_correction);
+  const shown = recent.filter(d => !quiet(d)), folded = recent.filter(quiet);
+  $('recent').tBodies[0].innerHTML = shown.map(rowR).join('')
+    + (folded.length ? `<tr class="fold"><td colspan="5"><button type="button" id="recentMore">바뀐 항목을 못 읽은 정정 ${folded.length}건 펼치기</button></td></tr>` + folded.map(d => rowR(d).replace('<tr ', '<tr hidden class="folded" ')).join('') : '')
+    || '<tr><td colspan="5">최근 공시가 없습니다.</td></tr>';
+  $('recentMore')?.addEventListener('click', e => { e.stopPropagation(); $('recent').querySelectorAll('tr.folded').forEach(t => t.hidden = !t.hidden); e.target.textContent = e.target.textContent.includes('펼치기') ? '접기' : `바뀐 항목을 못 읽은 정정 ${folded.length}건 펼치기`; });
   /* ---------- 한눈에 보기 (섹션별 표 + 규칙으로 만든 한 줄 요약, AI 아님) ---------- */
   {
     const d10 = addDays(today, -10), d14 = addDays(today, -14), live = d => d.status !== '철회';
@@ -796,7 +816,7 @@ function start([ipo, dealsF, invF, mo, issues, news, status, px, lockups, firstd
 
   /* ---------- 월간 동향 ---------- */
   const rows = M.rows || [], byM = Object.fromEntries(rows.map(r => [r.month, r]));
-  let basis = Object.keys(rows[rows.length - 1]?.paid || {}).length ? 'paid' : 'decided', series = '메자닌', sel = rows.length ? rows[rows.length - 1].month : null;
+  let basis = 'decided', series = '메자닌', sel = rows.length ? rows[rows.length - 1].month : null;
   pressed($('mBasis'), 'b', basis);
   const cell = (r, b, k) => (r?.[b === 'ipo' ? 'ipo' : b] || {})[k] || { amt: 0, cnt: 0 };
   const val = (r, s) => s === 'IPO' ? cell(r, 'ipo', 'IPO') : s === 'ECM' ? { amt: cell(r, basis, '메자닌').amt + cell(r, basis, '유상증자').amt, cnt: cell(r, basis, '메자닌').cnt + cell(r, basis, '유상증자').cnt, unk: (cell(r, basis, '메자닌').unk || 0) + (cell(r, basis, '유상증자').unk || 0) } : cell(r, basis, s);
