@@ -279,19 +279,30 @@ class Accuracy(unittest.TestCase):
         k.reparity([unknown], {"111110": dict(close=30000)}, by_name={})
         self.assertNotIn("parity", unknown)
 
-    def test_ipo_partial_failure_keeps_last_good_list(self):
-        import collect_ipo as ci
-        prev = dict(subscriptions=[dict(name="가", start="2026-12-01")], forecasts=[dict(name="나", date="2026-11-20")],
-                    listings=[dict(name="다", date="2026-11-01")], lists={})
-        fresh = dict(subscriptions=[dict(name="라", start="2026-12-12")], forecasts=None, listings=[dict(name="마", date="2026-12-05")])
-        out, ok = ci.merge_lists(prev, fresh, "2026-12-10T09:00:00+09:00")
-        self.assertEqual([x["name"] for x in out["forecasts"]], ["나"])           # 실패한 목록은 직전 정상본 유지
-        self.assertFalse(out["lists"]["forecasts"]["ok"])
-        self.assertTrue(out["lists"]["listings"]["ok"])
-        hist = ci.accumulate({}, out)
-        hist = ci.accumulate(hist, dict(listings=[dict(name="마", date="2026-12-05")], forecasts=[]))
-        self.assertEqual(sorted(hist["listings"]), ["마"])                         # 첫 페이지에서 사라져도 과거 기록은 남는다
-        self.assertFalse(ok)
+    def test_ipo_document_values(self):
+        import ipo_document as x
+        T = [
+            [["주당 공모희망가액", "9,000원 ~ 11,000원"]],      # 정정 전
+            [["주당 공모희망가액", "8,000원 ~ 10,000원"]],
+            [["항목", "내용"], ["주당 모집가액 또는 매출가액", "예정가액", "8,000원"], ["확정가액", "9,500원"],
+             ["모집총액 또는 매출총액", "예정가액", "8,000,000,000원"], ["확정가액", "9,500,000,000원"],
+             ["청약기일", "기관투자자", "개시일", "2026년 12월 9일"], ["종료일", "2026년 12월 9일"],
+             ["일반청약자", "개시일", "2026년 12월 9일(수)"], ["종료일", "2026년 12월 10일(목)"]],
+            [["구분", "공모", "합계"], ["건수", "1", "2"], ["수량", "10", "20"], ["경쟁률", "10.5", "1,234.56"]],
+            [["구분", "국내"], ["건수", "수량", "신청가격"], ["15일 확약", "1", "100", "9,000"], ["미확약", "1", "300", "9,000"], ["합 계", "2", "400", "9,000"]],
+            [["외국", "합 계"], ["건수", "수량", "신청가격", "건수", "수량", "신청가격"], ["-", "-", "-", "1", "100", "9,000"],
+             ["1", "600", "9,000", "2", "900", "9,000"], ["1", "600", "9,000", "3", "1,000", "9,000"]],
+            [["인수인", "증권의 종류", "인수수량", "인수금액", "인수대가"], ["대표", "㈜비엔케이투자증권", "보통주", "1", "1"], ["인수회사", "KB증권㈜", "보통주", "1", "1"]],
+        ]
+        v = x.confirmation(T, "")
+        self.assertEqual((v["band_low"], v["band_high"], v["final_price"], v["amount"]), (8000, 10000, 9500, 9.5e9))
+        self.assertEqual((v["start"], v["end"]), ("2026-12-09", "2026-12-10"))
+        self.assertEqual((v["inst_ratio"], v["lockup_pct"]), (1234.56, 10.0))      # 합계 열이 따로 떨어진 표
+        self.assertEqual(v["underwriters"], "BNK투자증권,KB증권")
+        r = x.result([[["구 분", "최초 배정", "청약 현황"], ["일반투자자", "100", "25.0", "7", "250", "1"]]], "3. 상장일(매매개시일) 2026년 12월 24일 (예정)")
+        self.assertEqual(r, dict(retail_ratio=2.5, list_date="2026-12-24"))
+        self.assertTrue(x.is_ipo("상장예비심사 수요예측 희망 공모가액"))
+        self.assertFalse(x.is_ipo("일반공모 유상증자 수요예측"))
 
     def test_lockup_release_rows(self):
         import dart_document as dd

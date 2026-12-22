@@ -9,7 +9,7 @@ permissions:
 jobs:
   probe:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
         with:
@@ -24,4 +24,7 @@ jobs:
           path: probe
           run-id: 50997069361
           github-token: ${{ github.token }}
-      - run: python -u scripts/ipo_probe.py
+      - env:
+          DART_API_KEY: ${{ secrets.DART_API_KEY }}
+          KRX_API_KEY: ${{ secrets.KRX_API_KEY }}
+        run: python -u scripts/ipo_probe.py

@@ -60,6 +60,7 @@ jobs:
       - name: IPO 과거 상장·수요예측 수집
         if: ${{ !inputs.investors_only && !inputs.named_only && inputs.ipo_from != '' }}
         env:
+          DART_API_KEY: ${{ secrets.DART_API_KEY }}
           IPO_HISTORY_FROM: ${{ inputs.ipo_from }}
         run: python scripts/collect_ipo.py
       - name: 인수 기관명 재수집

@@ -33,7 +33,9 @@ jobs:
       - run: pip install -r requirements.txt
       - name: 집계 규칙 검증 (실패하면 수집 중단)
         run: python -m unittest discover -s tests
-      - name: 공모주 (38커뮤니케이션)
+      - name: 공모주 (DART 증권신고서·증권발행실적보고서)
+        env:
+          DART_API_KEY: ${{ secrets.DART_API_KEY }}
         run: python scripts/collect_ipo.py
         continue-on-error: true
       - name: 메자닌·유상증자 (DART OpenAPI, 최근 60일)

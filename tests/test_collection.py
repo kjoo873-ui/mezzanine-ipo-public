@@ -87,17 +87,34 @@ class Collection(unittest.TestCase):
         lifecycle.apply_payments(deals, [event])
         self.assertNotIn("paid_confirmed", deals["1"])
 
-    def test_repeating_ipo_page_does_not_replace_history(self):
-        with tempfile.TemporaryDirectory() as tmp:
-            path = Path(tmp) / "history.json"
-            path.write_text("{}")
-            page = [dict(name="가", date="2026-10-01")]
-            with patch.object(ipo, "HIST", str(path)), patch.object(ipo.time, "sleep"), patch.object(ipo, "parse_forecasts", return_value=page):
-                with self.assertRaises(ValueError):
-                    ipo.backfill_history(dt.date(2025, 1, 1))
-                self.assertEqual(path.read_text(), "{}")
-            def parse(index):
-                return [dict(name="가" if index == 1 else "나", date=f"{2027-index}-01-01")]
-            with patch.object(ipo, "HIST", str(path)), patch.object(ipo.time, "sleep"), patch.object(ipo, "parse_forecasts", parse), patch.object(ipo, "parse_listings", parse):
-                ipo.backfill_history(dt.date(2025, 1, 1))
-                self.assertEqual(set(json.loads(path.read_text())["listings"]), {"가", "나"})
+    def test_ipo_failed_document_is_retried(self):
+        row = dict(corp_code="1", corp_name="가", report_nm="증권신고서(지분증권)", rcept_dt="20261201", rcept_no="20261201000001")
+        now = dt.datetime(2026, 12, 1, tzinfo=ipo.KST)
+        html = """<p>상장예비심사 수요예측 희망공모가액</p><table><tr><td>주당 공모희망가액</td><td>1,000원 ~ 1,500원</td></tr></table>"""
+
+        def broken(no):
+            raise RuntimeError("연결 실패")
+        with tempfile.TemporaryDirectory() as tmp, patch.object(ipo, "STATE", str(Path(tmp) / "s.json")), patch.object(collector, "listing", return_value=[row]):
+            filings = {}
+            self.assertEqual(ipo.collect(filings, now.date(), now.date(), now, broken), 1)
+            self.assertEqual(filings, {})
+            self.assertEqual(ipo.collect(filings, now.date(), now.date(), now, lambda no: soup(html)), 0)
+            self.assertEqual(filings["20261201000001"]["values"]["band_high"], 1500)
+            self.assertEqual(ipo.collect(filings, now.date(), now.date(), now, broken), 0)   # 읽은 원문은 다시 받지 않는다
+
+    def test_ipo_refiled_after_withdrawal_is_new_issue(self):
+        def f(kind, day, **values):
+            return dict(corp_code="1", corp_name="가나기업인수목적 주식회사", kind=kind, rcept_dt=day, ipo=True, seen_at=day, values=values)
+        filings = {"1": f("new", "2026-10-01", start="2026-11-12", end="2026-11-13", band_low=20.0, band_high=30.0),
+                   "2": f("withdraw", "2026-11-11"),
+                   "3": f("new", "2026-12-15", start="2027-01-13", end="2027-01-14"),
+                   "4": f("final", "2027-01-11", final_price=2000.0, amount=1e10),
+                   "5": f("report", "2027-01-18", list_date="2027-01-25", retail_ratio=3.0)}
+        rows = ipo.issues(filings)
+        self.assertEqual(len(rows), 1)
+        self.assertNotIn("band_low", rows[0])
+        lists = ipo.build(rows)
+        self.assertEqual(lists["subscriptions"][0]["name"], "가나스팩")
+        self.assertTrue(lists["listings"][0]["spac"])
+        self.assertEqual(lists["listings"][0]["offer"], 2000)
+        self.assertEqual(lists["forecasts"][0]["amount_mil"], 10000)

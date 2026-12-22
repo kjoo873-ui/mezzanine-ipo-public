@@ -99,6 +99,7 @@ def targets(deals, ipo):
     names |= {(d.get("exchange_target") or {}).get("name") for d in deals if (d.get("exchange_target") or {}).get("name")}  # 타사주 EB 교환대상
     for k in ("subscriptions", "forecasts", "listings"):
         names |= {x["name"] for x in ipo.get(k, []) if x.get("name")}
+        codes |= {x["stock_code"] for x in ipo.get(k, []) if x.get("stock_code")}
     return codes, names
 
 
@@ -133,14 +134,14 @@ def near_event_codes(deals, ipo, items, by_name, day, span=7):
     """이벤트(청약·납입·상장) 앞뒤 span일 안의 종목만 가격 이력을 남긴다 (저장소가 불어나지 않게)."""
     near = lambda s: s and abs((dt.date.fromisoformat(s) - day).days) <= span
     codes = {d["stock_code"] for d in deals if d.get("stock_code") and any(near(d.get(k)) for k in ("sub_date", "pay_date"))}
-    codes |= {by_name[x["name"]] for x in ipo.get("listings", []) if near(x.get("date")) and x["name"] in by_name}
+    codes |= {x.get("stock_code") or by_name.get(x["name"]) for x in ipo.get("listings", []) if near(x.get("date"))}
     return {c for c in codes if c in items}
 
 
 def first_days(key, ipo, day, store, fetch=None):
     """신규상장 종목의 상장일 시가·종가(공모가 대비). 상장일 하루치 자료를 한 번만 받아 ipo_firstday.json에 쌓는다.
     지난 60일 안에 상장했는데 아직 기록이 없으면 그 날짜를 따로 조회한다(수집이 쉬었던 기간도 채운다).
-    종목명은 띄어쓰기·괄호·'주식회사'를 빼고 비교한다."""
+    종목코드가 있으면 코드로, 없으면 띄어쓰기·괄호·'주식회사'를 뺀 종목명으로 찾는다."""
     import re
     fetch = fetch or (lambda d: fetch_day(key, d))
     norm = lambda x: re.sub(r"\s|\(.*?\)|주식회사|㈜", "", x or "")
@@ -151,7 +152,8 @@ def first_days(key, ipo, day, store, fetch=None):
         if not dd or not name or name in store or not (lo <= dd <= day.isoformat()):
             continue
         rows = cache.get(dd) or cache.setdefault(dd, fetch(dt.date.fromisoformat(dd)))
-        hit = next((row_item(r, m) for m, rs in rows.items() for r in rs if norm(r.get("ISU_NM")) == norm(name)), None)
+        hit = next((row_item(r, m) for m, rs in rows.items() for r in rs
+                    if (l.get("stock_code") and short_code(r.get("ISU_CD") or r.get("ISU_SRT_CD")) == l["stock_code"]) or norm(r.get("ISU_NM")) == norm(name)), None)
         if not hit or not hit.get("close"):
             continue
         offer = l.get("offer")

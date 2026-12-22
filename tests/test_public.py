@@ -19,10 +19,9 @@ import status
 class PublicData(unittest.TestCase):
     def test_public_ipo_history(self):
         from stage_data import public_ipo_history
-        from collect_ipo import accumulate
         old = {'listings': {'A': {'name': 'A', 'offer': 1000, 'raw': 'private'}}}
-        merged = accumulate(old, {'listings': [{'name': 'B', 'offer': 2000}]})
-        cleaned = public_ipo_history(merged)
+        old['listings']['B'] = {'name': 'B', 'offer': 2000}
+        cleaned = public_ipo_history(old)
         self.assertEqual(cleaned['listings']['A'], {'name': 'A', 'offer': 1000})
         self.assertEqual(cleaned['listings']['B']['offer'], 2000)
         self.assertEqual(public_ipo_history(cleaned), cleaned)

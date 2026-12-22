@@ -446,9 +446,11 @@ function renderDashboard({M, ev, invs, deals, recent, sample}) {
 
 function start([ipo, dealsF, invF, mo, issues, news, status, px, lockups, firstday]) {
   PX = px || {}; FD = firstday || {}; initTip();
-  const curVsOffer = l => { const c = (PX.items || {})[(PX.by_name || {})[l.name]]?.close; return c && l.offer && l.date <= today ? +((c / l.offer - 1) * 100).toFixed(1) : null; };
+  const curVsOffer = l => { const c = (PX.items || {})[l.stock_code || (PX.by_name || {})[l.name]]?.close; return c && l.offer && l.date <= today ? +((c / l.offer - 1) * 100).toFixed(1) : null; };
   const deals = dealsF.deals || [], invs = institutionRows(invF.rows || []);
   const invBy = {}; invs.forEach(v => (invBy[v.deal_id] ||= []).push(v));
+  // 상장 후 주가는 KRX 자료에서 붙인다 (공시에는 없음)
+  (ipo.listings || []).forEach(l => { l.open_vs_offer_pct ??= FD[l.name]?.open_vs_offer_pct ?? null; l.vs_offer_pct ??= curVsOffer(l); });
   const fcBy = Object.fromEntries((ipo.forecasts || []).map(f => [f.name, f]));
   const sample = dealsF.sample;
 
@@ -469,7 +471,7 @@ function start([ipo, dealsF, invF, mo, issues, news, status, px, lockups, firstd
     if (l.spac || /스팩/.test(l.name)) return;
     const conf = (lockups || {})[l.name];
     if (conf?.rows?.length) {   // 증권발행실적보고서에서 확인된 기간별 배정 주식 수
-      const ls = (PX.items || {})[(PX.by_name || {})[l.name]]?.listed_shares;
+      const ls = (PX.items || {})[l.stock_code || (PX.by_name || {})[l.name]]?.listed_shares;
       conf.rows.forEach(r => ev.push([r.release_date, '확약 해제', 't-lock', l.name, `${r.period} 확약 ${won(r.shares)}주 해제${ls ? ` · 상장주식의 ${(r.shares / ls * 100).toFixed(1)}%` : ''}`]));
       return;
     }
@@ -543,7 +545,7 @@ function start([ipo, dealsF, invF, mo, issues, news, status, px, lockups, firstd
         riL.slice(0, 12).map(d => `<tr data-id="${esc(d.id)}"><td>${md(decDt(d))}</td><td>${stk(d.corp_name, d.stock_code)}</td><td>${esc(d.product.replace('주주배정후 실권주 일반공모', '실권주 일반공모'))}${d.small_offering ? '·소액' : ''}</td><td class="n">${eok(d.amount)}</td><td class="n">${incPct(d) != null ? incPct(d) + '%' : '–'}</td></tr>`).join(''), '#deals')
       + box('IPO 수요예측·상장', '최근 수요예측, 스팩 제외', `${fc.length}건`, fc.length, ipoSum(fc[0]),
         ['예측일', '종목', '확정가 위치', '기관경쟁률', '첫날 종가/공모'],
-        fc.slice(0, 10).map(f => { const bp = bandPos(f), l = (ipo.listings || []).find(x => x.name === f.name); return `<tr><td>${md(f.date)}</td><td>${stk(f.name)}${l ? ` <span class="est">상장 ${md(l.date)}</span>` : ''}</td><td>${bp ? `<span class="${bp[1]}">${bp[0]}</span>` : '–'}</td><td class="n">${f.inst_ratio != null ? Math.round(f.inst_ratio).toLocaleString('ko-KR') + ':1' : '–'}</td><td class="n">${pct(FD[f.name]?.close_vs_offer_pct)}</td></tr>`; }).join(''), '#deals')
+        fc.slice(0, 10).map(f => { const bp = bandPos(f), l = (ipo.listings || []).find(x => x.name === f.name); return `<tr><td>${md(f.date)}</td><td>${stk(f.name, f.stock_code)}${l ? ` <span class="est">상장 ${md(l.date)}</span>` : ''}</td><td>${bp ? `<span class="${bp[1]}">${bp[0]}</span>` : '–'}</td><td class="n">${f.inst_ratio != null ? Math.round(f.inst_ratio).toLocaleString('ko-KR') + ':1' : '–'}</td><td class="n">${pct(FD[f.name]?.close_vs_offer_pct)}</td></tr>`; }).join(''), '#deals')
       + box('리픽싱 (전환가 조정)', '공시일 최근 14일, DART 전환가액 조정 공시', `${refs.length}건`, refs.length, refSum(refs[0]),
         ['공시일', '회사', '회차', '조정 전 → 후', '변동'],
         refs.slice(0, 12).map(x => `<tr data-id="${esc(x.d.id)}"><td>${md(x.r.date)}</td><td>${stk(x.d.corp_name, x.d.stock_code)}</td><td class="n">${serNo(x.d) ? serNo(x.d) + '회' : '–'}</td><td class="n">${won(x.r.before)} → ${won(x.r.after)}</td><td class="n ${chgPct(x.r) > 0 ? 'up' : 'dn'}">${pct(chgPct(x.r))}</td></tr>`).join(''), '#calendar');
@@ -663,7 +665,7 @@ function start([ipo, dealsF, invF, mo, issues, news, status, px, lockups, firstd
   (ipo.forecasts || []).filter(f => (f.seen_at || '').slice(0, 10) === refDay).forEach(f => {
     const pos = f.final_price == null ? '–' : f.final_price > f.band_high ? '밴드 상단 초과' : f.final_price === f.band_high ? '밴드 상단' : f.final_price < f.band_low ? '밴드 하단 미만' : f.final_price === f.band_low ? '밴드 하단' : '밴드 안';
     const s = subBy[f.name];
-    cards.push({ k: '수요예측 결과', cls: 't-ipo', html: `<div class="card"><div class="ch">${tag('IPO 수요예측 결과', 't-ipo')}${stk(f.name)}</div><ul><li><span class="k">확정가</span> <b>${won(f.final_price)}원</b> (${pos}, 밴드 ${won(f.band_low)}~${won(f.band_high)})</li><li><span class="k">기관경쟁률</span> ${f.inst_ratio != null ? Math.round(f.inst_ratio).toLocaleString('ko-KR') + ':1' : '–'}</li><li><span class="k">확약 신청률</span> ${f.lockup_pct != null ? f.lockup_pct + '%' : '–'}</li></ul><p class="nx">${s ? `다음 확인 <b>${md(s.start)}</b> 일반청약 시작` : '청약 일정 확인 전'}</p></div>` });
+    cards.push({ k: '수요예측 결과', cls: 't-ipo', html: `<div class="card"><div class="ch">${tag('IPO 수요예측 결과', 't-ipo')}${stk(f.name, f.stock_code)}</div><ul><li><span class="k">확정가</span> <b>${won(f.final_price)}원</b> (${pos}, 밴드 ${won(f.band_low)}~${won(f.band_high)})</li><li><span class="k">기관경쟁률</span> ${f.inst_ratio != null ? Math.round(f.inst_ratio).toLocaleString('ko-KR') + ':1' : '–'}</li><li><span class="k">확약 신청률</span> ${f.lockup_pct != null ? f.lockup_pct + '%' : '–'}</li></ul><p class="nx">${s ? `다음 확인 <b>${md(s.start)}</b> 일반청약 시작` : '청약 일정 확인 전'}</p></div>` });
   });
   $('todayTitle').textContent = refDay === today ? `오늘 달라진 딜 · ${md(today)}` : `최근 달라진 딜 · ${md(refDay || today)}`;
   $('todayNote').textContent = (refDay === today ? '' : '오늘은 아직 변경 공시가 없어 가장 최근 변경일을 보여 줍니다. ') + '공시 제목 대신 무엇이 바뀌었는지(변경 전 → 후)와 다음에 확인할 날짜를 보여 줍니다. 카드를 누르면 그 회차의 전체 생애를 봅니다.';
@@ -776,9 +778,9 @@ function start([ipo, dealsF, invF, mo, issues, news, status, px, lockups, firstd
 
   /* 공모주 탭 */
   const subRows = (ipo.subscriptions || []).slice().sort((a, b) => b.start.localeCompare(a.start));
-  $('subs').tBodies[0].innerHTML = subRows.map(x => `<tr><td>${stk(x.name)} ${x.start <= today && today <= x.end ? tag('청약 중', 't-list') : ''}${x.spac ? tag('스팩') : ''}</td><td>${md(x.start)}~${md(x.end)}</td><td class="n">${won(x.band_low)}~${won(x.band_high)}</td><td class="n">${won(x.final_price)}</td><td class="n">${x.retail_ratio != null ? x.retail_ratio.toLocaleString('ko-KR') + ':1' : '–'}</td><td>${esc(x.underwriters)}</td></tr>`).join('');
-  $('fc').tBodies[0].innerHTML = (ipo.forecasts || []).map(f => { const cls = f.final_price >= f.band_high ? 'up' : f.final_price < f.band_low ? 'dn' : ''; const bp = bandPos(f); return `<tr><td>${stk(f.name)}</td><td>${md(f.date)}</td><td class="n ${cls}">${won(f.final_price)}</td><td>${bp ? `<span class="${bp[1]}">${bp[0]}</span>` : '–'}</td><td class="n">${f.amount_mil != null ? (f.amount_mil / 100).toFixed(0) : '–'}</td><td class="n">${f.inst_ratio != null ? Math.round(f.inst_ratio).toLocaleString('ko-KR') + ':1' : '–'}</td><td class="n">${f.lockup_pct != null ? f.lockup_pct + '%' : '–'}</td></tr>`; }).join('');
-  $('ls').tBodies[0].innerHTML = (ipo.listings || []).map(l => { const f = fcBy[l.name] || {}; return `<tr><td>${stk(l.name)} ${l.date > today ? tag('예정') : ''}</td><td>${md(l.date)}</td><td class="n">${won(l.offer)}</td><td class="n">${f.inst_ratio != null ? Math.round(f.inst_ratio).toLocaleString('ko-KR') + ':1' : '–'}</td><td class="n">${f.lockup_pct != null ? f.lockup_pct + '%' : '–'}</td><td class="n">${pct(FD[l.name]?.open_vs_offer_pct ?? l.open_vs_offer_pct)}</td><td class="n">${pct(FD[l.name]?.close_vs_offer_pct)}</td><td class="n">${pct(l.vs_offer_pct ?? curVsOffer(l))}</td></tr>`; }).join('');
+  $('subs').tBodies[0].innerHTML = subRows.map(x => `<tr><td>${stk(x.name, x.stock_code)} ${x.start <= today && today <= x.end ? tag('청약 중', 't-list') : ''}${x.spac ? tag('스팩') : ''}</td><td>${md(x.start)}~${md(x.end)}</td><td class="n">${won(x.band_low)}~${won(x.band_high)}</td><td class="n">${won(x.final_price)}</td><td class="n">${x.retail_ratio != null ? x.retail_ratio.toLocaleString('ko-KR') + ':1' : '–'}</td><td>${esc(x.underwriters)}</td></tr>`).join('');
+  $('fc').tBodies[0].innerHTML = (ipo.forecasts || []).map(f => { const cls = f.final_price >= f.band_high ? 'up' : f.final_price < f.band_low ? 'dn' : ''; const bp = bandPos(f); return `<tr><td>${stk(f.name, f.stock_code)}</td><td>${md(f.date)}</td><td class="n ${cls}">${won(f.final_price)}</td><td>${bp ? `<span class="${bp[1]}">${bp[0]}</span>` : '–'}</td><td class="n">${f.amount_mil != null ? (f.amount_mil / 100).toFixed(0) : '–'}</td><td class="n">${f.inst_ratio != null ? Math.round(f.inst_ratio).toLocaleString('ko-KR') + ':1' : '–'}</td><td class="n">${f.lockup_pct != null ? f.lockup_pct + '%' : '–'}</td></tr>`; }).join('');
+  $('ls').tBodies[0].innerHTML = (ipo.listings || []).map(l => { const f = fcBy[l.name] || {}; return `<tr><td>${stk(l.name, l.stock_code)} ${l.date > today ? tag('예정') : ''}</td><td>${md(l.date)}</td><td class="n">${won(l.offer)}</td><td class="n">${f.inst_ratio != null ? Math.round(f.inst_ratio).toLocaleString('ko-KR') + ':1' : '–'}</td><td class="n">${f.lockup_pct != null ? f.lockup_pct + '%' : '–'}</td><td class="n">${pct(FD[l.name]?.open_vs_offer_pct ?? l.open_vs_offer_pct)}</td><td class="n">${pct(FD[l.name]?.close_vs_offer_pct)}</td><td class="n">${pct(l.vs_offer_pct ?? curVsOffer(l))}</td></tr>`; }).join('');
   const dumb = $('chart'), pts = (ipo.listings || []).filter(l => l.open_vs_offer_pct != null || l.vs_offer_pct != null);
   dumb.parentElement.style.minHeight = Math.max(300, pts.length * 26 + 50) + 'px';
   const drawDumb = () => {
@@ -867,7 +869,7 @@ function start([ipo, dealsF, invF, mo, issues, news, status, px, lockups, firstd
     let list;
     if (series === 'IPO') {
       const L2 = (ipo.listings || []).filter(l => l.date.slice(0, 7) === sel && l.date <= today);
-      $('mDeals').innerHTML = `<h2>${esc(sel.replace('-', '년 '))}월 IPO 상장 ${L2.length}건</h2><div class="scroll"><table class="stack"><thead><tr><th>종목</th><th>상장일</th><th class="n">공모가</th><th class="n">총공모액(억)</th></tr></thead><tbody>${L2.map(l => `<tr><td>${stk(l.name)} ${/스팩/.test(l.name) ? tag('스팩') : ''}</td><td>${md(l.date)}</td><td class="n">${won(l.offer)}</td><td class="n">${fcBy[l.name]?.amount_mil != null ? (fcBy[l.name].amount_mil / 100).toFixed(0) : '–'}</td></tr>`).join('') || '<tr><td colspan="4">없음</td></tr>'}</tbody></table></div>`;
+      $('mDeals').innerHTML = `<h2>${esc(sel.replace('-', '년 '))}월 IPO 상장 ${L2.length}건</h2><div class="scroll"><table class="stack"><thead><tr><th>종목</th><th>상장일</th><th class="n">공모가</th><th class="n">총공모액(억)</th></tr></thead><tbody>${L2.map(l => `<tr><td>${stk(l.name, l.stock_code)} ${/스팩/.test(l.name) ? tag('스팩') : ''}</td><td>${md(l.date)}</td><td class="n">${won(l.offer)}</td><td class="n">${fcBy[l.name]?.amount_mil != null ? (fcBy[l.name].amount_mil / 100).toFixed(0) : '–'}</td></tr>`).join('') || '<tr><td colspan="4">없음</td></tr>'}</tbody></table></div>`;
       return;
     }
     list = deals.filter(d => inMonth(d) && (series === 'ECM' || d.group === series));
