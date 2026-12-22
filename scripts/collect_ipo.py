@@ -80,6 +80,8 @@ def read_filing(row, kind, filings, now, fetch):
     before = known_ipo(filings, row["corp_code"], no)
     if kind == "withdraw":
         return dict(out, ipo=bool(before))
+    if "첨부정정" in row["report_nm"]:      # 첨부 서류만 바꾼 공시. DART가 본문 원문을 주지 않는다
+        return dict(out, ipo=bool(before), seen_at=out["rcept_dt"], values={})
     if before is not True and (kind != "new" or is_reit(row["corp_name"])):
         # IPO가 아닌 회사의 정정·실적보고서는 읽지 않는다. 앞선 신고서가 수집 기간 밖이면 정정·확정본은 직접 판정한다.
         if kind == "report" or before is False or is_reit(row["corp_name"]):
@@ -146,6 +148,14 @@ def build(rows):
     return dict(subscriptions=subs, forecasts=fcs, listings=lst)
 
 
+def recent(lists):
+    """화면에 보일 최근 목록. 신규상장 표에 나오는 종목의 수요예측 결과는 오래됐어도 함께 남긴다."""
+    out = {k: v[:LIMITS[k]] for k, v in lists.items()}
+    listed = {x["corp_code"] for x in out["listings"]}
+    out["forecasts"] += [x for x in lists["forecasts"][LIMITS["forecasts"]:] if x["corp_code"] in listed]
+    return out
+
+
 def read_company(rows, known, now, fetch):
     """한 회사의 새 공시를 접수 순서대로 읽는다. (새 기록, 읽지 못한 건수)"""
     known, added, failed = dict(known), {}, 0
@@ -206,7 +216,7 @@ def main(start=None):
         raise RuntimeError("비어 있는 목록이 있어 기존 파일을 유지합니다")
     save_json(STATE, dict(filings=filings))
     stamp = now.isoformat(timespec="seconds")
-    out = {k: v[:LIMITS[k]] for k, v in lists.items()}
+    out = recent(lists)
     out.update(updated=stamp, source=SOURCE, scope="리츠 제외, 스팩 포함",
                lists={k: dict(ok=not failed, last_success=stamp, count=len(out[k])) for k in lists})
     save_json(OUT, out)

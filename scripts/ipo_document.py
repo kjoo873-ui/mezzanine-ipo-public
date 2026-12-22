@@ -116,7 +116,10 @@ def forecast_period(tables):
             if len(row) > 1 and re.fullmatch(r"(기관투자자)?수요예측(일시|기간|일자|일|접수일시|접수기간|참여기간|실시)?(\(?주?\d*\)?)?", squeeze(row[0])):
                 got = dates(" ".join(row[1:]))
                 if got:
-                    return got[0], got[1] if len(got) > 1 else got[0]
+                    first, last = got[0], got[1] if len(got) > 1 else got[0]
+                    # 원문 날짜 오타(기간이 2주를 넘거나 거꾸로)는 마감일만 믿는다
+                    days = (dt.date.fromisoformat(last) - dt.date.fromisoformat(first)).days
+                    return (first, last) if 0 <= days <= 14 else (last, last)
     return None, None
 
 
@@ -186,7 +189,7 @@ def underwriters(tables):
             if len(row) < 4 or not re.search(r"대표|인수|주선|공동|주관", role):
                 continue
             name = re.sub(r"㈜|\(주\)|주식회사", "", row[1]).strip()
-            name = re.sub(r"^㈜?비엔케이", "BNK", re.sub(r"^케이비", "KB", re.sub(r"^엔에이치", "NH", name)))
+            name = re.sub(r"^㈜?비엔케이", "BNK", re.sub(r"^케이비", "KB", re.sub(r"^엔에이치", "NH", re.sub(r"^아이비케이", "IBK", name))))
             if name and name not in names:
                 names.append(name)
         if names:

@@ -1,0 +1,5368 @@
+{
+ "filings": {
+  "20260728000487": {
+   "corp_code": "01564514",
+   "corp_name": "글로벌테크놀로지",
+   "ipo": true,
+   "kind": "new",
+   "rcept_dt": "2026-07-28",
+   "report_nm": "[첨부추가]증권신고서(지분증권)",
+   "seen_at": "2026-07-28",
+   "stock_code": "486510",
+   "values": {
+    "band_high": 15000.0,
+    "band_low": 13000.0,
+    "end": "2026-09-17",
+    "forecast_end": "2026-09-11",
+    "forecast_start": "2026-09-07",
+    "start": "2026-09-16",
+    "underwriters": "한국투자증권"
+   }
+  },
+  "20260728000498": {
+   "corp_code": "00508344",
+   "corp_name": "SK디앤디",
+   "ipo": false,
+   "kind": "new",
+   "rcept_dt": "2026-07-28",
+   "report_nm": "증권신고서(지분증권)",
+   "stock_code": "210980"
+  },
+  "20260729000264": {
+   "corp_code": "02030166",
+   "corp_name": "엔에이치스팩34호",
+   "ipo": true,
+   "kind": "new",
+   "rcept_dt": "2026-07-29",
+   "report_nm": "증권신고서(지분증권)",
+   "seen_at": "2026-07-29",
+   "stock_code": "0197V0",
+   "values": {
+    "band_high": 2000.0,
+    "band_low": 2000.0,
+    "end": "2026-09-02",
+    "forecast_end": "2026-08-25",
+    "forecast_start": "2026-08-24",
+    "start": "2026-09-01",
+    "underwriters": "NH투자증권"
+   }
+  },
+  "20260729000302": {
+   "corp_code": "01867688",
+   "corp_name": "와이즈플래닛컴퍼니",
+   "ipo": true,
+   "kind": "new",
+   "rcept_dt": "2026-07-29",
+   "report_nm": "[첨부추가]증권신고서(지분증권)",
+   "seen_at": "2026-07-29",
+   "stock_code": "0010S0",
+   "values": {
+    "band_high": 12000.0,
+    "band_low": 10000.0,
+    "end": "2026-09-15",
+    "forecast_end": "2026-09-10",
+    "forecast_start": "2026-09-04",
+    "start": "2026-09-14",
+    "underwriters": "대신증권"
+   }
+  },
+  "20260729000423": {
+   "corp_code": "01586923",
+   "corp_name": "스카이랩스",
+   "ipo": true,
+   "kind": "amend",
+   "rcept_dt": "2026-07-29",
+   "report_nm": "[기재정정]증권신고서(지분증권)",
+   "seen_at": "2026-07-29",
+   "stock_code": "386380",
+   "values": {
+    "band_high": 16000.0,
+    "band_low": 13000.0,
+    "end": "2026-08-27",
+    "forecast_end": "2026-08-21",
+    "forecast_start": "2026-08-14",
+    "start": "2026-08-26",
+    "underwriters": "한국투자증권"
+   }
+  },
+  "20260729000518": {
+   "corp_code": "01586923",
+   "corp_name": "스카이랩스",
+   "ipo": true,
+   "kind": "amend",
+   "rcept_dt": "2026-07-29",
+   "report_nm": "[기재정정]증권신고서(지분증권)",
+   "seen_at": "2026-07-29",
+   "stock_code": "386380",
+   "values": {
+    "band_high": 16000.0,
+    "band_low": 13000.0,
+    "end": "2026-08-27",
+    "forecast_end": "2026-08-21",
+    "forecast_start": "2026-08-14",
+    "start": "2026-08-26",
+    "underwriters": "한국투자증권"
+   }
+  },
+  "20260730000399": {
+   "corp_code": "00412348",
+   "corp_name": "LB세미콘",
+   "ipo": false,
+   "kind": "final",
+   "rcept_dt": "2026-07-30",
+   "report_nm": "[발행조건확정]증권신고서(지분증권)",
+   "stock_code": "061970"
+  },
+  "20260730000407": {
+   "corp_code": "00298447",
+   "corp_name": "아모텍",
+   "ipo": false,
+   "kind": "final",
+   "rcept_dt": "2026-07-30",
+   "report_nm": "[발행조건확정]증권신고서(지분증권)",
+   "stock_code": "052710"
+  },
+  "20260731000385": {
+   "corp_code": "00336817",
+   "corp_name": "HLB제약",
+   "ipo": false,
+   "kind": "amend",
+   "rcept_dt": "2026-07-31",
+   "report_nm": "[기재정정]증권신고서(지분증권)",
+   "stock_code": "047920"
+  },
+  "20260731000443": {
+   "corp_code": "01461730",
+   "corp_name": "딜리셔스",
+   "ipo": true,
+   "kind": "final",
+   "rcept_dt": "2026-07-31",
+   "report_nm": "[발행조건확정]증권신고서(지분증권)",
+   "seen_at": "2026-07-31",
+   "stock_code": "483350",
+   "values": {
+    "amount": 15400000000.0,
+    "band_high": 7000.0,
+    "band_low": 5000.0,
+    "end": "2026-08-04",
+    "final_price": 7000.0,
+    "inst_ratio": 184.06,
+    "lockup_pct": 0.1,
+    "start": "2026-08-03",
+    "underwriters": "한국투자증권"
+   }
+  },
+  "20260803000165": {
+   "corp_code": "00920731",
+   "corp_name": "케이앤에스아이앤씨",
+   "ipo": true,
+   "kind": "final",
+   "rcept_dt": "2026-08-03",
+   "report_nm": "[발행조건확정]증권신고서(지분증권)",
+   "seen_at": "2026-08-03",
+   "stock_code": "487400",
+   "values": {
+    "amount": 26400000000.0,
+    "band_high": 11000.0,
+    "band_low": 9000.0,
+    "end": "2026-08-05",
+    "final_price": 11000.0,
+    "inst_ratio": 938.24,
+    "lockup_pct": 0.78,
+    "start": "2026-08-04",
+    "underwriters": "IBK투자증권"
+   }
+  },
+  "20260803000237": {
+   "corp_code": "00336817",
+   "corp_name": "HLB제약",
+   "ipo": false,
+   "kind": "final",
+   "rcept_dt": "2026-08-03",
+   "report_nm": "[발행조건확정]증권신고서(지분증권)",
+   "stock_code": "047920"
+  },
+  "20260803000319": {
+   "corp_code": "01722066",
+   "corp_name": "빅웨이브로보틱스",
+   "ipo": true,
+   "kind": "amend",
+   "rcept_dt": "2026-08-03",
+   "report_nm": "[기재정정]증권신고서(지분증권)",
+   "seen_at": "2026-08-03",
+   "stock_code": "0035S0",
+   "values": {
+    "band_high": 24000.0,
+    "band_low": 20000.0,
+    "end": "2026-09-17",
+    "forecast_end": "2026-09-11",
+    "forecast_start": "2026-09-07",
+    "start": "2026-09-16",
+    "underwriters": "유진투자증권,미래에셋증권"
+   }
+  },
+  "20260803000418": {
+   "corp_code": "01181515",
+   "corp_name": "엘앤씨바이오",
+   "ipo": false,
+   "kind": "new",
+   "rcept_dt": "2026-08-03",
+   "report_nm": "증권신고서(지분증권)",
+   "stock_code": "290650"
+  },
+  "20260803000442": {
+   "corp_code": "01409022",
+   "corp_name": "페니트리움바이오",
+   "ipo": false,
+   "kind": "final",
+   "rcept_dt": "2026-08-03",
+   "report_nm": "[발행조건확정]증권신고서(지분증권)",
+   "stock_code": "187660"
+  },
+  "20260804000332": {
+   "corp_code": "01801026",
+   "corp_name": "브릴스",
+   "ipo": true,
+   "kind": "amend",
+   "rcept_dt": "2026-08-04",
+   "report_nm": "[기재정정]증권신고서(지분증권)",
+   "seen_at": "2026-08-04",
+   "stock_code": "468670",
+   "values": {
+    "band_high": 19500.0,
+    "band_low": 16500.0,
+    "end": "2026-09-09",
+    "forecast_end": "2026-09-04",
+    "forecast_start": "2026-08-31",
+    "start": "2026-09-08",
+    "underwriters": "IBK투자증권"
+   }
+  },
+  "20260804000402": {
+   "corp_code": "00960623",
+   "corp_name": "덕산넵코어스",
+   "ipo": true,
+   "kind": "amend",
+   "rcept_dt": "2026-08-04",
+   "report_nm": "[기재정정]증권신고서(지분증권)",
+   "seen_at": "2026-08-04",
+   "stock_code": "266690",
+   "values": {
+    "band_high": 14600.0,
+    "band_low": 12400.0,
+    "end": "2026-09-17",
+    "forecast_end": "2026-09-14",
+    "forecast_start": "2026-09-08",
+    "start": "2026-09-16",
+    "underwriters": "대신증권"
+   }
+  },
+  "20260804000540": {
+   "corp_code": "01049422",
+   "corp_name": "썸에이지",
+   "ipo": false,
+   "kind": "final",
+   "rcept_dt": "2026-08-04",
+   "report_nm": "[발행조건확정]증권신고서(지분증권)",
+   "stock_code": "208640"
+  },
+  "20260806000184": {
+   "corp_code": "00547510",
+   "corp_name": "툴젠",
+   "ipo": false,
+   "kind": "final",
+   "rcept_dt": "2026-08-06",
+   "report_nm": "[발행조건확정]증권신고서(지분증권)",
+   "stock_code": "199800"
+  },
+  "20260806000333": {
+   "corp_code": "01461730",
+   "corp_name": "딜리셔스",
+   "ipo": true,
+   "kind": "report",
+   "rcept_dt": "2026-08-06",
+   "report_nm": "증권발행실적보고서",
+   "seen_at": "2026-08-06",
+   "stock_code": "483350",
+   "values": {
+    "list_date": "2026-08-12",
+    "retail_ratio": 10.29
+   }
+  },
+  "20260807000501": {
+   "corp_code": "00920731",
+   "corp_name": "케이앤에스아이앤씨",
+   "ipo": true,
+   "kind": "report",
+   "rcept_dt": "2026-08-07",
+   "report_nm": "증권발행실적보고서",
+   "seen_at": "2026-08-07",
+   "stock_code": "487400",
+   "values": {
+    "list_date": "2026-08-13",
+    "retail_ratio": 1079.55
+   }
+  },
+  "20260807000525": {
+   "corp_code": "00920731",
+   "corp_name": "케이앤에스아이앤씨",
+   "ipo": true,
+   "kind": "report",
+   "rcept_dt": "2026-08-07",
+   "report_nm": "[기재정정]증권발행실적보고서",
+   "seen_at": "2026-08-07",
+   "stock_code": "487400",
+   "values": {
+    "list_date": "2026-08-13",
+    "retail_ratio": 1079.55
+   }
+  },
+  "20260807000567": {
+   "corp_code": "01160363",
+   "corp_name": "에코프로비엠",
+   "ipo": false,
+   "kind": "amend",
+   "rcept_dt": "2026-08-07",
+   "report_nm": "[기재정정]증권신고서(지분증권)",
+   "stock_code": "247540"
+  },
+  "20260810000140": {
+   "corp_code": "01588897",
+   "corp_name": "니어스랩",
+   "ipo": true,
+   "kind": "amend",
+   "rcept_dt": "2026-08-10",
+   "report_nm": "[기재정정]증권신고서(지분증권)",
+   "seen_at": "2026-08-10",
+   "stock_code": "417030",
+   "values": {
+    "band_high": 41200.0,
+    "band_low": 30000.0,
+    "end": "2026-08-13",
+    "forecast_end": "2026-08-07",
+    "forecast_start": "2026-08-03",
+    "start": "2026-08-12",
+    "underwriters": "삼성증권"
+   }
+  },
+  "20260810000663": {
+   "corp_code": "01947443",
+   "corp_name": "해치텍",
+   "ipo": true,
+   "kind": "final",
+   "rcept_dt": "2026-08-10",
+   "report_nm": "[발행조건확정]증권신고서(지분증권)",
+   "seen_at": "2026-08-10",
+   "stock_code": "0155E0",
+   "values": {
+    "amount": 23000000000.0,
+    "band_high": 28000.0,
+    "band_low": 23000.0,
+    "end": "2026-08-13",
+    "final_price": 23000.0,
+    "inst_ratio": 101.91,
+    "lockup_pct": 15.08,
+    "start": "2026-08-12",
+    "underwriters": "DB증권"
+   }
+  },
+  "20260810000682": {
+   "corp_code": "00229085",
+   "corp_name": "기도산업",
+   "ipo": true,
+   "kind": "final",
+   "rcept_dt": "2026-08-10",
+   "report_nm": "[발행조건확정]증권신고서(지분증권)",
+   "seen_at": "2026-08-10",
+   "stock_code": "282620",
+   "values": {
+    "amount": 48280000000.0,
+    "band_high": 28400.0,
+    "band_low": 24800.0,
+    "end": "2026-08-12",
+    "final_price": 28400.0,
+    "inst_ratio": 213.31,
+    "lockup_pct": 0.0,
+    "start": "2026-08-11",
+    "underwriters": "미래에셋증권,삼성증권"
+   }
+  },
+  "20260810000699": {
+   "corp_code": "00508344",
+   "corp_name": "SK디앤디",
+   "ipo": false,
+   "kind": "amend",
+   "rcept_dt": "2026-08-10",
+   "report_nm": "[기재정정]증권신고서(지분증권)",
+   "stock_code": "210980"
+  },
+  "20260811000060": {
+   "corp_code": "01588897",
+   "corp_name": "니어스랩",
+   "ipo": true,
+   "kind": "final",
+   "rcept_dt": "2026-08-11",
+   "report_nm": "[발행조건확정]증권신고서(지분증권)",
+   "seen_at": "2026-08-11",
+   "stock_code": "417030",
+   "values": {
+    "amount": 37492000000.0,
+    "band_high": 41200.0,
+    "band_low": 30000.0,
+    "end": "2026-08-13",
+    "final_price": 41200.0,
+    "inst_ratio": 743.49,
+    "lockup_pct": 1.26,
+    "start": "2026-08-12",
+    "underwriters": "삼성증권"
+   }
+  },
+  "20260811000461": {
+   "corp_code": "01593668",
+   "corp_name": "센서뷰",
+   "ipo": false,
+   "kind": "final",
+   "rcept_dt": "2026-08-11",
+   "report_nm": "[발행조건확정]증권신고서(지분증권)",
+   "stock_code": "321370"
+  },
+  "20260811000565": {
+   "corp_code": "01784914",
+   "corp_name": "클로봇",
+   "ipo": false,
+   "kind": "final",
+   "rcept_dt": "2026-08-11",
+   "report_nm": "[발행조건확정]증권신고서(지분증권)",
+   "stock_code": "466100"
+  },
+  "20260812000852": {
+   "corp_code": "00231691",
+   "corp_name": "판타지오",
+   "ipo": false,
+   "kind": "amend",
+   "rcept_dt": "2026-08-12",
+   "report_nm": "[기재정정]증권신고서(지분증권)",
+   "stock_code": "032800"
+  },
+  "20260813001038": {
+   "corp_code": "02032155",
+   "corp_name": "KB제34호스팩",
+   "ipo": true,
+   "kind": "new",
+   "rcept_dt": "2026-08-13",
+   "report_nm": "증권신고서(지분증권)",
+   "seen_at": "2026-08-13",
+   "stock_code": "0209J0",
+   "values": {
+    "band_high": 2000.0,
+    "band_low": 2000.0,
+    "end": "2026-09-11",
+    "forecast_end": "2026-09-07",
+    "forecast_start": "2026-09-04",
+    "start": "2026-09-10",
+    "underwriters": "KB증권"
+   }
+  },
+  "20260813001707": {
+   "corp_code": "01876251",
+   "corp_name": "네오사피엔스",
+   "ipo": true,
+   "kind": "amend",
+   "rcept_dt": "2026-08-13",
+   "report_nm": "[기재정정]증권신고서(지분증권)",
+   "seen_at": "2026-08-13",
+   "stock_code": "0161M0",
+   "values": {
+    "band_high": 15800.0,
+    "band_low": 13800.0,
+    "end": "2026-09-09",
+    "forecast_end": "2026-09-04",
+    "forecast_start": "2026-08-31",
+    "start": "2026-09-08",
+    "underwriters": "대신증권"
+   }
+  },
+  "20260813001779": {
+   "corp_code": "02032155",
+   "corp_name": "KB제34호스팩",
+   "ipo": true,
+   "kind": "amend",
+   "rcept_dt": "2026-08-13",
+   "report_nm": "[기재정정]증권신고서(지분증권)",
+   "seen_at": "2026-08-13",
+   "stock_code": "0209J0",
+   "values": {
+    "band_high": 2000.0,
+    "band_low": 2000.0,
+    "end": "2026-09-11",
+    "forecast_end": "2026-09-07",
+    "forecast_start": "2026-09-04",
+    "start": "2026-09-10",
+    "underwriters": "KB증권"
+   }
+  },
+  "20260814001272": {
+   "corp_code": "00336817",
+   "corp_name": "HLB제약",
+   "ipo": false,
+   "kind": "amend",
+   "rcept_dt": "2026-08-14",
+   "report_nm": "[기재정정]증권신고서(지분증권)",
+   "stock_code": "047920"
+  },
+  "20260814001904": {
+   "corp_code": "00229085",
+   "corp_name": "기도산업",
+   "ipo": true,
+   "kind": "report",
+   "rcept_dt": "2026-08-14",
+   "report_nm": "증권발행실적보고서",
+   "seen_at": "2026-08-14",
+   "stock_code": "282620",
+   "values": {
+    "list_date": "2026-08-21",
+    "retail_ratio": 5.51
+   }
+  },
+  "20260814003174": {
+   "corp_code": "01053540",
+   "corp_name": "퓨쳐켐",
+   "ipo": false,
+   "kind": "amend",
+   "rcept_dt": "2026-08-14",
+   "report_nm": "[기재정정]증권신고서(지분증권)",
+   "stock_code": "220100"
+  },
+  "20260814003426": {
+   "corp_code": "01876251",
+   "corp_name": "네오사피엔스",
+   "ipo": true,
+   "kind": "amend",
+   "rcept_dt": "2026-08-14",
+   "report_nm": "[기재정정]증권신고서(지분증권)",
+   "seen_at": "2026-08-14",
+   "stock_code": "0161M0",
+   "values": {
+    "band_high": 15800.0,
+    "band_low": 13800.0,
+    "end": "2026-09-11",
+    "forecast_end": "2026-09-08",
+    "forecast_start": "2026-09-02",
+    "start": "2026-09-10",
+    "underwriters": "대신증권"
+   }
+  },
+  "20260814003954": {
+   "corp_code": "01053540",
+   "corp_name": "퓨쳐켐",
+   "ipo": false,
+   "kind": "amend",
+   "rcept_dt": "2026-08-14",
+   "report_nm": "[첨부정정]증권신고서(지분증권)",
+   "stock_code": "220100"
+  },
+  "20260814003982": {
+   "corp_code": "00336817",
+   "corp_name": "HLB제약",
+   "ipo": false,
+   "kind": "amend",
+   "rcept_dt": "2026-08-14",
+   "report_nm": "[첨부정정]증권신고서(지분증권)",
+   "stock_code": "047920"
+  },
+  "20260814004091": {
+   "corp_code": "02029258",
+   "corp_name": "한국제17호스팩",
+   "ipo": true,
+   "kind": "new",
+   "rcept_dt": "2026-08-14",
+   "report_nm": "증권신고서(지분증권)",
+   "seen_at": "2026-08-14",
+   "stock_code": "0200G0",
+   "values": {
+    "band_high": 2000.0,
+    "band_low": 2000.0,
+    "end": "2026-09-11",
+    "forecast_end": "2026-09-08",
+    "forecast_start": "2026-09-07",
+    "start": "2026-09-10",
+    "underwriters": "한국투자증권"
+   }
+  },
+  "20260814004100": {
+   "corp_code": "00102618",
+   "corp_name": "계양전기",
+   "ipo": false,
+   "kind": "amend",
+   "rcept_dt": "2026-08-14",
+   "report_nm": "[기재정정]증권신고서(지분증권)",
+   "stock_code": "012200"
+  },
+  "20260814004199": {
+   "corp_code": "00960623",
+   "corp_name": "덕산넵코어스",
+   "ipo": true,
+   "kind": "amend",
+   "rcept_dt": "2026-08-14",
+   "report_nm": "[기재정정]증권신고서(지분증권)",
+   "seen_at": "2026-08-14",
+   "stock_code": "266690",
+   "values": {
+    "band_high": 14600.0,
+    "band_low": 12400.0,
+    "end": "2026-09-17",
+    "forecast_end": "2026-09-14",
+    "forecast_start": "2026-09-08",
+    "start": "2026-09-16",
+    "underwriters": "대신증권"
+   }
+  },
+  "20260814004252": {
+   "corp_code": "00963976",
+   "corp_name": "SG",
+   "ipo": false,
+   "kind": "amend",
+   "rcept_dt": "2026-08-14",
+   "report_nm": "[기재정정]증권신고서(지분증권)",
+   "stock_code": "255220"
+  },
+  "20260818000023": {
+   "corp_code": "01947443",
+   "corp_name": "해치텍",
+   "ipo": true,
+   "kind": "report",
+   "rcept_dt": "2026-08-18",
+   "report_nm": "증권발행실적보고서",
+   "seen_at": "2026-08-18",
+   "stock_code": "0155E0",
+   "values": {
+    "list_date": "2026-08-25",
+    "retail_ratio": 25.73
+   }
+  },
+  "20260818000030": {
+   "corp_code": "01588897",
+   "corp_name": "니어스랩",
+   "ipo": true,
+   "kind": "report",
+   "rcept_dt": "2026-08-18",
+   "report_nm": "증권발행실적보고서",
+   "seen_at": "2026-08-18",
+   "stock_code": "417030",
+   "values": {
+    "list_date": "2026-08-24",
+    "retail_ratio": 529.99
+   }
+  },
+  "20260818000130": {
+   "corp_code": "01867688",
+   "corp_name": "와이즈플래닛컴퍼니",
+   "ipo": true,
+   "kind": "amend",
+   "rcept_dt": "2026-08-18",
+   "report_nm": "[기재정정]증권신고서(지분증권)",
+   "seen_at": "2026-08-18",
+   "stock_code": "0010S0",
+   "values": {
+    "band_high": 12000.0,
+    "band_low": 10000.0,
+    "end": "2026-09-15",
+    "forecast_end": "2026-09-10",
+    "forecast_start": "2026-09-04",
+    "start": "2026-09-14",
+    "underwriters": "대신증권"
+   }
+  },
+  "20260818000235": {
+   "corp_code": "00508344",
+   "corp_name": "SK디앤디",
+   "ipo": false,
+   "kind": "amend",
+   "rcept_dt": "2026-08-18",
+   "report_nm": "[기재정정]증권신고서(지분증권)",
+   "stock_code": "210980"
+  },
+  "20260818000258": {
+   "corp_code": "01160363",
+   "corp_name": "에코프로비엠",
+   "ipo": false,
+   "kind": "amend",
+   "rcept_dt": "2026-08-18",
+   "report_nm": "[기재정정]증권신고서(지분증권)",
+   "stock_code": "247540"
+  },
+  "20260818000282": {
+   "corp_code": "01181515",
+   "corp_name": "엘앤씨바이오",
+   "ipo": false,
+   "kind": "amend",
+   "rcept_dt": "2026-08-18",
+   "report_nm": "[기재정정]증권신고서(지분증권)",
+   "stock_code": "290650"
+  },
+  "20260818000303": {
+   "corp_code": "00252269",
+   "corp_name": "아이에이",
+   "ipo": false,
+   "kind": "amend",
+   "rcept_dt": "2026-08-18",
+   "report_nm": "[정정제출요구]증권신고서(지분증권)",
+   "stock_code": "038880"
+  },
+  "20260819000337": {
+   "corp_code": "01564514",
+   "corp_name": "글로벌테크놀로지",
+   "ipo": true,
+   "kind": "amend",
+   "rcept_dt": "2026-08-19",
+   "report_nm": "[기재정정]증권신고서(지분증권)",
+   "seen_at": "2026-08-19",
+   "stock_code": "486510",
+   "values": {
+    "band_high": 15000.0,
+    "band_low": 13000.0,
+    "end": "2026-09-17",
+    "forecast_end": "2026-09-11",
+    "forecast_start": "2026-09-07",
+    "start": "2026-09-16",
+    "underwriters": "한국투자증권"
+   }
+  },
+  "20260820000306": {
+   "corp_code": "00547510",
+   "corp_name": "툴젠",
+   "ipo": false,
+   "kind": "amend",
+   "rcept_dt": "2026-08-20",
+   "report_nm": "[기재정정]증권신고서(지분증권)",
+   "stock_code": "199800"
+  },
+  "20260820000428": {
+   "corp_code": "01397903",
+   "corp_name": "엔젠바이오",
+   "ipo": false,
+   "kind": "amend",
+   "rcept_dt": "2026-08-20",
+   "report_nm": "[기재정정]증권신고서(지분증권)",
+   "stock_code": "354200"
+  },
+  "20260821000368": {
+   "corp_code": "01028933",
+   "corp_name": "멜콘",
+   "ipo": true,
+   "kind": "new",
+   "rcept_dt": "2026-08-21",
+   "report_nm": "증권신고서(지분증권)",
+   "seen_at": "2026-08-21",
+   "stock_code": "179880",
+   "values": {
+    "band_high": 12300.0,
+    "band_low": 10700.0,
+    "end": "2026-10-02",
+    "forecast_end": "2026-09-22",
+    "forecast_start": "2026-09-16",
+    "start": "2026-10-01",
+    "underwriters": "대신증권"
+   }
+  },
+  "20260821000538": {
+   "corp_code": "01722066",
+   "corp_name": "빅웨이브로보틱스",
+   "ipo": true,
+   "kind": "amend",
+   "rcept_dt": "2026-08-21",
+   "report_nm": "[기재정정]증권신고서(지분증권)",
+   "seen_at": "2026-08-21",
+   "stock_code": "0035S0",
+   "values": {
+    "band_high": 18000.0,
+    "band_low": 15000.0,
+    "end": "2026-09-16",
+    "forecast_end": "2026-09-11",
+    "forecast_start": "2026-09-07",
+    "start": "2026-09-15",
+    "underwriters": "유진투자증권,미래에셋증권"
+   }
+  },
+  "20260821000670": {
+   "corp_code": "01754737",
+   "corp_name": "엘리스",
+   "ipo": true,
+   "kind": "new",
+   "rcept_dt": "2026-08-21",
+   "report_nm": "증권신고서(지분증권)",
+   "seen_at": "2026-08-21",
+   "stock_code": "0158S0",
+   "values": {
+    "band_high": 90500.0,
+    "band_low": 70400.0,
+    "end": "2026-09-21",
+    "forecast_end": "2026-09-15",
+    "forecast_start": "2026-09-09",
+    "start": "2026-09-18",
+    "underwriters": "미래에셋증권,삼성증권"
+   }
+  },
+  "20260821000673": {
+   "corp_code": "00230814",
+   "corp_name": "휴림에이텍",
+   "ipo": false,
+   "kind": "amend",
+   "rcept_dt": "2026-08-21",
+   "report_nm": "[기재정정]증권신고서(지분증권)",
+   "stock_code": "078590"
+  },
+  "20260824000116": {
+   "corp_code": "02032155",
+   "corp_name": "KB제34호스팩",
+   "ipo": true,
+   "kind": "amend",
+   "rcept_dt": "2026-08-24",
+   "report_nm": "[기재정정]증권신고서(지분증권)",
+   "seen_at": "2026-08-24",
+   "stock_code": "0209J0",
+   "values": {
+    "band_high": 2000.0,
+    "band_low": 2000.0,
+    "end": "2026-09-11",
+    "forecast_end": "2026-09-07",
+    "forecast_start": "2026-09-04",
+    "start": "2026-09-10",
+    "underwriters": "KB증권"
+   }
+  },
+  "20260825000318": {
+   "corp_code": "01956751",
+   "corp_name": "래블업",
+   "ipo": true,
+   "kind": "new",
+   "rcept_dt": "2026-08-25",
+   "report_nm": "증권신고서(지분증권)",
+   "seen_at": "2026-08-25",
+   "stock_code": "0147B0",
+   "values": {
+    "band_high": 23000.0,
+    "band_low": 20000.0,
+    "end": "2026-10-13",
+    "forecast_end": "2026-10-02",
+    "forecast_start": "2026-09-28",
+    "start": "2026-10-12",
+    "underwriters": "NH투자증권"
+   }
+  },
+  "20260825000319": {
+   "corp_code": "01801026",
+   "corp_name": "브릴스",
+   "ipo": true,
+   "kind": "amend",
+   "rcept_dt": "2026-08-25",
+   "report_nm": "[기재정정]증권신고서(지분증권)",
+   "seen_at": "2026-08-25",
+   "stock_code": "468670",
+   "values": {
+    "band_high": 19500.0,
+    "band_low": 16500.0,
+    "end": "2026-09-18",
+    "forecast_end": "2026-09-15",
+    "forecast_start": "2026-09-09",
+    "start": "2026-09-17",
+    "underwriters": "IBK투자증권"
+   }
+  },
+  "20260825000417": {
+   "corp_code": "01586923",
+   "corp_name": "스카이랩스",
+   "ipo": true,
+   "kind": "final",
+   "rcept_dt": "2026-08-25",
+   "report_nm": "[발행조건확정]증권신고서(지분증권)",
+   "seen_at": "2026-08-25",
+   "stock_code": "386380",
+   "values": {
+    "amount": 20000000000.0,
+    "band_high": 16000.0,
+    "band_low": 13000.0,
+    "end": "2026-08-27",
+    "final_price": 10000.0,
+    "inst_ratio": 63.41,
+    "lockup_pct": 0.17,
+    "start": "2026-08-26",
+    "underwriters": "한국투자증권"
+   }
+  },
+  "20260825000476": {
+   "corp_code": "01801026",
+   "corp_name": "브릴스",
+   "ipo": true,
+   "kind": "amend",
+   "rcept_dt": "2026-08-25",
+   "report_nm": "[기재정정]증권신고서(지분증권)",
+   "seen_at": "2026-08-25",
+   "stock_code": "468670",
+   "values": {
+    "band_high": 19500.0,
+    "band_low": 16500.0,
+    "end": "2026-09-18",
+    "forecast_end": "2026-09-15",
+    "forecast_start": "2026-09-09",
+    "start": "2026-09-17",
+    "underwriters": "IBK투자증권"
+   }
+  },
+  "20260826000506": {
+   "corp_code": "02032951",
+   "corp_name": "에스케이증권제14호기업인수목적",
+   "ipo": true,
+   "kind": "new",
+   "rcept_dt": "2026-08-26",
+   "report_nm": "증권신고서(지분증권)",
+   "seen_at": "2026-08-26",
+   "stock_code": "0205H0",
+   "values": {
+    "band_high": 2000.0,
+    "band_low": 2000.0,
+    "end": "2026-10-16",
+    "forecast_end": "2026-10-13",
+    "forecast_start": "2026-10-12",
+    "start": "2026-10-15",
+    "underwriters": "SK증권"
+   }
+  },
+  "20260827000823": {
+   "corp_code": "00960623",
+   "corp_name": "덕산넵코어스",
+   "ipo": true,
+   "kind": "amend",
+   "rcept_dt": "2026-08-27",
+   "report_nm": "[기재정정]증권신고서(지분증권)",
+   "seen_at": "2026-08-27",
+   "stock_code": "266690",
+   "values": {
+    "band_high": 14600.0,
+    "band_low": 12400.0,
+    "end": "2026-09-17",
+    "forecast_end": "2026-09-14",
+    "forecast_start": "2026-09-08",
+    "start": "2026-09-16",
+    "underwriters": "대신증권"
+   }
+  },
+  "20260827000991": {
+   "corp_code": "00766106",
+   "corp_name": "엣지파운드리",
+   "ipo": false,
+   "kind": "amend",
+   "rcept_dt": "2026-08-27",
+   "report_nm": "[정정제출요구][기재정정]증권신고서(지분증권)",
+   "stock_code": "105550"
+  },
+  "20260827001060": {
+   "corp_code": "01158632",
+   "corp_name": "진코스텍",
+   "ipo": true,
+   "kind": "new",
+   "rcept_dt": "2026-08-27",
+   "report_nm": "증권신고서(지분증권)",
+   "seen_at": "2026-08-27",
+   "stock_code": "250030",
+   "values": {
+    "band_high": 23500.0,
+    "band_low": 19500.0,
+    "end": "2026-10-06",
+    "forecast_end": "2026-09-16",
+    "forecast_start": "2026-09-16",
+    "start": "2026-10-02",
+    "underwriters": "하나증권"
+   }
+  },
+  "20260828000881": {
+   "corp_code": "02030166",
+   "corp_name": "엔에이치스팩34호",
+   "ipo": true,
+   "kind": "final",
+   "rcept_dt": "2026-08-28",
+   "report_nm": "[발행조건확정]증권신고서(지분증권)",
+   "seen_at": "2026-08-28",
+   "stock_code": "0197V0",
+   "values": {
+    "amount": 17000000000.0,
+    "band_high": 2000.0,
+    "band_low": 2000.0,
+    "end": "2026-09-02",
+    "final_price": 2000.0,
+    "inst_ratio": 1160.7,
+    "lockup_pct": 0.0,
+    "start": "2026-09-01",
+    "underwriters": "NH투자증권"
+   }
+  },
+  "20260828000997": {
+   "corp_code": "02029258",
+   "corp_name": "한국제17호스팩",
+   "ipo": true,
+   "kind": "amend",
+   "rcept_dt": "2026-08-28",
+   "report_nm": "[기재정정]증권신고서(지분증권)",
+   "seen_at": "2026-08-28",
+   "stock_code": "0200G0",
+   "values": {
+    "band_high": 2000.0,
+    "band_low": 2000.0,
+    "end": "2026-09-11",
+    "forecast_end": "2026-09-08",
+    "forecast_start": "2026-09-07",
+    "start": "2026-09-10",
+    "underwriters": "한국투자증권"
+   }
+  },
+  "20260828001646": {
+   "corp_code": "01344202",
+   "corp_name": "뷰노",
+   "ipo": false,
+   "kind": "new",
+   "rcept_dt": "2026-08-28",
+   "report_nm": "증권신고서(지분증권)",
+   "stock_code": "338220"
+  },
+  "20260828001676": {
+   "corp_code": "00877059",
+   "corp_name": "삼성바이오로직스",
+   "ipo": false,
+   "kind": "new",
+   "rcept_dt": "2026-08-28",
+   "report_nm": "증권신고서(지분증권)",
+   "stock_code": "207940"
+  },
+  "20260828001853": {
+   "corp_code": "01705740",
+   "corp_name": "엠비디",
+   "ipo": true,
+   "kind": "new",
+   "rcept_dt": "2026-08-28",
+   "report_nm": "증권신고서(지분증권)",
+   "seen_at": "2026-08-28",
+   "stock_code": "498150",
+   "values": {
+    "band_high": 11500.0,
+    "band_low": 9400.0,
+    "end": "2026-10-07",
+    "forecast_end": "2026-09-29",
+    "forecast_start": "2026-09-21",
+    "start": "2026-10-06",
+    "underwriters": "하나증권"
+   }
+  },
+  "20260831000120": {
+   "corp_code": "00508344",
+   "corp_name": "SK디앤디",
+   "ipo": false,
+   "kind": "final",
+   "rcept_dt": "2026-08-31",
+   "report_nm": "[발행조건확정]증권신고서(지분증권)",
+   "stock_code": "210980"
+  },
+  "20260831001215": {
+   "corp_code": "00336817",
+   "corp_name": "HLB제약",
+   "ipo": false,
+   "kind": "amend",
+   "rcept_dt": "2026-08-31",
+   "report_nm": "[기재정정]증권신고서(지분증권)",
+   "stock_code": "047920"
+  },
+  "20260831001387": {
+   "corp_code": "01181515",
+   "corp_name": "엘앤씨바이오",
+   "ipo": false,
+   "kind": "amend",
+   "rcept_dt": "2026-08-31",
+   "report_nm": "[기재정정]증권신고서(지분증권)",
+   "stock_code": "290650"
+  },
+  "20260831001442": {
+   "corp_code": "00116426",
+   "corp_name": "이렘",
+   "ipo": false,
+   "kind": "amend",
+   "rcept_dt": "2026-08-31",
+   "report_nm": "[기재정정]증권신고서(지분증권)",
+   "stock_code": "009730"
+  },
+  "20260831001467": {
+   "corp_code": "01586923",
+   "corp_name": "스카이랩스",
+   "ipo": true,
+   "kind": "report",
+   "rcept_dt": "2026-08-31",
+   "report_nm": "증권발행실적보고서",
+   "seen_at": "2026-08-31",
+   "stock_code": "386380",
+   "values": {
+    "list_date": "2026-09-04",
+    "retail_ratio": 2.85
+   }
+  },
+  "20260901000133": {
+   "corp_code": "01053540",
+   "corp_name": "퓨쳐켐",
+   "ipo": false,
+   "kind": "final",
+   "rcept_dt": "2026-09-01",
+   "report_nm": "[발행조건확정]증권신고서(지분증권)",
+   "stock_code": "220100"
+  },
+  "20260901000179": {
+   "corp_code": "00102618",
+   "corp_name": "계양전기",
+   "ipo": false,
+   "kind": "final",
+   "rcept_dt": "2026-09-01",
+   "report_nm": "[발행조건확정]증권신고서(지분증권)",
+   "stock_code": "012200"
+  },
+  "20260901000270": {
+   "corp_code": "00963976",
+   "corp_name": "SG",
+   "ipo": false,
+   "kind": "amend",
+   "rcept_dt": "2026-09-01",
+   "report_nm": "[첨부정정]증권신고서(지분증권)",
+   "stock_code": "255220"
+  },
+  "20260901000272": {
+   "corp_code": "00963976",
+   "corp_name": "SG",
+   "ipo": false,
+   "kind": "final",
+   "rcept_dt": "2026-09-01",
+   "report_nm": "[발행조건확정]증권신고서(지분증권)",
+   "stock_code": "255220"
+  },
+  "20260901000345": {
+   "corp_code": "00116426",
+   "corp_name": "이렘",
+   "ipo": false,
+   "kind": "amend",
+   "rcept_dt": "2026-09-01",
+   "report_nm": "[첨부정정]증권신고서(지분증권)",
+   "stock_code": "009730"
+  },
+  "20260902000144": {
+   "corp_code": "01181515",
+   "corp_name": "엘앤씨바이오",
+   "ipo": false,
+   "kind": "final",
+   "rcept_dt": "2026-09-02",
+   "report_nm": "[발행조건확정]증권신고서(지분증권)",
+   "stock_code": "290650"
+  },
+  "20260902000182": {
+   "corp_code": "01160363",
+   "corp_name": "에코프로비엠",
+   "ipo": false,
+   "kind": "final",
+   "rcept_dt": "2026-09-02",
+   "report_nm": "[발행조건확정]증권신고서(지분증권)",
+   "stock_code": "247540"
+  },
+  "20260902000207": {
+   "corp_code": "01876251",
+   "corp_name": "네오사피엔스",
+   "ipo": true,
+   "kind": "amend",
+   "rcept_dt": "2026-09-02",
+   "report_nm": "[기재정정]증권신고서(지분증권)",
+   "seen_at": "2026-09-02",
+   "stock_code": "0161M0",
+   "values": {
+    "band_high": 15800.0,
+    "band_low": 13800.0,
+    "end": "2026-09-11",
+    "forecast_end": "2026-09-08",
+    "forecast_start": "2026-09-02",
+    "start": "2026-09-10",
+    "underwriters": "대신증권"
+   }
+  },
+  "20260903000071": {
+   "corp_code": "01867688",
+   "corp_name": "와이즈플래닛컴퍼니",
+   "ipo": true,
+   "kind": "amend",
+   "rcept_dt": "2026-09-03",
+   "report_nm": "[기재정정]증권신고서(지분증권)",
+   "seen_at": "2026-09-03",
+   "stock_code": "0010S0",
+   "values": {
+    "band_high": 12000.0,
+    "band_low": 10000.0,
+    "end": "2026-09-15",
+    "forecast_end": "2026-09-10",
+    "forecast_start": "2026-09-04",
+    "start": "2026-09-14",
+    "underwriters": "대신증권"
+   }
+  },
+  "20260903000077": {
+   "corp_code": "01722066",
+   "corp_name": "빅웨이브로보틱스",
+   "ipo": true,
+   "kind": "amend",
+   "rcept_dt": "2026-09-03",
+   "report_nm": "[기재정정]증권신고서(지분증권)",
+   "seen_at": "2026-09-03",
+   "stock_code": "0035S0",
+   "values": {
+    "band_high": 18000.0,
+    "band_low": 15000.0,
+    "end": "2026-09-16",
+    "forecast_end": "2026-09-11",
+    "forecast_start": "2026-09-07",
+    "start": "2026-09-15",
+    "underwriters": "유진투자증권,미래에셋증권"
+   }
+  },
+  "20260903000275": {
+   "corp_code": "01543043",
+   "corp_name": "티앤이코리아",
+   "ipo": true,
+   "kind": "new",
+   "rcept_dt": "2026-09-03",
+   "report_nm": "증권신고서(지분증권)",
+   "seen_at": "2026-09-03",
+   "stock_code": "0053F0",
+   "values": {
+    "band_high": 15300.0,
+    "band_low": 12600.0,
+    "end": "2026-10-21",
+    "forecast_end": "2026-10-14",
+    "forecast_start": "2026-10-07",
+    "start": "2026-10-20",
+    "underwriters": "신한투자증권"
+   }
+  },
+  "20260904000037": {
+   "corp_code": "02030166",
+   "corp_name": "엔에이치스팩34호",
+   "ipo": true,
+   "kind": "report",
+   "rcept_dt": "2026-09-04",
+   "report_nm": "증권발행실적보고서",
+   "seen_at": "2026-09-04",
+   "stock_code": "0197V0",
+   "values": {
+    "list_date": "2026-09-10",
+    "retail_ratio": 357.0
+   }
+  },
+  "20260904000207": {
+   "corp_code": "01042650",
+   "corp_name": "큐리언트",
+   "ipo": false,
+   "kind": "new",
+   "rcept_dt": "2026-09-04",
+   "report_nm": "증권신고서(지분증권)",
+   "stock_code": "115180"
+  },
+  "20260904000286": {
+   "corp_code": "01540903",
+   "corp_name": "크리에이츠",
+   "ipo": true,
+   "kind": "new",
+   "rcept_dt": "2026-09-04",
+   "report_nm": "증권신고서(지분증권)",
+   "seen_at": "2026-09-04",
+   "stock_code": "439270",
+   "values": {
+    "band_high": 18000.0,
+    "band_low": 15000.0,
+    "end": "2026-10-21",
+    "forecast_end": "2026-10-16",
+    "forecast_start": "2026-10-12",
+    "start": "2026-10-20",
+    "underwriters": "삼성증권"
+   }
+  },
+  "20260904000344": {
+   "corp_code": "00232007",
+   "corp_name": "상지건설",
+   "ipo": false,
+   "kind": "amend",
+   "rcept_dt": "2026-09-04",
+   "report_nm": "[기재정정]증권신고서(지분증권)",
+   "stock_code": "042940"
+  },
+  "20260904000517": {
+   "corp_code": "01754737",
+   "corp_name": "엘리스",
+   "ipo": true,
+   "kind": "amend",
+   "rcept_dt": "2026-09-04",
+   "report_nm": "[기재정정]증권신고서(지분증권)",
+   "seen_at": "2026-09-04",
+   "stock_code": "0158S0",
+   "values": {
+    "band_high": 90500.0,
+    "band_low": 70400.0,
+    "end": "2026-10-08",
+    "forecast_end": "2026-10-01",
+    "forecast_start": "2026-09-23",
+    "start": "2026-10-07",
+    "underwriters": "미래에셋증권,삼성증권"
+   }
+  },
+  "20260907000079": {
+   "corp_code": "01876251",
+   "corp_name": "네오사피엔스",
+   "ipo": true,
+   "kind": "amend",
+   "rcept_dt": "2026-09-07",
+   "report_nm": "[기재정정]증권신고서(지분증권)",
+   "seen_at": "2026-09-07",
+   "stock_code": "0161M0",
+   "values": {
+    "band_high": 15800.0,
+    "band_low": 13800.0,
+    "end": "2026-09-11",
+    "forecast_end": "2026-09-08",
+    "forecast_start": "2026-09-02",
+    "start": "2026-09-10",
+    "underwriters": "대신증권"
+   }
+  },
+  "20260907000218": {
+   "corp_code": "01397903",
+   "corp_name": "엔젠바이오",
+   "ipo": false,
+   "kind": "final",
+   "rcept_dt": "2026-09-07",
+   "report_nm": "[발행조건확정]증권신고서(지분증권)",
+   "stock_code": "354200"
+  },
+  "20260907000267": {
+   "corp_code": "00307028",
+   "corp_name": "경남제약",
+   "ipo": false,
+   "kind": "amend",
+   "rcept_dt": "2026-09-07",
+   "report_nm": "[기재정정]증권신고서(지분증권)",
+   "stock_code": "053950"
+  },
+  "20260907000305": {
+   "corp_code": "01749559",
+   "corp_name": "엠에스바이오",
+   "ipo": true,
+   "kind": "new",
+   "rcept_dt": "2026-09-07",
+   "report_nm": "증권신고서(지분증권)",
+   "seen_at": "2026-09-07",
+   "stock_code": "0013Y0",
+   "values": {
+    "band_high": 7800.0,
+    "band_low": 6800.0,
+    "end": "2026-10-13",
+    "forecast_end": "2026-10-02",
+    "forecast_start": "2026-09-28",
+    "start": "2026-10-12",
+    "underwriters": "KB증권"
+   }
+  },
+  "20260908000181": {
+   "corp_code": "02032155",
+   "corp_name": "KB제34호스팩",
+   "ipo": true,
+   "kind": "final",
+   "rcept_dt": "2026-09-08",
+   "report_nm": "[발행조건확정]증권신고서(지분증권)",
+   "seen_at": "2026-09-08",
+   "stock_code": "0209J0",
+   "values": {
+    "amount": 14000000000.0,
+    "band_high": 2000.0,
+    "band_low": 2000.0,
+    "end": "2026-09-11",
+    "final_price": 2000.0,
+    "inst_ratio": 1232.51,
+    "lockup_pct": 0.01,
+    "start": "2026-09-10",
+    "underwriters": "KB증권"
+   }
+  },
+  "20260908000201": {
+   "corp_code": "00336817",
+   "corp_name": "HLB제약",
+   "ipo": false,
+   "kind": "final",
+   "rcept_dt": "2026-09-08",
+   "report_nm": "[발행조건확정]증권신고서(지분증권)",
+   "stock_code": "047920"
+  },
+  "20260908000396": {
+   "corp_code": "01564514",
+   "corp_name": "글로벌테크놀로지",
+   "ipo": true,
+   "kind": "amend",
+   "rcept_dt": "2026-09-08",
+   "report_nm": "[기재정정]증권신고서(지분증권)",
+   "seen_at": "2026-09-08",
+   "stock_code": "486510",
+   "values": {
+    "band_high": 15000.0,
+    "band_low": 13000.0,
+    "end": "2026-09-17",
+    "forecast_end": "2026-09-11",
+    "forecast_start": "2026-09-07",
+    "start": "2026-09-16",
+    "underwriters": "한국투자증권"
+   }
+  },
+  "20260908000417": {
+   "corp_code": "01835829",
+   "corp_name": "바로팜",
+   "ipo": true,
+   "kind": "new",
+   "rcept_dt": "2026-09-08",
+   "report_nm": "증권신고서(지분증권)",
+   "seen_at": "2026-09-08",
+   "stock_code": "0153R0",
+   "values": {
+    "band_high": 20200.0,
+    "band_low": 16400.0,
+    "end": "2026-11-03",
+    "forecast_end": "2026-10-28",
+    "forecast_start": "2026-10-22",
+    "start": "2026-11-02",
+    "underwriters": "미래에셋증권"
+   }
+  },
+  "20260909000174": {
+   "corp_code": "02032951",
+   "corp_name": "에스케이증권제14호기업인수목적",
+   "ipo": true,
+   "kind": "amend",
+   "rcept_dt": "2026-09-09",
+   "report_nm": "[기재정정]증권신고서(지분증권)",
+   "seen_at": "2026-09-09",
+   "stock_code": "0205H0",
+   "values": {
+    "band_high": 2000.0,
+    "band_low": 2000.0,
+    "end": "2026-10-16",
+    "forecast_end": "2026-10-13",
+    "forecast_start": "2026-10-12",
+    "start": "2026-10-15",
+    "underwriters": "SK증권"
+   }
+  },
+  "20260909000276": {
+   "corp_code": "02029258",
+   "corp_name": "한국제17호스팩",
+   "ipo": true,
+   "kind": "final",
+   "rcept_dt": "2026-09-09",
+   "report_nm": "[발행조건확정]증권신고서(지분증권)",
+   "seen_at": "2026-09-09",
+   "stock_code": "0200G0",
+   "values": {
+    "amount": 14000000000.0,
+    "band_high": 2000.0,
+    "band_low": 2000.0,
+    "end": "2026-09-11",
+    "final_price": 2000.0,
+    "inst_ratio": 1270.51,
+    "lockup_pct": 0.0,
+    "start": "2026-09-10",
+    "underwriters": "한국투자증권"
+   }
+  },
+  "20260909000307": {
+   "corp_code": "01876251",
+   "corp_name": "네오사피엔스",
+   "ipo": true,
+   "kind": "final",
+   "rcept_dt": "2026-09-09",
+   "report_nm": "[발행조건확정]증권신고서(지분증권)",
+   "seen_at": "2026-09-09",
+   "stock_code": "0161M0",
+   "values": {
+    "amount": 20000000000.0,
+    "band_high": 15800.0,
+    "band_low": 13800.0,
+    "end": "2026-09-11",
+    "final_price": 10000.0,
+    "inst_ratio": 219.56,
+    "lockup_pct": 8.98,
+    "start": "2026-09-10",
+    "underwriters": "대신증권"
+   }
+  },
+  "20260909000378": {
+   "corp_code": "01705573",
+   "corp_name": "유캐스트",
+   "ipo": true,
+   "kind": "new",
+   "rcept_dt": "2026-09-09",
+   "report_nm": "증권신고서(지분증권)",
+   "seen_at": "2026-09-09",
+   "stock_code": "0175C0",
+   "values": {
+    "band_high": 26000.0,
+    "band_low": 21000.0,
+    "end": "2026-10-20",
+    "forecast_end": "2026-10-14",
+    "forecast_start": "2026-10-07",
+    "start": "2026-10-19",
+    "underwriters": "유진투자증권,신영증권"
+   }
+  },
+  "20260909000381": {
+   "corp_code": "01028933",
+   "corp_name": "멜콘",
+   "ipo": true,
+   "kind": "amend",
+   "rcept_dt": "2026-09-09",
+   "report_nm": "[기재정정]증권신고서(지분증권)",
+   "seen_at": "2026-09-09",
+   "stock_code": "179880",
+   "values": {
+    "band_high": 12300.0,
+    "band_low": 10700.0,
+    "end": "2026-10-02",
+    "forecast_end": "2026-09-22",
+    "forecast_start": "2026-09-16",
+    "start": "2026-10-01",
+    "underwriters": "대신증권"
+   }
+  },
+  "20260909000477": {
+   "corp_code": "00508344",
+   "corp_name": "SK디앤디",
+   "ipo": false,
+   "kind": "amend",
+   "rcept_dt": "2026-09-09",
+   "report_nm": "[기재정정]증권신고서(지분증권)",
+   "stock_code": "210980"
+  },
+  "20260909000493": {
+   "corp_code": "00116426",
+   "corp_name": "이렘",
+   "ipo": false,
+   "kind": "amend",
+   "rcept_dt": "2026-09-09",
+   "report_nm": "[기재정정]증권신고서(지분증권)",
+   "stock_code": "009730"
+  },
+  "20260910000579": {
+   "corp_code": "01158632",
+   "corp_name": "진코스텍",
+   "ipo": true,
+   "kind": "amend",
+   "rcept_dt": "2026-09-10",
+   "report_nm": "[기재정정]증권신고서(지분증권)",
+   "seen_at": "2026-09-10",
+   "stock_code": "250030",
+   "values": {
+    "band_high": 23500.0,
+    "band_low": 19500.0,
+    "end": "2026-10-06",
+    "forecast_end": "2026-09-16",
+    "forecast_start": "2026-09-16",
+    "start": "2026-10-02",
+    "underwriters": "하나증권"
+   }
+  },
+  "20260910000583": {
+   "corp_code": "01359815",
+   "corp_name": "한울반도체",
+   "ipo": false,
+   "kind": "amend",
+   "rcept_dt": "2026-09-10",
+   "report_nm": "[기재정정]증권신고서(지분증권)",
+   "stock_code": "320000"
+  },
+  "20260911000209": {
+   "corp_code": "01867688",
+   "corp_name": "와이즈플래닛컴퍼니",
+   "ipo": true,
+   "kind": "final",
+   "rcept_dt": "2026-09-11",
+   "report_nm": "[발행조건확정]증권신고서(지분증권)",
+   "seen_at": "2026-09-11",
+   "stock_code": "0010S0",
+   "values": {
+    "amount": 19200000000.0,
+    "band_high": 12000.0,
+    "band_low": 10000.0,
+    "end": "2026-09-15",
+    "final_price": 12000.0,
+    "inst_ratio": 1248.47,
+    "lockup_pct": 3.65,
+    "start": "2026-09-14",
+    "underwriters": "대신증권"
+   }
+  },
+  "20260911000314": {
+   "corp_code": "00534729",
+   "corp_name": "디티에스",
+   "ipo": true,
+   "kind": "new",
+   "rcept_dt": "2026-09-11",
+   "report_nm": "증권신고서(지분증권)",
+   "seen_at": "2026-09-11",
+   "stock_code": "0015M0",
+   "values": {
+    "band_high": 18500.0,
+    "band_low": 17000.0,
+    "end": "2026-10-14",
+    "forecast_end": "2026-10-08",
+    "forecast_start": "2026-10-01",
+    "start": "2026-10-13",
+    "underwriters": "대신증권,유진증권"
+   }
+  },
+  "20260911000480": {
+   "corp_code": "00877059",
+   "corp_name": "삼성바이오로직스",
+   "ipo": false,
+   "kind": "amend",
+   "rcept_dt": "2026-09-11",
+   "report_nm": "[기재정정]증권신고서(지분증권)",
+   "stock_code": "207940"
+  },
+  "20260911000606": {
+   "corp_code": "01344202",
+   "corp_name": "뷰노",
+   "ipo": false,
+   "kind": "amend",
+   "rcept_dt": "2026-09-11",
+   "report_nm": "[기재정정]증권신고서(지분증권)",
+   "stock_code": "338220"
+  },
+  "20260914000188": {
+   "corp_code": "00547510",
+   "corp_name": "툴젠",
+   "ipo": false,
+   "kind": "final",
+   "rcept_dt": "2026-09-14",
+   "report_nm": "[발행조건확정]증권신고서(지분증권)",
+   "stock_code": "199800"
+  },
+  "20260914000379": {
+   "corp_code": "01722066",
+   "corp_name": "빅웨이브로보틱스",
+   "ipo": true,
+   "kind": "final",
+   "rcept_dt": "2026-09-14",
+   "report_nm": "[발행조건확정]증권신고서(지분증권)",
+   "seen_at": "2026-09-14",
+   "stock_code": "0035S0",
+   "values": {
+    "amount": 28800000000.0,
+    "band_high": 18000.0,
+    "band_low": 15000.0,
+    "end": "2026-09-16",
+    "final_price": 18000.0,
+    "inst_ratio": 1109.37,
+    "lockup_pct": 18.14,
+    "start": "2026-09-15",
+    "underwriters": "유진투자증권,미래에셋증권"
+   }
+  },
+  "20260915000085": {
+   "corp_code": "00960623",
+   "corp_name": "덕산넵코어스",
+   "ipo": true,
+   "kind": "final",
+   "rcept_dt": "2026-09-15",
+   "report_nm": "[발행조건확정]증권신고서(지분증권)",
+   "seen_at": "2026-09-15",
+   "stock_code": "266690",
+   "values": {
+    "amount": 43800000000.0,
+    "band_high": 14600.0,
+    "band_low": 12400.0,
+    "end": "2026-09-17",
+    "final_price": 14600.0,
+    "inst_ratio": 868.64,
+    "lockup_pct": 4.05,
+    "start": "2026-09-16",
+    "underwriters": "대신증권"
+   }
+  },
+  "20260915000160": {
+   "corp_code": "02029258",
+   "corp_name": "한국제17호스팩",
+   "ipo": true,
+   "kind": "report",
+   "rcept_dt": "2026-09-15",
+   "report_nm": "증권발행실적보고서",
+   "seen_at": "2026-09-15",
+   "stock_code": "0200G0",
+   "values": {
+    "list_date": "2026-09-22",
+    "retail_ratio": 494.62
+   }
+  },
+  "20260915000237": {
+   "corp_code": "01564514",
+   "corp_name": "글로벌테크놀로지",
+   "ipo": true,
+   "kind": "final",
+   "rcept_dt": "2026-09-15",
+   "report_nm": "[발행조건확정]증권신고서(지분증권)",
+   "seen_at": "2026-09-15",
+   "stock_code": "486510",
+   "values": {
+    "amount": 40000000000.0,
+    "band_high": 15000.0,
+    "band_low": 13000.0,
+    "end": "2026-09-17",
+    "final_price": 10000.0,
+    "inst_ratio": 123.19,
+    "lockup_pct": 0.27,
+    "start": "2026-09-16",
+    "underwriters": "한국투자증권"
+   }
+  },
+  "20260915000357": {
+   "corp_code": "00116426",
+   "corp_name": "이렘",
+   "ipo": false,
+   "kind": "amend",
+   "rcept_dt": "2026-09-15",
+   "report_nm": "[기재정정]증권신고서(지분증권)",
+   "stock_code": "009730"
+  },
+  "20260915000376": {
+   "corp_code": "02032155",
+   "corp_name": "KB제34호스팩",
+   "ipo": true,
+   "kind": "report",
+   "rcept_dt": "2026-09-15",
+   "report_nm": "증권발행실적보고서",
+   "seen_at": "2026-09-15",
+   "stock_code": "0209J0",
+   "values": {
+    "list_date": "2026-09-22",
+    "retail_ratio": 397.33
+   }
+  },
+  "20260915000379": {
+   "corp_code": "01876251",
+   "corp_name": "네오사피엔스",
+   "ipo": true,
+   "kind": "report",
+   "rcept_dt": "2026-09-15",
+   "report_nm": "증권발행실적보고서",
+   "seen_at": "2026-09-15",
+   "stock_code": "0161M0",
+   "values": {
+    "list_date": "2026-09-21",
+    "retail_ratio": 1047.78
+   }
+  },
+  "20260915000390": {
+   "corp_code": "01706509",
+   "corp_name": "다비오",
+   "ipo": true,
+   "kind": "new",
+   "rcept_dt": "2026-09-15",
+   "report_nm": "[첨부추가]증권신고서(지분증권)",
+   "seen_at": "2026-09-15",
+   "stock_code": "0012G0",
+   "values": {
+    "band_high": 16600.0,
+    "band_low": 12300.0,
+    "end": "2026-10-20",
+    "forecast_end": "2026-10-14",
+    "forecast_start": "2026-10-07",
+    "start": "2026-10-19",
+    "underwriters": "대신증권"
+   }
+  },
+  "20260915000431": {
+   "corp_code": "00252269",
+   "corp_name": "아이에이",
+   "ipo": false,
+   "kind": "amend",
+   "rcept_dt": "2026-09-15",
+   "report_nm": "[정정제출요구][기재정정]증권신고서(지분증권)",
+   "stock_code": "038880"
+  },
+  "20260916000234": {
+   "corp_code": "01801026",
+   "corp_name": "브릴스",
+   "ipo": true,
+   "kind": "final",
+   "rcept_dt": "2026-09-16",
+   "report_nm": "[발행조건확정]증권신고서(지분증권)",
+   "seen_at": "2026-09-16",
+   "stock_code": "468670",
+   "values": {
+    "amount": 23400000000.0,
+    "band_high": 19500.0,
+    "band_low": 16500.0,
+    "end": "2026-09-18",
+    "final_price": 19500.0,
+    "inst_ratio": 1187.74,
+    "lockup_pct": 21.75,
+    "start": "2026-09-17",
+    "underwriters": "IBK투자증권"
+   }
+  },
+  "20260916000544": {
+   "corp_code": "01649408",
+   "corp_name": "인텔리빅스",
+   "ipo": true,
+   "kind": "new",
+   "rcept_dt": "2026-09-16",
+   "report_nm": "증권신고서(지분증권)",
+   "seen_at": "2026-09-16",
+   "stock_code": "420610",
+   "values": {
+    "band_high": 9000.0,
+    "band_low": 7600.0,
+    "end": "2026-10-22",
+    "forecast_end": "2026-10-16",
+    "forecast_start": "2026-10-12",
+    "start": "2026-10-21",
+    "underwriters": "미래에셋증권"
+   }
+  },
+  "20260917000071": {
+   "corp_code": "01867688",
+   "corp_name": "와이즈플래닛컴퍼니",
+   "ipo": true,
+   "kind": "report",
+   "rcept_dt": "2026-09-17",
+   "report_nm": "증권발행실적보고서",
+   "seen_at": "2026-09-17",
+   "stock_code": "0010S0",
+   "values": {
+    "list_date": "2026-09-23",
+    "retail_ratio": 1477.65
+   }
+  },
+  "20260917000141": {
+   "corp_code": "01540903",
+   "corp_name": "크리에이츠",
+   "ipo": true,
+   "kind": "amend",
+   "rcept_dt": "2026-09-17",
+   "report_nm": "[기재정정]증권신고서(지분증권)",
+   "seen_at": "2026-09-17",
+   "stock_code": "439270",
+   "values": {
+    "band_high": 18000.0,
+    "band_low": 15000.0,
+    "end": "2026-10-21",
+    "forecast_end": "2026-10-16",
+    "forecast_start": "2026-10-12",
+    "start": "2026-10-20",
+    "underwriters": "삼성증권"
+   }
+  },
+  "20260917000220": {
+   "corp_code": "02036869",
+   "corp_name": "아이엠스팩1호",
+   "ipo": true,
+   "kind": "new",
+   "rcept_dt": "2026-09-17",
+   "report_nm": "증권신고서(지분증권)",
+   "seen_at": "2026-09-17",
+   "stock_code": "0222E0",
+   "values": {
+    "band_high": 2000.0,
+    "band_low": 2000.0,
+    "end": "2026-10-27",
+    "forecast_end": "2026-10-20",
+    "forecast_start": "2026-10-19",
+    "start": "2026-10-26",
+    "underwriters": "아이엠증권"
+   }
+  },
+  "20260917000365": {
+   "corp_code": "01965157",
+   "corp_name": "한화플러스제6호스팩",
+   "ipo": true,
+   "kind": "new",
+   "rcept_dt": "2026-09-17",
+   "report_nm": "증권신고서(지분증권)",
+   "seen_at": "2026-09-17",
+   "stock_code": "0127E0",
+   "values": {
+    "band_high": 2000.0,
+    "band_low": 2000.0,
+    "end": "2026-10-21",
+    "forecast_end": "2026-10-15",
+    "forecast_start": "2026-10-14",
+    "start": "2026-10-20",
+    "underwriters": "한화투자증권"
+   }
+  },
+  "20260918000412": {
+   "corp_code": "01722066",
+   "corp_name": "빅웨이브로보틱스",
+   "ipo": true,
+   "kind": "report",
+   "rcept_dt": "2026-09-18",
+   "report_nm": "증권발행실적보고서",
+   "seen_at": "2026-09-18",
+   "stock_code": "0035S0",
+   "values": {
+    "list_date": "2026-09-29",
+    "retail_ratio": 1307.78
+   }
+  },
+  "20260918000439": {
+   "corp_code": "01705740",
+   "corp_name": "엠비디",
+   "ipo": true,
+   "kind": "amend",
+   "rcept_dt": "2026-09-18",
+   "report_nm": "[기재정정]증권신고서(지분증권)",
+   "seen_at": "2026-09-18",
+   "stock_code": "498150",
+   "values": {
+    "band_high": 11700.0,
+    "band_low": 9600.0,
+    "end": "2026-10-29",
+    "forecast_end": "2026-10-22",
+    "forecast_start": "2026-10-16",
+    "start": "2026-10-28",
+    "underwriters": "하나증권"
+   }
+  },
+  "20260921000143": {
+   "corp_code": "00960623",
+   "corp_name": "덕산넵코어스",
+   "ipo": true,
+   "kind": "report",
+   "rcept_dt": "2026-09-21",
+   "report_nm": "증권발행실적보고서",
+   "seen_at": "2026-09-21",
+   "stock_code": "266690",
+   "values": {
+    "list_date": "2026-09-30",
+    "retail_ratio": 332.82
+   }
+  },
+  "20260921000209": {
+   "corp_code": "01797635",
+   "corp_name": "에이엘로봇",
+   "ipo": true,
+   "kind": "new",
+   "rcept_dt": "2026-09-21",
+   "report_nm": "증권신고서(지분증권)",
+   "seen_at": "2026-09-21",
+   "stock_code": "471800",
+   "values": {
+    "band_high": 17600.0,
+    "band_low": 15700.0,
+    "end": "2026-10-27",
+    "forecast_end": "2026-10-21",
+    "forecast_start": "2026-10-15",
+    "start": "2026-10-26",
+    "underwriters": "대신증권"
+   }
+  },
+  "20260921000211": {
+   "corp_code": "01378005",
+   "corp_name": "이에스티",
+   "ipo": true,
+   "kind": "new",
+   "rcept_dt": "2026-09-21",
+   "report_nm": "증권신고서(지분증권)",
+   "seen_at": "2026-09-21",
+   "stock_code": "495910",
+   "values": {
+    "band_high": 12400.0,
+    "band_low": 10600.0,
+    "end": "2026-10-23",
+    "forecast_end": "2026-10-20",
+    "forecast_start": "2026-10-14",
+    "start": "2026-10-22",
+    "underwriters": "대신증권"
+   }
+  },
+  "20260921000308": {
+   "corp_code": "00232007",
+   "corp_name": "상지건설",
+   "ipo": false,
+   "kind": "final",
+   "rcept_dt": "2026-09-21",
+   "report_nm": "[발행조건확정]증권신고서(지분증권)",
+   "stock_code": "042940"
+  },
+  "20260921000332": {
+   "corp_code": "00579342",
+   "corp_name": "영광",
+   "ipo": true,
+   "kind": "new",
+   "rcept_dt": "2026-09-21",
+   "report_nm": "증권신고서(지분증권)",
+   "seen_at": "2026-09-21",
+   "stock_code": "359410",
+   "values": {
+    "band_high": 17000.0,
+    "band_low": 14000.0,
+    "end": "2026-10-23",
+    "forecast_end": "2026-10-19",
+    "forecast_start": "2026-10-13",
+    "start": "2026-10-22",
+    "underwriters": "한국투자증권"
+   }
+  },
+  "20260921000349": {
+   "corp_code": "01564514",
+   "corp_name": "글로벌테크놀로지",
+   "ipo": true,
+   "kind": "report",
+   "rcept_dt": "2026-09-21",
+   "report_nm": "증권발행실적보고서",
+   "seen_at": "2026-09-21",
+   "stock_code": "486510",
+   "values": {
+    "list_date": "2026-09-29",
+    "retail_ratio": 57.15
+   }
+  },
+  "20260921000386": {
+   "corp_code": "01754737",
+   "corp_name": "엘리스",
+   "ipo": true,
+   "kind": "amend",
+   "rcept_dt": "2026-09-21",
+   "report_nm": "[기재정정]증권신고서(지분증권)",
+   "seen_at": "2026-09-21",
+   "stock_code": "0158S0",
+   "values": {
+    "band_high": 90500.0,
+    "band_low": 70400.0,
+    "end": "2026-10-08",
+    "forecast_end": "2026-10-01",
+    "forecast_start": "2026-09-23",
+    "start": "2026-10-07",
+    "underwriters": "미래에셋증권,삼성증권"
+   }
+  },
+  "20260921000390": {
+   "corp_code": "01956751",
+   "corp_name": "래블업",
+   "ipo": true,
+   "kind": "amend",
+   "rcept_dt": "2026-09-21",
+   "report_nm": "[기재정정]증권신고서(지분증권)",
+   "seen_at": "2026-09-21",
+   "stock_code": "0147B0",
+   "values": {
+    "band_high": 22000.0,
+    "band_low": 19000.0,
+    "end": "2026-10-23",
+    "forecast_end": "2026-10-19",
+    "forecast_start": "2026-10-13",
+    "start": "2026-10-22",
+    "underwriters": "NH투자증권"
+   }
+  },
+  "20260921000405": {
+   "corp_code": "01025617",
+   "corp_name": "하나에어로",
+   "ipo": true,
+   "kind": "new",
+   "rcept_dt": "2026-09-21",
+   "report_nm": "증권신고서(지분증권)",
+   "seen_at": "2026-09-21",
+   "stock_code": "271160",
+   "values": {
+    "band_high": 5700.0,
+    "band_low": 4700.0,
+    "end": "2026-11-11",
+    "forecast_end": "2026-11-06",
+    "forecast_start": "2026-11-02",
+    "start": "2026-11-10",
+    "underwriters": "IBK투자증권"
+   }
+  },
+  "20260922000214": {
+   "corp_code": "01801026",
+   "corp_name": "브릴스",
+   "ipo": true,
+   "kind": "report",
+   "rcept_dt": "2026-09-22",
+   "report_nm": "증권발행실적보고서",
+   "seen_at": "2026-09-22",
+   "stock_code": "468670",
+   "values": {
+    "list_date": "2026-10-01",
+    "retail_ratio": 1676.26
+   }
+  },
+  "20260923000255": {
+   "corp_code": "01543043",
+   "corp_name": "티앤이코리아",
+   "ipo": true,
+   "kind": "amend",
+   "rcept_dt": "2026-09-23",
+   "report_nm": "[기재정정]증권신고서(지분증권)",
+   "seen_at": "2026-09-23",
+   "stock_code": "0053F0",
+   "values": {
+    "band_high": 15300.0,
+    "band_low": 12600.0,
+    "end": "2026-10-21",
+    "forecast_end": "2026-10-14",
+    "forecast_start": "2026-10-07",
+    "start": "2026-10-20",
+    "underwriters": "신한투자증권"
+   }
+  },
+  "20260923000579": {
+   "corp_code": "00116426",
+   "corp_name": "이렘",
+   "ipo": false,
+   "kind": "amend",
+   "rcept_dt": "2026-09-23",
+   "report_nm": "[기재정정]증권신고서(지분증권)",
+   "stock_code": "009730"
+  },
+  "20260928000196": {
+   "corp_code": "01540903",
+   "corp_name": "크리에이츠",
+   "ipo": true,
+   "kind": "amend",
+   "rcept_dt": "2026-09-28",
+   "report_nm": "[기재정정]증권신고서(지분증권)",
+   "seen_at": "2026-09-28",
+   "stock_code": "439270",
+   "values": {
+    "band_high": 18000.0,
+    "band_low": 15000.0,
+    "end": "2026-10-21",
+    "forecast_end": "2026-10-16",
+    "forecast_start": "2026-10-12",
+    "start": "2026-10-20",
+    "underwriters": "삼성증권"
+   }
+  },
+  "20260928000260": {
+   "corp_code": "01863318",
+   "corp_name": "넥스아이",
+   "ipo": true,
+   "kind": "new",
+   "rcept_dt": "2026-09-28",
+   "report_nm": "증권신고서(지분증권)",
+   "seen_at": "2026-09-28",
+   "stock_code": "493410",
+   "values": {
+    "band_high": 13000.0,
+    "band_low": 10500.0,
+    "end": "2026-11-04",
+    "forecast_end": "2026-10-28",
+    "forecast_start": "2026-10-22",
+    "start": "2026-11-03",
+    "underwriters": "한국투자증권"
+   }
+  },
+  "20260928000390": {
+   "corp_code": "01158632",
+   "corp_name": "진코스텍",
+   "ipo": true,
+   "kind": "final",
+   "rcept_dt": "2026-09-28",
+   "report_nm": "[발행조건확정]증권신고서(지분증권)",
+   "seen_at": "2026-09-28",
+   "stock_code": "250030",
+   "values": {
+    "amount": 20022000000.0,
+    "band_high": 23500.0,
+    "band_low": 19500.0,
+    "end": "2026-10-06",
+    "final_price": 23500.0,
+    "forecast_end": "2026-09-16",
+    "forecast_start": "2026-09-16",
+    "start": "2026-10-02",
+    "underwriters": "하나증권"
+   }
+  },
+  "20260928000402": {
+   "corp_code": "01158632",
+   "corp_name": "진코스텍",
+   "ipo": true,
+   "kind": "final",
+   "rcept_dt": "2026-09-28",
+   "report_nm": "[발행조건확정]증권신고서(지분증권)",
+   "seen_at": "2026-09-28",
+   "stock_code": "250030",
+   "values": {
+    "inst_ratio": 1097.62,
+    "lockup_pct": 5.29
+   }
+  },
+  "20260929000191": {
+   "corp_code": "01028933",
+   "corp_name": "멜콘",
+   "ipo": true,
+   "kind": "final",
+   "rcept_dt": "2026-09-29",
+   "report_nm": "[발행조건확정]증권신고서(지분증권)",
+   "seen_at": "2026-09-29",
+   "stock_code": "179880",
+   "values": {
+    "amount": 30750000000.0,
+    "band_high": 12300.0,
+    "band_low": 10700.0,
+    "end": "2026-10-02",
+    "final_price": 12300.0,
+    "inst_ratio": 1136.84,
+    "lockup_pct": 36.07,
+    "start": "2026-10-01",
+    "underwriters": "대신증권"
+   }
+  },
+  "20260929000233": {
+   "corp_code": "01042650",
+   "corp_name": "큐리언트",
+   "ipo": false,
+   "kind": "amend",
+   "rcept_dt": "2026-09-29",
+   "report_nm": "[기재정정]증권신고서(지분증권)",
+   "stock_code": "115180"
+  },
+  "20260929000347": {
+   "corp_code": "01658035",
+   "corp_name": "옵토닉스",
+   "ipo": true,
+   "kind": "new",
+   "rcept_dt": "2026-09-29",
+   "report_nm": "증권신고서(지분증권)",
+   "seen_at": "2026-09-29",
+   "stock_code": "493260",
+   "values": {
+    "band_high": 12000.0,
+    "band_low": 10000.0,
+    "end": "2026-11-06",
+    "forecast_end": "2026-10-27",
+    "forecast_start": "2026-10-21",
+    "start": "2026-11-05",
+    "underwriters": "한국투자증권"
+   }
+  },
+  "20260929000496": {
+   "corp_code": "01749559",
+   "corp_name": "엠에스바이오",
+   "ipo": true,
+   "kind": "amend",
+   "rcept_dt": "2026-09-29",
+   "report_nm": "[기재정정]증권신고서(지분증권)",
+   "seen_at": "2026-09-29",
+   "stock_code": "0013Y0",
+   "values": {
+    "band_high": 7800.0,
+    "band_low": 6800.0,
+    "end": "2026-10-13",
+    "forecast_end": "2026-10-02",
+    "forecast_start": "2026-09-28",
+    "start": "2026-10-12",
+    "underwriters": "KB증권"
+   }
+  },
+  "20260929000550": {
+   "corp_code": "01344202",
+   "corp_name": "뷰노",
+   "ipo": false,
+   "kind": "amend",
+   "rcept_dt": "2026-09-29",
+   "report_nm": "[기재정정]증권신고서(지분증권)",
+   "stock_code": "338220"
+  },
+  "20260929000656": {
+   "corp_code": "01754737",
+   "corp_name": "엘리스",
+   "ipo": true,
+   "kind": "amend",
+   "rcept_dt": "2026-09-29",
+   "report_nm": "[기재정정]증권신고서(지분증권)",
+   "seen_at": "2026-09-29",
+   "stock_code": "0158S0",
+   "values": {
+    "band_high": 90500.0,
+    "band_low": 70400.0,
+    "end": "2026-10-08",
+    "forecast_end": "2026-10-01",
+    "forecast_start": "2026-09-23",
+    "start": "2026-10-07",
+    "underwriters": "미래에셋증권,삼성증권"
+   }
+  },
+  "20260929000672": {
+   "corp_code": "01344202",
+   "corp_name": "뷰노",
+   "ipo": false,
+   "kind": "amend",
+   "rcept_dt": "2026-09-29",
+   "report_nm": "[기재정정]증권신고서(지분증권)",
+   "stock_code": "338220"
+  },
+  "20261001000078": {
+   "corp_code": "00534729",
+   "corp_name": "디티에스",
+   "ipo": true,
+   "kind": "amend",
+   "rcept_dt": "2026-10-01",
+   "report_nm": "[기재정정]증권신고서(지분증권)",
+   "seen_at": "2026-10-01",
+   "stock_code": "0015M0",
+   "values": {
+    "band_high": 18500.0,
+    "band_low": 17000.0,
+    "end": "2026-10-14",
+    "forecast_end": "2026-10-08",
+    "forecast_start": "2026-10-01",
+    "start": "2026-10-13",
+    "underwriters": "대신증권,유진증권"
+   }
+  },
+  "20261001000477": {
+   "corp_code": "00877059",
+   "corp_name": "삼성바이오로직스",
+   "ipo": false,
+   "kind": "final",
+   "rcept_dt": "2026-10-01",
+   "report_nm": "[발행조건확정]증권신고서(지분증권)",
+   "stock_code": "207940"
+  },
+  "20261001000579": {
+   "corp_code": "00784184",
+   "corp_name": "동원파츠",
+   "ipo": true,
+   "kind": "new",
+   "rcept_dt": "2026-10-01",
+   "report_nm": "증권신고서(지분증권)",
+   "seen_at": "2026-10-01",
+   "stock_code": "0162D0",
+   "values": {
+    "band_high": 26500.0,
+    "band_low": 23000.0,
+    "end": "2026-11-03",
+    "forecast_end": "2026-10-28",
+    "forecast_start": "2026-10-22",
+    "start": "2026-11-02",
+    "underwriters": "삼성증권"
+   }
+  },
+  "20261001000582": {
+   "corp_code": "01835829",
+   "corp_name": "바로팜",
+   "ipo": true,
+   "kind": "amend",
+   "rcept_dt": "2026-10-01",
+   "report_nm": "[기재정정]증권신고서(지분증권)",
+   "seen_at": "2026-10-01",
+   "stock_code": "0153R0",
+   "values": {
+    "band_high": 20200.0,
+    "band_low": 16400.0,
+    "end": "2026-11-03",
+    "forecast_end": "2026-10-28",
+    "forecast_start": "2026-10-22",
+    "start": "2026-11-02",
+    "underwriters": "미래에셋증권"
+   }
+  },
+  "20261001000586": {
+   "corp_code": "01158632",
+   "corp_name": "진코스텍",
+   "ipo": true,
+   "kind": "final",
+   "rcept_dt": "2026-10-01",
+   "report_nm": "[발행조건확정]증권신고서(지분증권)",
+   "seen_at": "2026-10-01",
+   "stock_code": "250030",
+   "values": {}
+  },
+  "20261002000390": {
+   "corp_code": "01880139",
+   "corp_name": "케이엠에프",
+   "ipo": true,
+   "kind": "new",
+   "rcept_dt": "2026-10-02",
+   "report_nm": "증권신고서(지분증권)",
+   "seen_at": "2026-10-02",
+   "values": {
+    "band_high": 17800.0,
+    "band_low": 15000.0,
+    "end": "2026-11-25",
+    "forecast_end": "2026-11-20",
+    "forecast_start": "2026-11-16",
+    "start": "2026-11-24",
+    "underwriters": "IBK투자증권"
+   }
+  },
+  "20261006000137": {
+   "corp_code": "01965157",
+   "corp_name": "한화플러스제6호스팩",
+   "ipo": true,
+   "kind": "amend",
+   "rcept_dt": "2026-10-06",
+   "report_nm": "[기재정정]증권신고서(지분증권)",
+   "seen_at": "2026-10-06",
+   "stock_code": "0127E0",
+   "values": {
+    "band_high": 2000.0,
+    "band_low": 2000.0,
+    "end": "2026-10-21",
+    "forecast_end": "2026-10-15",
+    "forecast_start": "2026-10-14",
+    "start": "2026-10-20",
+    "underwriters": "한화투자증권"
+   }
+  },
+  "20261006000421": {
+   "corp_code": "01956751",
+   "corp_name": "래블업",
+   "ipo": true,
+   "kind": "amend",
+   "rcept_dt": "2026-10-06",
+   "report_nm": "[기재정정]증권신고서(지분증권)",
+   "seen_at": "2026-10-06",
+   "stock_code": "0147B0",
+   "values": {
+    "band_high": 22000.0,
+    "band_low": 19000.0,
+    "end": "2026-10-23",
+    "forecast_end": "2026-10-19",
+    "forecast_start": "2026-10-13",
+    "start": "2026-10-22",
+    "underwriters": "NH투자증권"
+   }
+  },
+  "20261006000447": {
+   "corp_code": "01754737",
+   "corp_name": "엘리스",
+   "ipo": true,
+   "kind": "final",
+   "rcept_dt": "2026-10-06",
+   "report_nm": "[발행조건확정]증권신고서(지분증권)",
+   "seen_at": "2026-10-06",
+   "stock_code": "0158S0",
+   "values": {
+    "amount": 201091000000.0,
+    "band_high": 90500.0,
+    "band_low": 70400.0,
+    "end": "2026-10-08",
+    "final_price": 90500.0,
+    "inst_ratio": 388.84,
+    "lockup_pct": 13.7,
+    "start": "2026-10-07",
+    "underwriters": "미래에셋증권,삼성증권"
+   }
+  },
+  "20261007000009": {
+   "corp_code": "00508344",
+   "corp_name": "SK디앤디",
+   "ipo": false,
+   "kind": "final",
+   "rcept_dt": "2026-10-07",
+   "report_nm": "[발행조건확정]증권신고서(지분증권)",
+   "stock_code": "210980"
+  },
+  "20261007000189": {
+   "corp_code": "01028933",
+   "corp_name": "멜콘",
+   "ipo": true,
+   "kind": "report",
+   "rcept_dt": "2026-10-07",
+   "report_nm": "증권발행실적보고서",
+   "seen_at": "2026-10-07",
+   "stock_code": "179880",
+   "values": {
+    "list_date": "2026-10-15",
+    "retail_ratio": 1741.48
+   }
+  },
+  "20261007000249": {
+   "corp_code": "01965157",
+   "corp_name": "한화플러스제6호스팩",
+   "ipo": true,
+   "kind": "amend",
+   "rcept_dt": "2026-10-07",
+   "report_nm": "[기재정정]증권신고서(지분증권)",
+   "seen_at": "2026-10-07",
+   "stock_code": "0127E0",
+   "values": {
+    "band_high": 2000.0,
+    "band_low": 2000.0,
+    "end": "2026-10-21",
+    "forecast_end": "2026-10-15",
+    "forecast_start": "2026-10-14",
+    "start": "2026-10-20",
+    "underwriters": "한화투자증권"
+   }
+  },
+  "20261007000327": {
+   "corp_code": "01749559",
+   "corp_name": "엠에스바이오",
+   "ipo": true,
+   "kind": "final",
+   "rcept_dt": "2026-10-07",
+   "report_nm": "[발행조건확정]증권신고서(지분증권)",
+   "seen_at": "2026-10-07",
+   "stock_code": "0013Y0",
+   "values": {
+    "amount": 31200000000.0,
+    "band_high": 7800.0,
+    "band_low": 6800.0,
+    "end": "2026-10-13",
+    "final_price": 7800.0,
+    "inst_ratio": 1096.56,
+    "lockup_pct": 30.62,
+    "start": "2026-10-12",
+    "underwriters": "KB증권"
+   }
+  },
+  "20261007000505": {
+   "corp_code": "01950720",
+   "corp_name": "제논",
+   "ipo": true,
+   "kind": "new",
+   "rcept_dt": "2026-10-07",
+   "report_nm": "[첨부추가]증권신고서(지분증권)",
+   "seen_at": "2026-10-07",
+   "values": {
+    "band_high": 12200.0,
+    "band_low": 9700.0,
+    "end": "2026-11-05",
+    "forecast_end": "2026-10-30",
+    "forecast_start": "2026-10-26",
+    "start": "2026-11-04",
+    "underwriters": "삼성증권"
+   }
+  },
+  "20261008000158": {
+   "corp_code": "02036869",
+   "corp_name": "아이엠스팩1호",
+   "ipo": true,
+   "kind": "amend",
+   "rcept_dt": "2026-10-08",
+   "report_nm": "[기재정정]증권신고서(지분증권)",
+   "seen_at": "2026-10-08",
+   "stock_code": "0222E0",
+   "values": {
+    "band_high": 2000.0,
+    "band_low": 2000.0,
+    "end": "2026-10-27",
+    "forecast_end": "2026-10-20",
+    "forecast_start": "2026-10-19",
+    "start": "2026-10-26",
+    "underwriters": "아이엠증권"
+   }
+  },
+  "20261008000225": {
+   "corp_code": "02036869",
+   "corp_name": "아이엠스팩1호",
+   "ipo": true,
+   "kind": "amend",
+   "rcept_dt": "2026-10-08",
+   "report_nm": "[기재정정]증권신고서(지분증권)",
+   "seen_at": "2026-10-08",
+   "stock_code": "0222E0",
+   "values": {
+    "band_high": 2000.0,
+    "band_low": 2000.0,
+    "end": "2026-10-27",
+    "forecast_end": "2026-10-20",
+    "forecast_start": "2026-10-19",
+    "start": "2026-10-26",
+    "underwriters": "아이엠증권"
+   }
+  },
+  "20261008000305": {
+   "corp_code": "00116426",
+   "corp_name": "이렘",
+   "ipo": false,
+   "kind": "final",
+   "rcept_dt": "2026-10-08",
+   "report_nm": "[발행조건확정]증권신고서(지분증권)",
+   "stock_code": "009730"
+  },
+  "20261008000310": {
+   "corp_code": "01649408",
+   "corp_name": "인텔리빅스",
+   "ipo": true,
+   "kind": "amend",
+   "rcept_dt": "2026-10-08",
+   "report_nm": "[기재정정]증권신고서(지분증권)",
+   "seen_at": "2026-10-08",
+   "stock_code": "420610",
+   "values": {
+    "band_high": 9000.0,
+    "band_low": 7600.0,
+    "end": "2026-10-22",
+    "forecast_end": "2026-10-16",
+    "forecast_start": "2026-10-12",
+    "start": "2026-10-21",
+    "underwriters": "미래에셋증권"
+   }
+  },
+  "20261008000623": {
+   "corp_code": "00579342",
+   "corp_name": "영광",
+   "ipo": true,
+   "kind": "amend",
+   "rcept_dt": "2026-10-08",
+   "report_nm": "[기재정정]증권신고서(지분증권)",
+   "seen_at": "2026-10-08",
+   "stock_code": "359410",
+   "values": {
+    "band_high": 17000.0,
+    "band_low": 14000.0,
+    "end": "2026-10-23",
+    "forecast_end": "2026-10-19",
+    "forecast_start": "2026-10-13",
+    "start": "2026-10-22",
+    "underwriters": "한국투자증권"
+   }
+  },
+  "20261008000649": {
+   "corp_code": "00960234",
+   "corp_name": "영광와이케이엠씨",
+   "ipo": true,
+   "kind": "new",
+   "rcept_dt": "2026-10-08",
+   "report_nm": "증권신고서(지분증권)",
+   "seen_at": "2026-10-08",
+   "stock_code": "345290",
+   "values": {
+    "band_high": 11000.0,
+    "band_low": 9400.0,
+    "end": "2026-11-05",
+    "forecast_end": "2026-11-02",
+    "forecast_start": "2026-10-27",
+    "start": "2026-11-04",
+    "underwriters": "대신증권"
+   }
+  },
+  "20261008000660": {
+   "corp_code": "01795859",
+   "corp_name": "엔키화이트햇",
+   "ipo": true,
+   "kind": "new",
+   "rcept_dt": "2026-10-08",
+   "report_nm": "[첨부추가]증권신고서(지분증권)",
+   "seen_at": "2026-10-08",
+   "stock_code": "0091L0",
+   "values": {
+    "band_high": 16500.0,
+    "band_low": 13000.0,
+    "end": "2026-11-13",
+    "forecast_end": "2026-11-09",
+    "forecast_start": "2026-11-03",
+    "start": "2026-11-12",
+    "underwriters": "신영증권"
+   }
+  },
+  "20261008000705": {
+   "corp_code": "01706509",
+   "corp_name": "다비오",
+   "ipo": true,
+   "kind": "amend",
+   "rcept_dt": "2026-10-08",
+   "report_nm": "[기재정정]증권신고서(지분증권)",
+   "seen_at": "2026-10-08",
+   "stock_code": "0012G0",
+   "values": {
+    "band_high": 16600.0,
+    "band_low": 12300.0,
+    "end": "2026-11-11",
+    "forecast_end": "2026-11-06",
+    "forecast_start": "2026-11-02",
+    "start": "2026-11-10",
+    "underwriters": "대신증권"
+   }
+  },
+  "20261008000730": {
+   "corp_code": "01158632",
+   "corp_name": "진코스텍",
+   "ipo": true,
+   "kind": "report",
+   "rcept_dt": "2026-10-08",
+   "report_nm": "증권발행실적보고서",
+   "seen_at": "2026-10-08",
+   "stock_code": "250030",
+   "values": {
+    "list_date": "2026-10-15",
+    "retail_ratio": 685.83
+   }
+  },
+  "20261012000149": {
+   "corp_code": "02038432",
+   "corp_name": "SimwonAmericaCorp.",
+   "ipo": false,
+   "kind": "new",
+   "rcept_dt": "2026-10-12",
+   "report_nm": "증권신고서(지분증권)"
+  },
+  "20261012000202": {
+   "corp_code": "01181515",
+   "corp_name": "엘앤씨바이오",
+   "ipo": false,
+   "kind": "final",
+   "rcept_dt": "2026-10-12",
+   "report_nm": "[발행조건확정]증권신고서(지분증권)",
+   "stock_code": "290650"
+  },
+  "20261012000308": {
+   "corp_code": "00534729",
+   "corp_name": "디티에스",
+   "ipo": true,
+   "kind": "final",
+   "rcept_dt": "2026-10-12",
+   "report_nm": "[발행조건확정]증권신고서(지분증권)",
+   "seen_at": "2026-10-12",
+   "stock_code": "0015M0",
+   "values": {
+    "amount": 41234964500.0,
+    "band_high": 18500.0,
+    "band_low": 17000.0,
+    "end": "2026-10-14",
+    "final_price": 18500.0,
+    "inst_ratio": 983.98,
+    "lockup_pct": 13.31,
+    "start": "2026-10-13",
+    "underwriters": "대신증권,유진증권"
+   }
+  },
+  "20261012000445": {
+   "corp_code": "01938746",
+   "corp_name": "아델",
+   "ipo": true,
+   "kind": "new",
+   "rcept_dt": "2026-10-12",
+   "report_nm": "[첨부추가]증권신고서(지분증권)",
+   "seen_at": "2026-10-12",
+   "values": {
+    "band_high": 25000.0,
+    "band_low": 18000.0,
+    "end": "2026-11-24",
+    "forecast_end": "2026-11-18",
+    "forecast_start": "2026-11-12",
+    "start": "2026-11-23",
+    "underwriters": "삼성증권,미래에셋증권"
+   }
+  },
+  "20261012000490": {
+   "corp_code": "01797635",
+   "corp_name": "에이엘로봇",
+   "ipo": true,
+   "kind": "amend",
+   "rcept_dt": "2026-10-12",
+   "report_nm": "[기재정정]증권신고서(지분증권)",
+   "seen_at": "2026-10-12",
+   "stock_code": "471800",
+   "values": {
+    "band_high": 17600.0,
+    "band_low": 15700.0,
+    "end": "2026-11-09",
+    "forecast_end": "2026-11-03",
+    "forecast_start": "2026-10-28",
+    "start": "2026-11-06",
+    "underwriters": "대신증권"
+   }
+  },
+  "20261013000214": {
+   "corp_code": "01160363",
+   "corp_name": "에코프로비엠",
+   "ipo": false,
+   "kind": "final",
+   "rcept_dt": "2026-10-13",
+   "report_nm": "[발행조건확정]증권신고서(지분증권)",
+   "stock_code": "247540"
+  },
+  "20261013000268": {
+   "corp_code": "01378005",
+   "corp_name": "이에스티",
+   "ipo": true,
+   "kind": "amend",
+   "rcept_dt": "2026-10-13",
+   "report_nm": "[기재정정]증권신고서(지분증권)",
+   "seen_at": "2026-10-13",
+   "stock_code": "495910",
+   "values": {
+    "band_high": 12400.0,
+    "band_low": 10600.0,
+    "end": "2026-10-23",
+    "forecast_end": "2026-10-20",
+    "forecast_start": "2026-10-14",
+    "start": "2026-10-22",
+    "underwriters": "대신증권"
+   }
+  },
+  "20261013000356": {
+   "corp_code": "01754737",
+   "corp_name": "엘리스",
+   "ipo": true,
+   "kind": "report",
+   "rcept_dt": "2026-10-13",
+   "report_nm": "증권발행실적보고서",
+   "seen_at": "2026-10-13",
+   "stock_code": "0158S0",
+   "values": {
+    "list_date": "2026-10-20",
+    "retail_ratio": 408.17
+   }
+  },
+  "20261014000196": {
+   "corp_code": "02032951",
+   "corp_name": "에스케이증권제14호기업인수목적",
+   "ipo": true,
+   "kind": "final",
+   "rcept_dt": "2026-10-14",
+   "report_nm": "[발행조건확정]증권신고서(지분증권)",
+   "seen_at": "2026-10-14",
+   "stock_code": "0205H0",
+   "values": {
+    "amount": 13000000000.0,
+    "band_high": 2000.0,
+    "band_low": 2000.0,
+    "end": "2026-10-16",
+    "final_price": 2000.0,
+    "inst_ratio": 1228.38,
+    "lockup_pct": 0.24,
+    "start": "2026-10-15",
+    "underwriters": "SK증권"
+   }
+  },
+  "20261014000436": {
+   "corp_code": "01956751",
+   "corp_name": "래블업",
+   "ipo": true,
+   "kind": "amend",
+   "rcept_dt": "2026-10-14",
+   "report_nm": "[기재정정]증권신고서(지분증권)",
+   "seen_at": "2026-10-14",
+   "stock_code": "0147B0",
+   "values": {
+    "band_high": 22000.0,
+    "band_low": 19000.0,
+    "end": "2026-10-23",
+    "forecast_end": "2026-10-19",
+    "forecast_start": "2026-10-13",
+    "start": "2026-10-22",
+    "underwriters": "NH투자증권"
+   }
+  },
+  "20261015000309": {
+   "corp_code": "01344202",
+   "corp_name": "뷰노",
+   "ipo": false,
+   "kind": "amend",
+   "rcept_dt": "2026-10-15",
+   "report_nm": "[기재정정]증권신고서(지분증권)",
+   "stock_code": "338220"
+  },
+  "20261015000326": {
+   "corp_code": "01749559",
+   "corp_name": "엠에스바이오",
+   "ipo": true,
+   "kind": "report",
+   "rcept_dt": "2026-10-15",
+   "report_nm": "증권발행실적보고서",
+   "seen_at": "2026-10-15",
+   "stock_code": "0013Y0",
+   "values": {
+    "list_date": "2026-10-22",
+    "retail_ratio": 1542.36
+   }
+  },
+  "20261015000329": {
+   "corp_code": "01705740",
+   "corp_name": "엠비디",
+   "ipo": true,
+   "kind": "amend",
+   "rcept_dt": "2026-10-15",
+   "report_nm": "[기재정정]증권신고서(지분증권)",
+   "seen_at": "2026-10-15",
+   "stock_code": "498150",
+   "values": {
+    "band_high": 11700.0,
+    "band_low": 9600.0,
+    "end": "2026-11-13",
+    "forecast_end": "2026-11-06",
+    "forecast_start": "2026-11-02",
+    "start": "2026-11-12",
+    "underwriters": "하나증권"
+   }
+  },
+  "20261015000345": {
+   "corp_code": "01835829",
+   "corp_name": "바로팜",
+   "ipo": true,
+   "kind": "amend",
+   "rcept_dt": "2026-10-15",
+   "report_nm": "[기재정정]증권신고서(지분증권)",
+   "seen_at": "2026-10-15",
+   "stock_code": "0153R0",
+   "values": {
+    "band_high": 20200.0,
+    "band_low": 16400.0,
+    "end": "2026-11-03",
+    "forecast_end": "2026-10-28",
+    "forecast_start": "2026-10-22",
+    "start": "2026-11-02",
+    "underwriters": "미래에셋증권"
+   }
+  },
+  "20261015000431": {
+   "corp_code": "00252269",
+   "corp_name": "아이에이",
+   "ipo": false,
+   "kind": "amend",
+   "rcept_dt": "2026-10-15",
+   "report_nm": "[정정제출요구][기재정정]증권신고서(지분증권)",
+   "stock_code": "038880"
+  },
+  "20261016000098": {
+   "corp_code": "01042650",
+   "corp_name": "큐리언트",
+   "ipo": false,
+   "kind": "final",
+   "rcept_dt": "2026-10-16",
+   "report_nm": "[발행조건확정]증권신고서(지분증권)",
+   "stock_code": "115180"
+  },
+  "20261016000158": {
+   "corp_code": "01543043",
+   "corp_name": "티앤이코리아",
+   "ipo": true,
+   "kind": "final",
+   "rcept_dt": "2026-10-16",
+   "report_nm": "[발행조건확정]증권신고서(지분증권)",
+   "seen_at": "2026-10-16",
+   "stock_code": "0053F0",
+   "values": {
+    "amount": 36720000000.0,
+    "band_high": 15300.0,
+    "band_low": 12600.0,
+    "end": "2026-10-21",
+    "final_price": 15300.0,
+    "inst_ratio": 1041.02,
+    "lockup_pct": 29.52,
+    "start": "2026-10-20",
+    "underwriters": "신한투자증권"
+   }
+  },
+  "20261016000159": {
+   "corp_code": "01025617",
+   "corp_name": "하나에어로",
+   "ipo": true,
+   "kind": "amend",
+   "rcept_dt": "2026-10-16",
+   "report_nm": "[기재정정]증권신고서(지분증권)",
+   "seen_at": "2026-10-16",
+   "stock_code": "271160",
+   "values": {
+    "band_high": 5700.0,
+    "band_low": 4700.0,
+    "end": "2026-11-11",
+    "forecast_end": "2026-11-06",
+    "forecast_start": "2026-11-02",
+    "start": "2026-11-10",
+    "underwriters": "IBK투자증권"
+   }
+  },
+  "20261016000268": {
+   "corp_code": "01863318",
+   "corp_name": "넥스아이",
+   "ipo": true,
+   "kind": "amend",
+   "rcept_dt": "2026-10-16",
+   "report_nm": "[기재정정]증권신고서(지분증권)",
+   "seen_at": "2026-10-16",
+   "stock_code": "493410",
+   "values": {
+    "band_high": 13000.0,
+    "band_low": 10500.0,
+    "end": "2026-11-04",
+    "forecast_end": "2026-10-28",
+    "forecast_start": "2026-10-22",
+    "start": "2026-11-03",
+    "underwriters": "한국투자증권"
+   }
+  },
+  "20261016000412": {
+   "corp_code": "00618173",
+   "corp_name": "씨앤엠",
+   "ipo": true,
+   "kind": "new",
+   "rcept_dt": "2026-10-16",
+   "report_nm": "증권신고서(지분증권)",
+   "seen_at": "2026-10-16",
+   "values": {
+    "band_high": 13000.0,
+    "band_low": 10000.0,
+    "end": "2026-11-13",
+    "forecast_end": "2026-11-09",
+    "forecast_start": "2026-11-03",
+    "start": "2026-11-12",
+    "underwriters": "한국투자증권"
+   }
+  },
+  "20261016000426": {
+   "corp_code": "01403198",
+   "corp_name": "제이앤티지",
+   "ipo": true,
+   "kind": "new",
+   "rcept_dt": "2026-10-16",
+   "report_nm": "증권신고서(지분증권)",
+   "seen_at": "2026-10-16",
+   "values": {
+    "band_high": 31900.0,
+    "band_low": 26400.0,
+    "end": "2026-11-13",
+    "forecast_end": "2026-11-09",
+    "forecast_start": "2026-11-03",
+    "start": "2026-11-12",
+    "underwriters": "대신증권,NH투자증권"
+   }
+  },
+  "20261016000472": {
+   "corp_code": "00534729",
+   "corp_name": "디티에스",
+   "ipo": true,
+   "kind": "report",
+   "rcept_dt": "2026-10-16",
+   "report_nm": "증권발행실적보고서",
+   "seen_at": "2026-10-16",
+   "stock_code": "0015M0",
+   "values": {
+    "list_date": "2026-10-23",
+    "retail_ratio": 986.89
+   }
+  },
+  "20261019000182": {
+   "corp_code": "01965157",
+   "corp_name": "한화플러스제6호스팩",
+   "ipo": true,
+   "kind": "final",
+   "rcept_dt": "2026-10-19",
+   "report_nm": "[발행조건확정]증권신고서(지분증권)",
+   "seen_at": "2026-10-19",
+   "stock_code": "0127E0",
+   "values": {
+    "amount": 12000000000.0,
+    "band_high": 2000.0,
+    "band_low": 2000.0,
+    "end": "2026-10-21",
+    "final_price": 2000.0,
+    "inst_ratio": 1256.48,
+    "lockup_pct": 0.0,
+    "start": "2026-10-20",
+    "underwriters": "한화투자증권"
+   }
+  },
+  "20261019000283": {
+   "corp_code": "01540903",
+   "corp_name": "크리에이츠",
+   "ipo": true,
+   "kind": "final",
+   "rcept_dt": "2026-10-19",
+   "report_nm": "[발행조건확정]증권신고서(지분증권)",
+   "seen_at": "2026-10-19",
+   "stock_code": "439270",
+   "values": {
+    "amount": 21000000000.0,
+    "band_high": 18000.0,
+    "band_low": 15000.0,
+    "end": "2026-10-21",
+    "final_price": 15000.0,
+    "inst_ratio": 240.46,
+    "lockup_pct": 0.0,
+    "start": "2026-10-20",
+    "underwriters": "삼성증권"
+   }
+  },
+  "20261019000343": {
+   "corp_code": "01077540",
+   "corp_name": "씨아이에스케미칼",
+   "ipo": true,
+   "kind": "new",
+   "rcept_dt": "2026-10-19",
+   "report_nm": "[첨부추가]증권신고서(지분증권)",
+   "seen_at": "2026-10-19",
+   "values": {
+    "band_high": 6800.0,
+    "band_low": 5400.0,
+    "end": "2026-12-11",
+    "forecast_end": "2026-12-04",
+    "forecast_start": "2026-11-30",
+    "start": "2026-12-10",
+    "underwriters": "KB증권"
+   }
+  },
+  "20261019000368": {
+   "corp_code": "00299109",
+   "corp_name": "에스에프씨",
+   "ipo": true,
+   "kind": "new",
+   "rcept_dt": "2026-10-19",
+   "report_nm": "증권신고서(지분증권)",
+   "seen_at": "2026-10-19",
+   "values": {
+    "band_high": 36100.0,
+    "band_low": 31600.0,
+    "end": "2026-11-19",
+    "forecast_end": "2026-11-13",
+    "forecast_start": "2026-11-09",
+    "start": "2026-11-18",
+    "underwriters": "미래에셋증권,한국투자증권,삼성증권"
+   }
+  },
+  "20261020000144": {
+   "corp_code": "01378005",
+   "corp_name": "이에스티",
+   "ipo": true,
+   "kind": "amend",
+   "rcept_dt": "2026-10-20",
+   "report_nm": "[기재정정]증권신고서(지분증권)",
+   "seen_at": "2026-10-20",
+   "stock_code": "495910",
+   "values": {
+    "band_high": 12400.0,
+    "band_low": 10600.0,
+    "end": "2026-10-23",
+    "forecast_end": "2026-10-20",
+    "forecast_start": "2026-10-14",
+    "start": "2026-10-22",
+    "underwriters": "대신증권"
+   }
+  },
+  "20261020000360": {
+   "corp_code": "01649408",
+   "corp_name": "인텔리빅스",
+   "ipo": true,
+   "kind": "final",
+   "rcept_dt": "2026-10-20",
+   "report_nm": "[발행조건확정]증권신고서(지분증권)",
+   "seen_at": "2026-10-20",
+   "stock_code": "420610",
+   "values": {
+    "amount": 22500000000.0,
+    "band_high": 9000.0,
+    "band_low": 7600.0,
+    "end": "2026-10-22",
+    "final_price": 9000.0,
+    "inst_ratio": 1234.3,
+    "lockup_pct": 6.14,
+    "start": "2026-10-21",
+    "underwriters": "미래에셋증권"
+   }
+  },
+  "20261020000375": {
+   "corp_code": "01366675",
+   "corp_name": "에이엔에이치스트럭쳐",
+   "ipo": true,
+   "kind": "new",
+   "rcept_dt": "2026-10-20",
+   "report_nm": "[첨부추가]증권신고서(지분증권)",
+   "seen_at": "2026-10-20",
+   "values": {
+    "band_high": 13600.0,
+    "band_low": 11200.0,
+    "end": "2026-11-30",
+    "forecast_end": "2026-11-25",
+    "forecast_start": "2026-11-19",
+    "start": "2026-11-27",
+    "underwriters": "NH투자증권"
+   }
+  },
+  "20261020000380": {
+   "corp_code": "02032951",
+   "corp_name": "에스케이증권제14호기업인수목적",
+   "ipo": true,
+   "kind": "report",
+   "rcept_dt": "2026-10-20",
+   "report_nm": "증권발행실적보고서",
+   "seen_at": "2026-10-20",
+   "stock_code": "0205H0",
+   "values": {
+    "list_date": "2026-10-27",
+    "retail_ratio": 656.02
+   }
+  },
+  "20261021000153": {
+   "corp_code": "01783687",
+   "corp_name": "이노보테라퓨틱스",
+   "ipo": true,
+   "kind": "new",
+   "rcept_dt": "2026-10-21",
+   "report_nm": "[첨부추가]증권신고서(지분증권)",
+   "seen_at": "2026-10-21",
+   "values": {
+    "band_high": 24000.0,
+    "band_low": 20000.0,
+    "end": "2026-12-08",
+    "forecast_end": "2026-12-02",
+    "forecast_start": "2026-11-26",
+    "start": "2026-12-07",
+    "underwriters": "한국투자증권"
+   }
+  },
+  "20261021000210": {
+   "corp_code": "01658035",
+   "corp_name": "옵토닉스",
+   "ipo": true,
+   "kind": "amend",
+   "rcept_dt": "2026-10-21",
+   "report_nm": "[기재정정]증권신고서(지분증권)",
+   "seen_at": "2026-10-21",
+   "stock_code": "493260",
+   "values": {
+    "band_high": 12000.0,
+    "band_low": 10000.0,
+    "end": "2026-11-06",
+    "forecast_end": "2026-10-27",
+    "forecast_start": "2026-10-21",
+    "start": "2026-11-05",
+    "underwriters": "한국투자증권"
+   }
+  },
+  "20261021000239": {
+   "corp_code": "00579342",
+   "corp_name": "영광",
+   "ipo": true,
+   "kind": "final",
+   "rcept_dt": "2026-10-21",
+   "report_nm": "[발행조건확정]증권신고서(지분증권)",
+   "seen_at": "2026-10-21",
+   "stock_code": "359410",
+   "values": {
+    "amount": 38420000000.0,
+    "band_high": 17000.0,
+    "band_low": 14000.0,
+    "end": "2026-10-23",
+    "final_price": 17000.0,
+    "inst_ratio": 1000.07,
+    "lockup_pct": 0.87,
+    "start": "2026-10-22",
+    "underwriters": "한국투자증권"
+   }
+  },
+  "20261021000334": {
+   "corp_code": "01956751",
+   "corp_name": "래블업",
+   "ipo": true,
+   "kind": "final",
+   "rcept_dt": "2026-10-21",
+   "report_nm": "[발행조건확정]증권신고서(지분증권)",
+   "seen_at": "2026-10-21",
+   "stock_code": "0147B0",
+   "values": {
+    "amount": 41420000000.0,
+    "band_high": 22000.0,
+    "band_low": 19000.0,
+    "end": "2026-10-23",
+    "final_price": 19000.0,
+    "inst_ratio": 284.53,
+    "lockup_pct": 2.09,
+    "start": "2026-10-22",
+    "underwriters": "NH투자증권"
+   }
+  },
+  "20261021000363": {
+   "corp_code": "01378005",
+   "corp_name": "이에스티",
+   "ipo": true,
+   "kind": "final",
+   "rcept_dt": "2026-10-21",
+   "report_nm": "[발행조건확정]증권신고서(지분증권)",
+   "seen_at": "2026-10-21",
+   "stock_code": "495910",
+   "values": {
+    "amount": 27280000000.0,
+    "band_high": 12400.0,
+    "band_low": 10600.0,
+    "end": "2026-10-23",
+    "final_price": 12400.0,
+    "inst_ratio": 630.1,
+    "lockup_pct": 0.24,
+    "start": "2026-10-22",
+    "underwriters": "대신증권"
+   }
+  },
+  "20261021000435": {
+   "corp_code": "00230814",
+   "corp_name": "휴림에이텍",
+   "ipo": false,
+   "kind": "amend",
+   "rcept_dt": "2026-10-21",
+   "report_nm": "[기재정정]증권신고서(지분증권)",
+   "stock_code": "078590"
+  },
+  "20261021000443": {
+   "corp_code": "01705573",
+   "corp_name": "유캐스트",
+   "ipo": true,
+   "kind": "amend",
+   "rcept_dt": "2026-10-21",
+   "report_nm": "[기재정정]증권신고서(지분증권)",
+   "seen_at": "2026-10-21",
+   "stock_code": "0175C0",
+   "values": {
+    "band_high": 23000.0,
+    "band_low": 19000.0,
+    "end": "2026-11-19",
+    "forecast_end": "2026-11-13",
+    "forecast_start": "2026-11-09",
+    "start": "2026-11-18",
+    "underwriters": "유진투자증권,신영증권"
+   }
+  },
+  "20261022000373": {
+   "corp_code": "02036869",
+   "corp_name": "아이엠스팩1호",
+   "ipo": true,
+   "kind": "final",
+   "rcept_dt": "2026-10-22",
+   "report_nm": "[발행조건확정]증권신고서(지분증권)",
+   "seen_at": "2026-10-22",
+   "stock_code": "0222E0",
+   "values": {
+    "amount": 10000000000.0,
+    "band_high": 2000.0,
+    "band_low": 2000.0,
+    "end": "2026-10-27",
+    "final_price": 2000.0,
+    "inst_ratio": 1266.52,
+    "lockup_pct": 0.0,
+    "start": "2026-10-26",
+    "underwriters": "아이엠증권"
+   }
+  },
+  "20261022000473": {
+   "corp_code": "00877059",
+   "corp_name": "삼성바이오로직스",
+   "ipo": false,
+   "kind": "amend",
+   "rcept_dt": "2026-10-22",
+   "report_nm": "[기재정정]증권신고서(지분증권)",
+   "stock_code": "207940"
+  },
+  "20261022000478": {
+   "corp_code": "01860700",
+   "corp_name": "인터엑스",
+   "ipo": true,
+   "kind": "new",
+   "rcept_dt": "2026-10-22",
+   "report_nm": "[첨부추가]증권신고서(지분증권)",
+   "seen_at": "2026-10-22",
+   "stock_code": "480200",
+   "values": {
+    "band_high": 13000.0,
+    "band_low": 10000.0,
+    "end": "2026-12-10",
+    "forecast_end": "2026-12-04",
+    "forecast_start": "2026-11-30",
+    "start": "2026-12-09",
+    "underwriters": "한국투자증권,BNK투자증권"
+   }
+  },
+  "20261023000136": {
+   "corp_code": "01543043",
+   "corp_name": "티앤이코리아",
+   "ipo": true,
+   "kind": "report",
+   "rcept_dt": "2026-10-23",
+   "report_nm": "증권발행실적보고서",
+   "seen_at": "2026-10-23",
+   "stock_code": "0053F0",
+   "values": {
+    "list_date": "2026-10-29",
+    "retail_ratio": 1253.39
+   }
+  },
+  "20261023000137": {
+   "corp_code": "01540903",
+   "corp_name": "크리에이츠",
+   "ipo": true,
+   "kind": "report",
+   "rcept_dt": "2026-10-23",
+   "report_nm": "증권발행실적보고서",
+   "seen_at": "2026-10-23",
+   "stock_code": "439270",
+   "values": {
+    "list_date": "2026-10-30",
+    "retail_ratio": 6.92
+   }
+  },
+  "20261023000331": {
+   "corp_code": "00784184",
+   "corp_name": "동원파츠",
+   "ipo": true,
+   "kind": "amend",
+   "rcept_dt": "2026-10-23",
+   "report_nm": "[기재정정]증권신고서(지분증권)",
+   "seen_at": "2026-10-23",
+   "stock_code": "0162D0",
+   "values": {
+    "band_high": 26500.0,
+    "band_low": 23000.0,
+    "end": "2026-11-03",
+    "forecast_end": "2026-10-28",
+    "forecast_start": "2026-10-22",
+    "start": "2026-11-02",
+    "underwriters": "삼성증권"
+   }
+  },
+  "20261023000337": {
+   "corp_code": "00625942",
+   "corp_name": "한솔아이원스",
+   "ipo": false,
+   "kind": "new",
+   "rcept_dt": "2026-10-23",
+   "report_nm": "증권신고서(지분증권)",
+   "stock_code": "114810"
+  },
+  "20261023000486": {
+   "corp_code": "01950720",
+   "corp_name": "제논",
+   "ipo": true,
+   "kind": "amend",
+   "rcept_dt": "2026-10-23",
+   "report_nm": "[기재정정]증권신고서(지분증권)",
+   "seen_at": "2026-10-23",
+   "values": {
+    "band_high": 12200.0,
+    "band_low": 9700.0,
+    "end": "2026-11-05",
+    "forecast_end": "2026-10-30",
+    "forecast_start": "2026-10-26",
+    "start": "2026-11-04",
+    "underwriters": "삼성증권"
+   }
+  },
+  "20261023000488": {
+   "corp_code": "01965157",
+   "corp_name": "한화플러스제6호스팩",
+   "ipo": true,
+   "kind": "report",
+   "rcept_dt": "2026-10-23",
+   "report_nm": "증권발행실적보고서",
+   "seen_at": "2026-10-23",
+   "stock_code": "0127E0",
+   "values": {
+    "list_date": "2026-10-30",
+    "retail_ratio": 185.75
+   }
+  },
+  "20261026000001": {
+   "corp_code": "01950720",
+   "corp_name": "제논",
+   "ipo": true,
+   "kind": "amend",
+   "rcept_dt": "2026-10-26",
+   "report_nm": "[기재정정]증권신고서(지분증권)",
+   "seen_at": "2026-10-26",
+   "values": {
+    "band_high": 12200.0,
+    "band_low": 9700.0,
+    "end": "2026-11-25",
+    "forecast_end": "2026-11-20",
+    "forecast_start": "2026-11-16",
+    "start": "2026-11-24",
+    "underwriters": "삼성증권"
+   }
+  },
+  "20261026000059": {
+   "corp_code": "01649408",
+   "corp_name": "인텔리빅스",
+   "ipo": true,
+   "kind": "report",
+   "rcept_dt": "2026-10-26",
+   "report_nm": "증권발행실적보고서",
+   "seen_at": "2026-10-26",
+   "stock_code": "420610",
+   "values": {
+    "list_date": "2026-10-30",
+    "retail_ratio": 1410.88
+   }
+  },
+  "20261026000285": {
+   "corp_code": "02040710",
+   "corp_name": "우리투자제1호스팩",
+   "ipo": true,
+   "kind": "new",
+   "rcept_dt": "2026-10-26",
+   "report_nm": "증권신고서(지분증권)",
+   "seen_at": "2026-10-26",
+   "stock_code": "0227D0",
+   "values": {
+    "band_high": 2000.0,
+    "band_low": 2000.0,
+    "end": "2026-12-03",
+    "forecast_end": "2026-11-26",
+    "forecast_start": "2026-11-25",
+    "start": "2026-12-02",
+    "underwriters": "우리투자증권"
+   }
+  },
+  "20261027000044": {
+   "corp_code": "01378005",
+   "corp_name": "이에스티",
+   "ipo": true,
+   "kind": "report",
+   "rcept_dt": "2026-10-27",
+   "report_nm": "증권발행실적보고서",
+   "seen_at": "2026-10-27",
+   "stock_code": "495910",
+   "values": {
+    "list_date": "2026-11-04",
+    "retail_ratio": 28.95
+   }
+  },
+  "20261027000105": {
+   "corp_code": "01880139",
+   "corp_name": "케이엠에프",
+   "ipo": true,
+   "kind": "amend",
+   "rcept_dt": "2026-10-27",
+   "report_nm": "[기재정정]증권신고서(지분증권)",
+   "seen_at": "2026-10-27",
+   "values": {
+    "band_high": 17800.0,
+    "band_low": 15000.0,
+    "end": "2026-11-25",
+    "forecast_end": "2026-11-20",
+    "forecast_start": "2026-11-16",
+    "start": "2026-11-24",
+    "underwriters": "IBK투자증권"
+   }
+  },
+  "20261027000139": {
+   "corp_code": "00579342",
+   "corp_name": "영광",
+   "ipo": true,
+   "kind": "report",
+   "rcept_dt": "2026-10-27",
+   "report_nm": "증권발행실적보고서",
+   "seen_at": "2026-10-27",
+   "stock_code": "359410",
+   "values": {
+    "list_date": "2026-11-02",
+    "retail_ratio": 684.73
+   }
+  },
+  "20261027000261": {
+   "corp_code": "01956751",
+   "corp_name": "래블업",
+   "ipo": true,
+   "kind": "report",
+   "rcept_dt": "2026-10-27",
+   "report_nm": "증권발행실적보고서",
+   "seen_at": "2026-10-27",
+   "stock_code": "0147B0",
+   "values": {
+    "list_date": "2026-11-03",
+    "retail_ratio": 3.55
+   }
+  },
+  "20261027000312": {
+   "corp_code": "01938746",
+   "corp_name": "아델",
+   "ipo": true,
+   "kind": "amend",
+   "rcept_dt": "2026-10-27",
+   "report_nm": "[기재정정]증권신고서(지분증권)",
+   "seen_at": "2026-10-27",
+   "values": {
+    "band_high": 25000.0,
+    "band_low": 18000.0,
+    "end": "2026-11-24",
+    "forecast_end": "2026-11-18",
+    "forecast_start": "2026-11-12",
+    "start": "2026-11-23",
+    "underwriters": "삼성증권,미래에셋증권"
+   }
+  },
+  "20261027000363": {
+   "corp_code": "01795859",
+   "corp_name": "엔키화이트햇",
+   "ipo": true,
+   "kind": "amend",
+   "rcept_dt": "2026-10-27",
+   "report_nm": "[기재정정]증권신고서(지분증권)",
+   "seen_at": "2026-10-27",
+   "stock_code": "0091L0",
+   "values": {
+    "band_high": 16500.0,
+    "band_low": 13000.0,
+    "end": "2026-12-02",
+    "forecast_end": "2026-11-26",
+    "forecast_start": "2026-11-20",
+    "start": "2026-12-01",
+    "underwriters": "신영증권"
+   }
+  },
+  "20261027000388": {
+   "corp_code": "01880139",
+   "corp_name": "케이엠에프",
+   "ipo": true,
+   "kind": "amend",
+   "rcept_dt": "2026-10-27",
+   "report_nm": "[기재정정]증권신고서(지분증권)",
+   "seen_at": "2026-10-27",
+   "values": {
+    "band_high": 17800.0,
+    "band_low": 15000.0,
+    "end": "2026-11-25",
+    "forecast_end": "2026-11-20",
+    "forecast_start": "2026-11-16",
+    "start": "2026-11-24",
+    "underwriters": "IBK투자증권"
+   }
+  },
+  "20261028000336": {
+   "corp_code": "00208709",
+   "corp_name": "KTE",
+   "ipo": true,
+   "kind": "new",
+   "rcept_dt": "2026-10-28",
+   "report_nm": "[첨부추가]증권신고서(지분증권)",
+   "seen_at": "2026-10-28",
+   "values": {
+    "band_high": 23000.0,
+    "band_low": 19000.0,
+    "end": "2026-12-15",
+    "forecast_end": "2026-12-08",
+    "forecast_start": "2026-12-02",
+    "start": "2026-12-14",
+    "underwriters": "NH투자증권"
+   }
+  },
+  "20261028000411": {
+   "corp_code": "01344202",
+   "corp_name": "뷰노",
+   "ipo": false,
+   "kind": "amend",
+   "rcept_dt": "2026-10-28",
+   "report_nm": "[정정제출요구][기재정정]증권신고서(지분증권)",
+   "stock_code": "338220"
+  },
+  "20261028000434": {
+   "corp_code": "01135039",
+   "corp_name": "데스틴파워",
+   "ipo": true,
+   "kind": "new",
+   "rcept_dt": "2026-10-28",
+   "report_nm": "[첨부추가]증권신고서(지분증권)",
+   "seen_at": "2026-10-28",
+   "stock_code": "273940",
+   "values": {
+    "band_high": 11000.0,
+    "band_low": 8000.0,
+    "end": "2026-12-15",
+    "forecast_end": "2026-12-08",
+    "forecast_start": "2026-12-02",
+    "start": "2026-12-14",
+    "underwriters": "한국투자증권"
+   }
+  },
+  "20261028000471": {
+   "corp_code": "02041694",
+   "corp_name": "신영스팩12호",
+   "ipo": true,
+   "kind": "new",
+   "rcept_dt": "2026-10-28",
+   "report_nm": "증권신고서(지분증권)",
+   "seen_at": "2026-10-28",
+   "stock_code": "0231Y0",
+   "values": {
+    "band_high": 2000.0,
+    "band_low": 2000.0,
+    "end": "2026-11-25",
+    "forecast_end": "2026-11-20",
+    "forecast_start": "2026-11-19",
+    "start": "2026-11-24",
+    "underwriters": "신영증권"
+   }
+  },
+  "20261029000155": {
+   "corp_code": "02036869",
+   "corp_name": "아이엠스팩1호",
+   "ipo": true,
+   "kind": "report",
+   "rcept_dt": "2026-10-29",
+   "report_nm": "증권발행실적보고서",
+   "seen_at": "2026-10-29",
+   "stock_code": "0222E0",
+   "values": {
+    "list_date": "2026-11-04",
+    "retail_ratio": 1112.73
+   }
+  },
+  "20261029000422": {
+   "corp_code": "00232007",
+   "corp_name": "상지건설",
+   "ipo": false,
+   "kind": "final",
+   "rcept_dt": "2026-10-29",
+   "report_nm": "[발행조건확정]증권신고서(지분증권)",
+   "stock_code": "042940"
+  },
+  "20261029000504": {
+   "corp_code": "01658035",
+   "corp_name": "옵토닉스",
+   "ipo": true,
+   "kind": "final",
+   "rcept_dt": "2026-10-29",
+   "report_nm": "[발행조건확정]증권신고서(지분증권)",
+   "seen_at": "2026-10-29",
+   "stock_code": "493260",
+   "values": {
+    "amount": 26400000000.0,
+    "band_high": 12000.0,
+    "band_low": 10000.0,
+    "end": "2026-11-06",
+    "final_price": 12000.0,
+    "inst_ratio": 1201.81,
+    "lockup_pct": 5.62,
+    "start": "2026-11-05",
+    "underwriters": "한국투자증권"
+   }
+  },
+  "20261030000113": {
+   "corp_code": "00784184",
+   "corp_name": "동원파츠",
+   "ipo": true,
+   "kind": "final",
+   "rcept_dt": "2026-10-30",
+   "report_nm": "[발행조건확정]증권신고서(지분증권)",
+   "seen_at": "2026-10-30",
+   "stock_code": "0162D0",
+   "values": {
+    "amount": 53795000000.0,
+    "band_high": 26500.0,
+    "band_low": 23000.0,
+    "end": "2026-11-03",
+    "final_price": 26500.0,
+    "inst_ratio": 840.86,
+    "lockup_pct": 16.61,
+    "start": "2026-11-02",
+    "underwriters": "삼성증권"
+   }
+  },
+  "20261030000140": {
+   "corp_code": "01797635",
+   "corp_name": "에이엘로봇",
+   "ipo": true,
+   "kind": "amend",
+   "rcept_dt": "2026-10-30",
+   "report_nm": "[기재정정]증권신고서(지분증권)",
+   "seen_at": "2026-10-30",
+   "stock_code": "471800",
+   "values": {
+    "band_high": 17600.0,
+    "band_low": 15700.0,
+    "end": "2026-11-09",
+    "forecast_end": "2026-11-03",
+    "forecast_start": "2026-10-28",
+    "start": "2026-11-06",
+    "underwriters": "대신증권"
+   }
+  },
+  "20261030000396": {
+   "corp_code": "01835829",
+   "corp_name": "바로팜",
+   "ipo": true,
+   "kind": "final",
+   "rcept_dt": "2026-10-30",
+   "report_nm": "[발행조건확정]증권신고서(지분증권)",
+   "seen_at": "2026-10-30",
+   "stock_code": "0153R0",
+   "values": {
+    "amount": 29192000000.0,
+    "band_high": 20200.0,
+    "band_low": 16400.0,
+    "end": "2026-11-03",
+    "final_price": 16400.0,
+    "inst_ratio": 152.36,
+    "lockup_pct": 0.03,
+    "start": "2026-11-02",
+    "underwriters": "미래에셋증권"
+   }
+  },
+  "20261030000467": {
+   "corp_code": "01863318",
+   "corp_name": "넥스아이",
+   "ipo": true,
+   "kind": "final",
+   "rcept_dt": "2026-10-30",
+   "report_nm": "[발행조건확정]증권신고서(지분증권)",
+   "seen_at": "2026-10-30",
+   "stock_code": "493410",
+   "values": {
+    "amount": 40000000000.0,
+    "band_high": 13000.0,
+    "band_low": 10500.0,
+    "end": "2026-11-04",
+    "final_price": 8000.0,
+    "inst_ratio": 66.58,
+    "lockup_pct": 0.06,
+    "start": "2026-11-03",
+    "underwriters": "한국투자증권"
+   }
+  },
+  "20261030000616": {
+   "corp_code": "00960234",
+   "corp_name": "영광와이케이엠씨",
+   "ipo": true,
+   "kind": "amend",
+   "rcept_dt": "2026-10-30",
+   "report_nm": "[기재정정]증권신고서(지분증권)",
+   "seen_at": "2026-10-30",
+   "stock_code": "345290",
+   "values": {
+    "band_high": 11000.0,
+    "band_low": 9400.0,
+    "end": "2026-11-05",
+    "forecast_end": "2026-11-02",
+    "forecast_start": "2026-10-27",
+    "start": "2026-11-04",
+    "underwriters": "대신증권"
+   }
+  },
+  "20261030000682": {
+   "corp_code": "01706509",
+   "corp_name": "다비오",
+   "ipo": true,
+   "kind": "amend",
+   "rcept_dt": "2026-10-30",
+   "report_nm": "[기재정정]증권신고서(지분증권)",
+   "seen_at": "2026-10-30",
+   "stock_code": "0012G0",
+   "values": {
+    "band_high": 16600.0,
+    "band_low": 12300.0,
+    "end": "2026-12-02",
+    "forecast_end": "2026-11-27",
+    "forecast_start": "2026-11-23",
+    "start": "2026-12-01",
+    "underwriters": "대신증권"
+   }
+  },
+  "20261103000106": {
+   "corp_code": "01366675",
+   "corp_name": "에이엔에이치스트럭쳐",
+   "ipo": true,
+   "kind": "amend",
+   "rcept_dt": "2026-11-03",
+   "report_nm": "[기재정정]증권신고서(지분증권)",
+   "seen_at": "2026-11-03",
+   "values": {
+    "band_high": 13600.0,
+    "band_low": 11200.0,
+    "end": "2026-11-30",
+    "forecast_end": "2026-11-25",
+    "forecast_start": "2026-11-19",
+    "start": "2026-11-27",
+    "underwriters": "NH투자증권"
+   }
+  },
+  "20261103000312": {
+   "corp_code": "00960234",
+   "corp_name": "영광와이케이엠씨",
+   "ipo": true,
+   "kind": "final",
+   "rcept_dt": "2026-11-03",
+   "report_nm": "[발행조건확정]증권신고서(지분증권)",
+   "seen_at": "2026-11-03",
+   "stock_code": "345290",
+   "values": {
+    "amount": 25300000000.0,
+    "band_high": 11000.0,
+    "band_low": 9400.0,
+    "end": "2026-11-05",
+    "final_price": 11000.0,
+    "inst_ratio": 1163.35,
+    "lockup_pct": 7.21,
+    "start": "2026-11-04",
+    "underwriters": "대신증권"
+   }
+  },
+  "20261103000358": {
+   "corp_code": "01795859",
+   "corp_name": "엔키화이트햇",
+   "ipo": true,
+   "kind": "amend",
+   "rcept_dt": "2026-11-03",
+   "report_nm": "[기재정정]증권신고서(지분증권)",
+   "seen_at": "2026-11-03",
+   "stock_code": "0091L0",
+   "values": {
+    "band_high": 16500.0,
+    "band_low": 13000.0,
+    "end": "2026-12-02",
+    "forecast_end": "2026-11-26",
+    "forecast_start": "2026-11-20",
+    "start": "2026-12-01",
+    "underwriters": "신영증권"
+   }
+  },
+  "20261103000363": {
+   "corp_code": "00618173",
+   "corp_name": "씨앤엠",
+   "ipo": true,
+   "kind": "amend",
+   "rcept_dt": "2026-11-03",
+   "report_nm": "[기재정정]증권신고서(지분증권)",
+   "seen_at": "2026-11-03",
+   "values": {
+    "band_high": 13000.0,
+    "band_low": 10000.0,
+    "end": "2026-11-13",
+    "forecast_end": "2026-11-09",
+    "forecast_start": "2026-11-03",
+    "start": "2026-11-12",
+    "underwriters": "한국투자증권"
+   }
+  },
+  "20261104000099": {
+   "corp_code": "00299109",
+   "corp_name": "에스에프씨",
+   "ipo": true,
+   "kind": "amend",
+   "rcept_dt": "2026-11-04",
+   "report_nm": "[기재정정]증권신고서(지분증권)",
+   "seen_at": "2026-11-04",
+   "values": {
+    "band_high": 36100.0,
+    "band_low": 31600.0,
+    "end": "2026-11-19",
+    "forecast_end": "2026-11-13",
+    "forecast_start": "2026-11-09",
+    "start": "2026-11-18",
+    "underwriters": "미래에셋증권,한국투자증권,삼성증권"
+   }
+  },
+  "20261104000145": {
+   "corp_code": "01403198",
+   "corp_name": "제이앤티지",
+   "ipo": true,
+   "kind": "amend",
+   "rcept_dt": "2026-11-04",
+   "report_nm": "[기재정정]증권신고서(지분증권)",
+   "seen_at": "2026-11-04",
+   "values": {
+    "band_high": 31900.0,
+    "band_low": 26400.0,
+    "end": "2026-11-13",
+    "forecast_end": "2026-11-09",
+    "forecast_start": "2026-11-03",
+    "start": "2026-11-12",
+    "underwriters": "대신증권,NH투자증권"
+   }
+  },
+  "20261104000314": {
+   "corp_code": "01797635",
+   "corp_name": "에이엘로봇",
+   "ipo": true,
+   "kind": "final",
+   "rcept_dt": "2026-11-04",
+   "report_nm": "[발행조건확정]증권신고서(지분증권)",
+   "seen_at": "2026-11-04",
+   "stock_code": "471800",
+   "values": {
+    "amount": 42240000000.0,
+    "band_high": 17600.0,
+    "band_low": 15700.0,
+    "end": "2026-11-09",
+    "final_price": 17600.0,
+    "inst_ratio": 871.74,
+    "lockup_pct": 1.13,
+    "start": "2026-11-06",
+    "underwriters": "대신증권"
+   }
+  },
+  "20261105000006": {
+   "corp_code": "01835829",
+   "corp_name": "바로팜",
+   "ipo": true,
+   "kind": "report",
+   "rcept_dt": "2026-11-05",
+   "report_nm": "증권발행실적보고서",
+   "seen_at": "2026-11-05",
+   "stock_code": "0153R0",
+   "values": {
+    "list_date": "2026-11-11",
+    "retail_ratio": 19.27
+   }
+  },
+  "20261105000056": {
+   "corp_code": "00784184",
+   "corp_name": "동원파츠",
+   "ipo": true,
+   "kind": "report",
+   "rcept_dt": "2026-11-05",
+   "report_nm": "증권발행실적보고서",
+   "seen_at": "2026-11-05",
+   "stock_code": "0162D0",
+   "values": {
+    "list_date": "2026-11-10",
+    "retail_ratio": 1219.37
+   }
+  },
+  "20261105000234": {
+   "corp_code": "01077540",
+   "corp_name": "씨아이에스케미칼",
+   "ipo": true,
+   "kind": "amend",
+   "rcept_dt": "2026-11-05",
+   "report_nm": "[기재정정]증권신고서(지분증권)",
+   "seen_at": "2026-11-05",
+   "values": {
+    "band_high": 6800.0,
+    "band_low": 5400.0,
+    "end": "2026-12-11",
+    "forecast_end": "2026-12-04",
+    "forecast_start": "2026-11-30",
+    "start": "2026-12-10",
+    "underwriters": "KB증권"
+   }
+  },
+  "20261105000415": {
+   "corp_code": "00877059",
+   "corp_name": "삼성바이오로직스",
+   "ipo": false,
+   "kind": "final",
+   "rcept_dt": "2026-11-05",
+   "report_nm": "[발행조건확정]증권신고서(지분증권)",
+   "stock_code": "207940"
+  },
+  "20261106000195": {
+   "corp_code": "00625942",
+   "corp_name": "한솔아이원스",
+   "ipo": false,
+   "kind": "amend",
+   "rcept_dt": "2026-11-06",
+   "report_nm": "[기재정정]증권신고서(지분증권)",
+   "stock_code": "114810"
+  },
+  "20261106000215": {
+   "corp_code": "01863318",
+   "corp_name": "넥스아이",
+   "ipo": true,
+   "kind": "report",
+   "rcept_dt": "2026-11-06",
+   "report_nm": "증권발행실적보고서",
+   "seen_at": "2026-11-06",
+   "stock_code": "493410",
+   "values": {
+    "list_date": "2026-11-12",
+    "retail_ratio": 13.26
+   }
+  },
+  "20261106000409": {
+   "corp_code": "01042650",
+   "corp_name": "큐리언트",
+   "ipo": false,
+   "kind": "amend",
+   "rcept_dt": "2026-11-06",
+   "report_nm": "[기재정정]증권신고서(지분증권)",
+   "stock_code": "115180"
+  },
+  "20261106000449": {
+   "corp_code": "02040710",
+   "corp_name": "우리투자제1호스팩",
+   "ipo": true,
+   "kind": "amend",
+   "rcept_dt": "2026-11-06",
+   "report_nm": "[기재정정]증권신고서(지분증권)",
+   "seen_at": "2026-11-06",
+   "stock_code": "0227D0",
+   "values": {
+    "band_high": 2000.0,
+    "band_low": 2000.0,
+    "end": "2026-12-03",
+    "forecast_end": "2026-11-26",
+    "forecast_start": "2026-11-25",
+    "start": "2026-12-02",
+    "underwriters": "우리투자증권"
+   }
+  },
+  "20261109000048": {
+   "corp_code": "01025617",
+   "corp_name": "하나에어로",
+   "ipo": true,
+   "kind": "amend",
+   "rcept_dt": "2026-11-09",
+   "report_nm": "[기재정정]증권신고서(지분증권)",
+   "seen_at": "2026-11-09",
+   "stock_code": "271160",
+   "values": {
+    "band_high": 5700.0,
+    "band_low": 4700.0,
+    "end": "2026-11-11",
+    "forecast_end": "2026-11-06",
+    "forecast_start": "2026-11-02",
+    "start": "2026-11-10",
+    "underwriters": "IBK투자증권"
+   }
+  },
+  "20261109000160": {
+   "corp_code": "01783687",
+   "corp_name": "이노보테라퓨틱스",
+   "ipo": true,
+   "kind": "amend",
+   "rcept_dt": "2026-11-09",
+   "report_nm": "[기재정정]증권신고서(지분증권)",
+   "seen_at": "2026-11-09",
+   "values": {
+    "band_high": 24000.0,
+    "band_low": 20000.0,
+    "end": "2026-12-08",
+    "forecast_end": "2026-12-02",
+    "forecast_start": "2026-11-26",
+    "start": "2026-12-07",
+    "underwriters": "한국투자증권"
+   }
+  },
+  "20261109000163": {
+   "corp_code": "01025617",
+   "corp_name": "하나에어로",
+   "ipo": true,
+   "kind": "final",
+   "rcept_dt": "2026-11-09",
+   "report_nm": "[발행조건확정]증권신고서(지분증권)",
+   "seen_at": "2026-11-09",
+   "stock_code": "271160",
+   "values": {
+    "amount": 25080000000.0,
+    "band_high": 5700.0,
+    "band_low": 4700.0,
+    "end": "2026-11-11",
+    "final_price": 5700.0,
+    "inst_ratio": 1051.38,
+    "lockup_pct": 4.16,
+    "start": "2026-11-10",
+    "underwriters": "IBK투자증권"
+   }
+  },
+  "20261109000183": {
+   "corp_code": "00960234",
+   "corp_name": "영광와이케이엠씨",
+   "ipo": true,
+   "kind": "report",
+   "rcept_dt": "2026-11-09",
+   "report_nm": "증권발행실적보고서",
+   "seen_at": "2026-11-09",
+   "stock_code": "345290",
+   "values": {
+    "list_date": "2026-11-16",
+    "retail_ratio": 1342.66
+   }
+  },
+  "20261109000389": {
+   "corp_code": "00116426",
+   "corp_name": "이렘",
+   "ipo": false,
+   "kind": "amend",
+   "rcept_dt": "2026-11-09",
+   "report_nm": "[기재정정]증권신고서(지분증권)",
+   "stock_code": "009730"
+  },
+  "20261110000253": {
+   "corp_code": "01705740",
+   "corp_name": "엠비디",
+   "ipo": true,
+   "kind": "final",
+   "rcept_dt": "2026-11-10",
+   "report_nm": "[발행조건확정]증권신고서(지분증권)",
+   "seen_at": "2026-11-10",
+   "stock_code": "498150",
+   "values": {
+    "amount": 14000000000.0,
+    "band_high": 11700.0,
+    "band_low": 9600.0,
+    "end": "2026-11-13",
+    "final_price": 7000.0,
+    "inst_ratio": 187.1,
+    "lockup_pct": 0.0,
+    "start": "2026-11-12",
+    "underwriters": "하나증권"
+   }
+  },
+  "20261110000258": {
+   "corp_code": "01658035",
+   "corp_name": "옵토닉스",
+   "ipo": true,
+   "kind": "report",
+   "rcept_dt": "2026-11-10",
+   "report_nm": "증권발행실적보고서",
+   "seen_at": "2026-11-10",
+   "stock_code": "493260",
+   "values": {
+    "list_date": "2026-11-17",
+    "retail_ratio": 1343.32
+   }
+  },
+  "20261110000330": {
+   "corp_code": "01136597",
+   "corp_name": "마더스제약",
+   "ipo": true,
+   "kind": "new",
+   "rcept_dt": "2026-11-10",
+   "report_nm": "증권신고서(지분증권)",
+   "seen_at": "2026-11-10",
+   "values": {
+    "band_high": 14500.0,
+    "band_low": 11000.0,
+    "end": "2026-12-09",
+    "forecast_end": "2026-12-03",
+    "forecast_start": "2026-11-27",
+    "start": "2026-12-08",
+    "underwriters": "KB증권,NH투자증권"
+   }
+  },
+  "20261111000235": {
+   "corp_code": "02041694",
+   "corp_name": "신영스팩12호",
+   "ipo": true,
+   "kind": "amend",
+   "rcept_dt": "2026-11-11",
+   "report_nm": "[기재정정]증권신고서(지분증권)",
+   "seen_at": "2026-11-11",
+   "stock_code": "0231Y0",
+   "values": {
+    "band_high": 2000.0,
+    "band_low": 2000.0,
+    "end": "2026-11-25",
+    "forecast_end": "2026-11-20",
+    "forecast_start": "2026-11-19",
+    "start": "2026-11-24",
+    "underwriters": "신영증권"
+   }
+  },
+  "20261111000246": {
+   "corp_code": "00618173",
+   "corp_name": "씨앤엠",
+   "ipo": true,
+   "kind": "withdraw",
+   "rcept_dt": "2026-11-11",
+   "report_nm": "철회신고서"
+  },
+  "20261111000281": {
+   "corp_code": "01797635",
+   "corp_name": "에이엘로봇",
+   "ipo": true,
+   "kind": "report",
+   "rcept_dt": "2026-11-11",
+   "report_nm": "증권발행실적보고서",
+   "seen_at": "2026-11-11",
+   "stock_code": "471800",
+   "values": {
+    "list_date": "2026-11-18",
+    "retail_ratio": 834.73
+   }
+  },
+  "20261111000314": {
+   "corp_code": "01403198",
+   "corp_name": "제이앤티지",
+   "ipo": true,
+   "kind": "withdraw",
+   "rcept_dt": "2026-11-11",
+   "report_nm": "철회신고서"
+  },
+  "20261111000319": {
+   "corp_code": "01860700",
+   "corp_name": "인터엑스",
+   "ipo": true,
+   "kind": "amend",
+   "rcept_dt": "2026-11-11",
+   "report_nm": "[기재정정]증권신고서(지분증권)",
+   "seen_at": "2026-11-11",
+   "stock_code": "480200",
+   "values": {
+    "band_high": 13000.0,
+    "band_low": 10000.0,
+    "end": "2026-12-10",
+    "forecast_end": "2026-12-04",
+    "forecast_start": "2026-11-30",
+    "start": "2026-12-09",
+    "underwriters": "한국투자증권,BNK투자증권"
+   }
+  },
+  "20261111000327": {
+   "corp_code": "01938746",
+   "corp_name": "아델",
+   "ipo": true,
+   "kind": "amend",
+   "rcept_dt": "2026-11-11",
+   "report_nm": "[기재정정]증권신고서(지분증권)",
+   "seen_at": "2026-11-11",
+   "values": {
+    "band_high": 25000.0,
+    "band_low": 18000.0,
+    "end": "2026-11-24",
+    "forecast_end": "2026-11-18",
+    "forecast_start": "2026-11-12",
+    "start": "2026-11-23",
+    "underwriters": "삼성증권,미래에셋증권"
+   }
+  },
+  "20261111000341": {
+   "corp_code": "01077540",
+   "corp_name": "씨아이에스케미칼",
+   "ipo": true,
+   "kind": "amend",
+   "rcept_dt": "2026-11-11",
+   "report_nm": "[기재정정]증권신고서(지분증권)",
+   "seen_at": "2026-11-11",
+   "values": {
+    "band_high": 6800.0,
+    "band_low": 5400.0,
+    "end": "2026-12-11",
+    "forecast_end": "2026-12-04",
+    "forecast_start": "2026-11-30",
+    "start": "2026-12-10",
+    "underwriters": "KB증권"
+   }
+  },
+  "20261111000426": {
+   "corp_code": "01706509",
+   "corp_name": "다비오",
+   "ipo": true,
+   "kind": "amend",
+   "rcept_dt": "2026-11-11",
+   "report_nm": "[기재정정]증권신고서(지분증권)",
+   "seen_at": "2026-11-11",
+   "stock_code": "0012G0",
+   "values": {
+    "band_high": 16600.0,
+    "band_low": 12300.0,
+    "end": "2026-12-10",
+    "forecast_end": "2026-12-04",
+    "forecast_start": "2026-12-04",
+    "start": "2026-12-09",
+    "underwriters": "대신증권"
+   }
+  },
+  "20261112000478": {
+   "corp_code": "00208709",
+   "corp_name": "KTE",
+   "ipo": true,
+   "kind": "amend",
+   "rcept_dt": "2026-11-12",
+   "report_nm": "[기재정정]증권신고서(지분증권)",
+   "seen_at": "2026-11-12",
+   "values": {
+    "band_high": 23000.0,
+    "band_low": 19000.0,
+    "end": "2026-12-15",
+    "forecast_end": "2026-12-08",
+    "forecast_start": "2026-12-02",
+    "start": "2026-12-14",
+    "underwriters": "NH투자증권"
+   }
+  },
+  "20261112000690": {
+   "corp_code": "00208709",
+   "corp_name": "KTE",
+   "ipo": true,
+   "kind": "amend",
+   "rcept_dt": "2026-11-12",
+   "report_nm": "[기재정정]증권신고서(지분증권)",
+   "seen_at": "2026-11-12",
+   "values": {
+    "band_high": 23000.0,
+    "band_low": 19000.0,
+    "end": "2026-12-15",
+    "forecast_end": "2026-12-08",
+    "forecast_start": "2026-12-02",
+    "start": "2026-12-14",
+    "underwriters": "NH투자증권"
+   }
+  },
+  "20261112000748": {
+   "corp_code": "01912128",
+   "corp_name": "태석광학",
+   "ipo": true,
+   "kind": "new",
+   "rcept_dt": "2026-11-12",
+   "report_nm": "증권신고서(지분증권)",
+   "seen_at": "2026-11-12",
+   "values": {
+    "band_high": 20200.0,
+    "band_low": 17500.0,
+    "end": "2026-12-15",
+    "forecast_end": "2026-12-09",
+    "forecast_start": "2026-12-03",
+    "start": "2026-12-14",
+    "underwriters": "신한투자증권,대신증권"
+   }
+  },
+  "20261113000458": {
+   "corp_code": "01025617",
+   "corp_name": "하나에어로",
+   "ipo": true,
+   "kind": "report",
+   "rcept_dt": "2026-11-13",
+   "report_nm": "증권발행실적보고서",
+   "seen_at": "2026-11-13",
+   "stock_code": "271160",
+   "values": {
+    "list_date": "2026-11-20",
+    "retail_ratio": 1851.14
+   }
+  },
+  "20261113001531": {
+   "corp_code": "01950720",
+   "corp_name": "제논",
+   "ipo": true,
+   "kind": "amend",
+   "rcept_dt": "2026-11-13",
+   "report_nm": "[기재정정]증권신고서(지분증권)",
+   "seen_at": "2026-11-13",
+   "values": {
+    "band_high": 12200.0,
+    "band_low": 9700.0,
+    "end": "2026-12-15",
+    "forecast_end": "2026-12-09",
+    "forecast_start": "2026-12-03",
+    "start": "2026-12-14",
+    "underwriters": "삼성증권"
+   }
+  },
+  "20261116001145": {
+   "corp_code": "00625942",
+   "corp_name": "한솔아이원스",
+   "ipo": false,
+   "kind": "amend",
+   "rcept_dt": "2026-11-16",
+   "report_nm": "[기재정정]증권신고서(지분증권)",
+   "stock_code": "114810"
+  },
+  "20261116002218": {
+   "corp_code": "01135039",
+   "corp_name": "데스틴파워",
+   "ipo": true,
+   "kind": "amend",
+   "rcept_dt": "2026-11-16",
+   "report_nm": "[기재정정]증권신고서(지분증권)",
+   "seen_at": "2026-11-16",
+   "stock_code": "273940",
+   "values": {
+    "band_high": 11000.0,
+    "band_low": 8000.0,
+    "end": "2026-12-14",
+    "forecast_end": "2026-12-08",
+    "forecast_start": "2026-12-02",
+    "start": "2026-12-11",
+    "underwriters": "한국투자증권"
+   }
+  },
+  "20261117000038": {
+   "corp_code": "01705740",
+   "corp_name": "엠비디",
+   "ipo": true,
+   "kind": "report",
+   "rcept_dt": "2026-11-17",
+   "report_nm": "증권발행실적보고서",
+   "seen_at": "2026-11-17",
+   "stock_code": "498150",
+   "values": {
+    "list_date": "2026-11-24",
+    "retail_ratio": 172.92
+   }
+  },
+  "20261117000109": {
+   "corp_code": "01705573",
+   "corp_name": "유캐스트",
+   "ipo": true,
+   "kind": "final",
+   "rcept_dt": "2026-11-17",
+   "report_nm": "[발행조건확정]증권신고서(지분증권)",
+   "seen_at": "2026-11-17",
+   "stock_code": "0175C0",
+   "values": {
+    "amount": 15200000000.0,
+    "band_high": 23000.0,
+    "band_low": 19000.0,
+    "end": "2026-11-19",
+    "final_price": 19000.0,
+    "inst_ratio": 173.42,
+    "lockup_pct": 0.57,
+    "start": "2026-11-18",
+    "underwriters": "유진투자증권,신영증권"
+   }
+  },
+  "20261117000119": {
+   "corp_code": "00299109",
+   "corp_name": "에스에프씨",
+   "ipo": true,
+   "kind": "withdraw",
+   "rcept_dt": "2026-11-17",
+   "report_nm": "철회신고서"
+  },
+  "20261117000140": {
+   "corp_code": "01044092",
+   "corp_name": "이나인페이",
+   "ipo": true,
+   "kind": "new",
+   "rcept_dt": "2026-11-17",
+   "report_nm": "[첨부추가]증권신고서(지분증권)",
+   "seen_at": "2026-11-17",
+   "values": {
+    "band_high": 10500.0,
+    "band_low": 7500.0,
+    "end": "2026-12-17",
+    "forecast_end": "2026-12-11",
+    "forecast_start": "2026-12-07",
+    "start": "2026-12-16",
+    "underwriters": "한국투자증권"
+   }
+  },
+  "20261117000221": {
+   "corp_code": "00566418",
+   "corp_name": "엠디에스코리아",
+   "ipo": true,
+   "kind": "new",
+   "rcept_dt": "2026-11-17",
+   "report_nm": "증권신고서(지분증권)",
+   "seen_at": "2026-11-17",
+   "values": {
+    "band_high": 11500.0,
+    "band_low": 9500.0,
+    "end": "2026-12-15",
+    "forecast_end": "2026-12-09",
+    "forecast_start": "2026-12-03",
+    "start": "2026-12-14",
+    "underwriters": "미래에셋증권"
+   }
+  },
+  "20261118000136": {
+   "corp_code": "01860700",
+   "corp_name": "인터엑스",
+   "ipo": true,
+   "kind": "amend",
+   "rcept_dt": "2026-11-18",
+   "report_nm": "[기재정정]증권신고서(지분증권)",
+   "seen_at": "2026-11-18",
+   "stock_code": "480200",
+   "values": {
+    "band_high": 13000.0,
+    "band_low": 10000.0,
+    "end": "2026-12-10",
+    "forecast_end": "2026-12-04",
+    "forecast_start": "2026-11-30",
+    "start": "2026-12-09",
+    "underwriters": "한국투자증권,BNK투자증권"
+   }
+  },
+  "20261118000242": {
+   "corp_code": "00116426",
+   "corp_name": "이렘",
+   "ipo": false,
+   "kind": "amend",
+   "rcept_dt": "2026-11-18",
+   "report_nm": "[기재정정]증권신고서(지분증권)",
+   "stock_code": "009730"
+  },
+  "20261118000343": {
+   "corp_code": "01795859",
+   "corp_name": "엔키화이트햇",
+   "ipo": true,
+   "kind": "amend",
+   "rcept_dt": "2026-11-18",
+   "report_nm": "[기재정정]증권신고서(지분증권)",
+   "seen_at": "2026-11-18",
+   "stock_code": "0091L0",
+   "values": {
+    "band_high": 16500.0,
+    "band_low": 13000.0,
+    "end": "2026-12-02",
+    "forecast_end": "2026-11-26",
+    "forecast_start": "2026-11-20",
+    "start": "2026-12-01",
+    "underwriters": "신영증권"
+   }
+  },
+  "20261120000119": {
+   "corp_code": "01938746",
+   "corp_name": "아델",
+   "ipo": true,
+   "kind": "withdraw",
+   "rcept_dt": "2026-11-20",
+   "report_nm": "철회신고서"
+  },
+  "20261120000538": {
+   "corp_code": "01013612",
+   "corp_name": "피지티",
+   "ipo": true,
+   "kind": "new",
+   "rcept_dt": "2026-11-20",
+   "report_nm": "증권신고서(지분증권)",
+   "seen_at": "2026-11-20",
+   "values": {
+    "band_high": 20000.0,
+    "band_low": 18000.0,
+    "end": "2026-12-18",
+    "forecast_end": "2026-12-14",
+    "forecast_start": "2026-12-08",
+    "start": "2026-12-17",
+    "underwriters": "한국투자증권,유안타증권"
+   }
+  },
+  "20261123000066": {
+   "corp_code": "01880139",
+   "corp_name": "케이엠에프",
+   "ipo": true,
+   "kind": "withdraw",
+   "rcept_dt": "2026-11-23",
+   "report_nm": "철회신고서"
+  },
+  "20261123000249": {
+   "corp_code": "01705573",
+   "corp_name": "유캐스트",
+   "ipo": true,
+   "kind": "report",
+   "rcept_dt": "2026-11-23",
+   "report_nm": "증권발행실적보고서",
+   "seen_at": "2026-11-23",
+   "stock_code": "0175C0",
+   "values": {
+    "list_date": "2026-11-30",
+    "retail_ratio": 0.89
+   }
+  },
+  "20261123000256": {
+   "corp_code": "00116426",
+   "corp_name": "이렘",
+   "ipo": false,
+   "kind": "final",
+   "rcept_dt": "2026-11-23",
+   "report_nm": "[발행조건확정]증권신고서(지분증권)",
+   "stock_code": "009730"
+  },
+  "20261123000305": {
+   "corp_code": "01042650",
+   "corp_name": "큐리언트",
+   "ipo": false,
+   "kind": "final",
+   "rcept_dt": "2026-11-23",
+   "report_nm": "[발행조건확정]증권신고서(지분증권)",
+   "stock_code": "115180"
+  },
+  "20261123000371": {
+   "corp_code": "02041694",
+   "corp_name": "신영스팩12호",
+   "ipo": true,
+   "kind": "final",
+   "rcept_dt": "2026-11-23",
+   "report_nm": "[발행조건확정]증권신고서(지분증권)",
+   "seen_at": "2026-11-23",
+   "stock_code": "0231Y0",
+   "values": {
+    "amount": 12500000000.0,
+    "band_high": 2000.0,
+    "band_low": 2000.0,
+    "end": "2026-11-25",
+    "final_price": 2000.0,
+    "inst_ratio": 1275.8,
+    "lockup_pct": 0.16,
+    "start": "2026-11-24",
+    "underwriters": "신영증권"
+   }
+  },
+  "20261124000306": {
+   "corp_code": "01706509",
+   "corp_name": "다비오",
+   "ipo": true,
+   "kind": "amend",
+   "rcept_dt": "2026-11-24",
+   "report_nm": "[기재정정]증권신고서(지분증권)",
+   "seen_at": "2026-11-24",
+   "stock_code": "0012G0",
+   "values": {
+    "band_high": 16600.0,
+    "band_low": 12300.0,
+    "end": "2026-12-10",
+    "forecast_end": "2026-12-04",
+    "forecast_start": "2026-12-04",
+    "start": "2026-12-09",
+    "underwriters": "대신증권"
+   }
+  },
+  "20261124000540": {
+   "corp_code": "01182790",
+   "corp_name": "범한메카텍",
+   "ipo": true,
+   "kind": "new",
+   "rcept_dt": "2026-11-24",
+   "report_nm": "증권신고서(지분증권)",
+   "seen_at": "2026-11-24",
+   "values": {
+    "band_high": 28000.0,
+    "band_low": 22800.0,
+    "end": "2026-12-18",
+    "forecast_end": "2026-12-14",
+    "forecast_start": "2026-12-08",
+    "start": "2026-12-17",
+    "underwriters": "NH투자증권,유진투자증권,BNK투자증권"
+   }
+  },
+  "20261125000378": {
+   "corp_code": "01136597",
+   "corp_name": "마더스제약",
+   "ipo": true,
+   "kind": "amend",
+   "rcept_dt": "2026-11-25",
+   "report_nm": "[기재정정]증권신고서(지분증권)",
+   "seen_at": "2026-11-25",
+   "values": {
+    "band_high": 14500.0,
+    "band_low": 11000.0,
+    "end": "2026-12-09",
+    "forecast_end": "2026-12-03",
+    "forecast_start": "2026-11-27",
+    "start": "2026-12-08",
+    "underwriters": "KB증권,NH투자증권"
+   }
+  },
+  "20261125000586": {
+   "corp_code": "01706509",
+   "corp_name": "다비오",
+   "ipo": true,
+   "kind": "amend",
+   "rcept_dt": "2026-11-25",
+   "report_nm": "[기재정정]증권신고서(지분증권)",
+   "seen_at": "2026-11-25",
+   "stock_code": "0012G0",
+   "values": {
+    "band_high": 16600.0,
+    "band_low": 12300.0,
+    "end": "2026-12-10",
+    "forecast_end": "2026-12-04",
+    "forecast_start": "2026-12-04",
+    "start": "2026-12-09",
+    "underwriters": "대신증권"
+   }
+  },
+  "20261126000470": {
+   "corp_code": "01366675",
+   "corp_name": "에이엔에이치스트럭쳐",
+   "ipo": true,
+   "kind": "withdraw",
+   "rcept_dt": "2026-11-26",
+   "report_nm": "철회신고서"
+  },
+  "20261127001324": {
+   "corp_code": "01077540",
+   "corp_name": "씨아이에스케미칼",
+   "ipo": true,
+   "kind": "amend",
+   "rcept_dt": "2026-11-27",
+   "report_nm": "[기재정정]증권신고서(지분증권)",
+   "seen_at": "2026-11-27",
+   "values": {
+    "band_high": 6000.0,
+    "band_low": 5000.0,
+    "end": "2027-01-22",
+    "forecast_end": "2027-01-15",
+    "forecast_start": "2027-01-11",
+    "start": "2027-01-21",
+    "underwriters": "KB증권"
+   }
+  },
+  "20261127001899": {
+   "corp_code": "02041694",
+   "corp_name": "신영스팩12호",
+   "ipo": true,
+   "kind": "report",
+   "rcept_dt": "2026-11-27",
+   "report_nm": "증권발행실적보고서",
+   "seen_at": "2026-11-27",
+   "stock_code": "0231Y0",
+   "values": {
+    "list_date": "2026-12-03",
+    "retail_ratio": 253.25
+   }
+  },
+  "20261127002035": {
+   "corp_code": "00109286",
+   "corp_name": "대동",
+   "ipo": false,
+   "kind": "new",
+   "rcept_dt": "2026-11-27",
+   "report_nm": "증권신고서(지분증권)",
+   "stock_code": "000490"
+  },
+  "20261130001191": {
+   "corp_code": "01795859",
+   "corp_name": "엔키화이트햇",
+   "ipo": true,
+   "kind": "final",
+   "rcept_dt": "2026-11-30",
+   "report_nm": "[발행조건확정]증권신고서(지분증권)",
+   "seen_at": "2026-11-30",
+   "stock_code": "0091L0",
+   "values": {
+    "amount": 28050000000.0,
+    "band_high": 16500.0,
+    "band_low": 13000.0,
+    "end": "2026-12-02",
+    "final_price": 16500.0,
+    "inst_ratio": 933.57,
+    "lockup_pct": 1.78,
+    "start": "2026-12-01",
+    "underwriters": "신영증권"
+   }
+  },
+  "20261130001296": {
+   "corp_code": "02040710",
+   "corp_name": "우리투자제1호스팩",
+   "ipo": true,
+   "kind": "final",
+   "rcept_dt": "2026-11-30",
+   "report_nm": "[발행조건확정]증권신고서(지분증권)",
+   "seen_at": "2026-11-30",
+   "stock_code": "0227D0",
+   "values": {
+    "amount": 13000000000.0,
+    "band_high": 2000.0,
+    "band_low": 2000.0,
+    "end": "2026-12-03",
+    "final_price": 2000.0,
+    "inst_ratio": 1150.14,
+    "lockup_pct": 0.0,
+    "start": "2026-12-02",
+    "underwriters": "우리투자증권"
+   }
+  },
+  "20261201000242": {
+   "corp_code": "01135039",
+   "corp_name": "데스틴파워",
+   "ipo": true,
+   "kind": "amend",
+   "rcept_dt": "2026-12-01",
+   "report_nm": "[기재정정]증권신고서(지분증권)",
+   "seen_at": "2026-12-01",
+   "stock_code": "273940",
+   "values": {
+    "band_high": 11000.0,
+    "band_low": 8000.0,
+    "end": "2026-12-14",
+    "forecast_end": "2026-12-08",
+    "forecast_start": "2026-12-02",
+    "start": "2026-12-11",
+    "underwriters": "한국투자증권"
+   }
+  },
+  "20261202000342": {
+   "corp_code": "00566418",
+   "corp_name": "엠디에스코리아",
+   "ipo": true,
+   "kind": "amend",
+   "rcept_dt": "2026-12-02",
+   "report_nm": "[기재정정]증권신고서(지분증권)",
+   "seen_at": "2026-12-02",
+   "values": {
+    "band_high": 11500.0,
+    "band_low": 9500.0,
+    "end": "2026-12-15",
+    "forecast_end": "2026-12-09",
+    "forecast_start": "2026-12-03",
+    "start": "2026-12-14",
+    "underwriters": "미래에셋증권"
+   }
+  },
+  "20261202000358": {
+   "corp_code": "00766106",
+   "corp_name": "엣지파운드리",
+   "ipo": false,
+   "kind": "amend",
+   "rcept_dt": "2026-12-02",
+   "report_nm": "[정정제출요구][기재정정]증권신고서(지분증권)",
+   "stock_code": "105550"
+  },
+  "20261202000378": {
+   "corp_code": "01912128",
+   "corp_name": "태석광학",
+   "ipo": true,
+   "kind": "amend",
+   "rcept_dt": "2026-12-02",
+   "report_nm": "[기재정정]증권신고서(지분증권)",
+   "seen_at": "2026-12-02",
+   "values": {
+    "band_high": 20200.0,
+    "band_low": 17500.0,
+    "end": "2027-01-19",
+    "forecast_end": "2027-01-13",
+    "forecast_start": "2027-01-07",
+    "start": "2027-01-18",
+    "underwriters": "신한투자증권,대신증권"
+   }
+  },
+  "20261202000422": {
+   "corp_code": "02057525",
+   "corp_name": "비엔케이제4호기업인수목적",
+   "ipo": true,
+   "kind": "new",
+   "rcept_dt": "2026-12-02",
+   "report_nm": "증권신고서(지분증권)",
+   "seen_at": "2026-12-02",
+   "values": {
+    "band_high": 2000.0,
+    "band_low": 2000.0,
+    "end": "2027-01-12",
+    "forecast_end": "2027-01-06",
+    "forecast_start": "2027-01-05",
+    "start": "2027-01-11",
+    "underwriters": "BNK투자증권"
+   }
+  },
+  "20261203000078": {
+   "corp_code": "00566418",
+   "corp_name": "엠디에스코리아",
+   "ipo": true,
+   "kind": "amend",
+   "rcept_dt": "2026-12-03",
+   "report_nm": "[기재정정]증권신고서(지분증권)",
+   "seen_at": "2026-12-03",
+   "values": {
+    "band_high": 11500.0,
+    "band_low": 9500.0,
+    "end": "2026-12-15",
+    "forecast_end": "2026-12-09",
+    "forecast_start": "2026-12-03",
+    "start": "2026-12-14",
+    "underwriters": "미래에셋증권"
+   }
+  },
+  "20261203000342": {
+   "corp_code": "00109286",
+   "corp_name": "대동",
+   "ipo": false,
+   "kind": "amend",
+   "rcept_dt": "2026-12-03",
+   "report_nm": "[첨부정정]증권신고서(지분증권)",
+   "stock_code": "000490"
+  },
+  "20261204000043": {
+   "corp_code": "01783687",
+   "corp_name": "이노보테라퓨틱스",
+   "ipo": true,
+   "kind": "withdraw",
+   "rcept_dt": "2026-12-04",
+   "report_nm": "철회신고서"
+  },
+  "20261204000207": {
+   "corp_code": "01795859",
+   "corp_name": "엔키화이트햇",
+   "ipo": true,
+   "kind": "report",
+   "rcept_dt": "2026-12-04",
+   "report_nm": "증권발행실적보고서",
+   "seen_at": "2026-12-04",
+   "stock_code": "0091L0",
+   "values": {
+    "list_date": "2026-12-11",
+    "retail_ratio": 523.63
+   }
+  },
+  "20261207000029": {
+   "corp_code": "01136597",
+   "corp_name": "마더스제약",
+   "ipo": true,
+   "kind": "withdraw",
+   "rcept_dt": "2026-12-07",
+   "report_nm": "철회신고서"
+  },
+  "20261207000174": {
+   "corp_code": "01013612",
+   "corp_name": "피지티",
+   "ipo": true,
+   "kind": "amend",
+   "rcept_dt": "2026-12-07",
+   "report_nm": "[기재정정]증권신고서(지분증권)",
+   "seen_at": "2026-12-07",
+   "values": {
+    "band_high": 20000.0,
+    "band_low": 18000.0,
+    "end": "2026-12-18",
+    "forecast_end": "2026-12-14",
+    "forecast_start": "2026-12-08",
+    "start": "2026-12-17",
+    "underwriters": "한국투자증권,유안타증권"
+   }
+  },
+  "20261207000209": {
+   "corp_code": "01182790",
+   "corp_name": "범한메카텍",
+   "ipo": true,
+   "kind": "amend",
+   "rcept_dt": "2026-12-07",
+   "report_nm": "[기재정정]증권신고서(지분증권)",
+   "seen_at": "2026-12-07",
+   "values": {
+    "band_high": 28000.0,
+    "band_low": 22800.0,
+    "end": "2027-01-26",
+    "forecast_end": "2027-01-20",
+    "forecast_start": "2027-01-14",
+    "start": "2027-01-25",
+    "underwriters": "NH투자증권,유진투자증권,BNK투자증권"
+   }
+  },
+  "20261207000343": {
+   "corp_code": "02040710",
+   "corp_name": "우리투자제1호스팩",
+   "ipo": true,
+   "kind": "report",
+   "rcept_dt": "2026-12-07",
+   "report_nm": "증권발행실적보고서",
+   "seen_at": "2026-12-07",
+   "stock_code": "0227D0",
+   "values": {
+    "list_date": "2026-12-14",
+    "retail_ratio": 145.33
+   }
+  },
+  "20261208000137": {
+   "corp_code": "01860700",
+   "corp_name": "인터엑스",
+   "ipo": true,
+   "kind": "final",
+   "rcept_dt": "2026-12-08",
+   "report_nm": "[발행조건확정]증권신고서(지분증권)",
+   "seen_at": "2026-12-08",
+   "stock_code": "480200",
+   "values": {
+    "amount": 19200000000.0,
+    "band_high": 13000.0,
+    "band_low": 10000.0,
+    "end": "2026-12-10",
+    "final_price": 8000.0,
+    "inst_ratio": 83.81,
+    "lockup_pct": 0.08,
+    "start": "2026-12-09",
+    "underwriters": "한국투자증권,BNK투자증권"
+   }
+  },
+  "20261208000242": {
+   "corp_code": "01044092",
+   "corp_name": "이나인페이",
+   "ipo": true,
+   "kind": "amend",
+   "rcept_dt": "2026-12-08",
+   "report_nm": "[기재정정]증권신고서(지분증권)",
+   "seen_at": "2026-12-08",
+   "values": {
+    "band_high": 10500.0,
+    "band_low": 7500.0,
+    "end": "2027-01-20",
+    "forecast_end": "2027-01-14",
+    "forecast_start": "2027-01-08",
+    "start": "2027-01-19",
+    "underwriters": "한국투자증권"
+   }
+  },
+  "20261208000291": {
+   "corp_code": "01706509",
+   "corp_name": "다비오",
+   "ipo": true,
+   "kind": "final",
+   "rcept_dt": "2026-12-08",
+   "report_nm": "[발행조건확정]증권신고서(지분증권)",
+   "seen_at": "2026-12-08",
+   "stock_code": "0012G0",
+   "values": {
+    "amount": 8500000000.0,
+    "band_high": 16600.0,
+    "band_low": 12300.0,
+    "end": "2026-12-10",
+    "final_price": 10000.0,
+    "inst_ratio": 74.28,
+    "lockup_pct": 0.01,
+    "start": "2026-12-09",
+    "underwriters": "대신증권"
+   }
+  },
+  "20261210000199": {
+   "corp_code": "00208709",
+   "corp_name": "KTE",
+   "ipo": true,
+   "kind": "withdraw",
+   "rcept_dt": "2026-12-10",
+   "report_nm": "철회신고서"
+  },
+  "20261210000321": {
+   "corp_code": "00625942",
+   "corp_name": "한솔아이원스",
+   "ipo": false,
+   "kind": "final",
+   "rcept_dt": "2026-12-10",
+   "report_nm": "[발행조건확정]증권신고서(지분증권)",
+   "stock_code": "114810"
+  },
+  "20261210000521": {
+   "corp_code": "01135039",
+   "corp_name": "데스틴파워",
+   "ipo": true,
+   "kind": "final",
+   "rcept_dt": "2026-12-10",
+   "report_nm": "[발행조건확정]증권신고서(지분증권)",
+   "seen_at": "2026-12-10",
+   "stock_code": "273940",
+   "values": {
+    "amount": 12000000000.0,
+    "band_high": 11000.0,
+    "band_low": 8000.0,
+    "end": "2026-12-14",
+    "final_price": 6000.0,
+    "inst_ratio": 217.02,
+    "lockup_pct": 1.85,
+    "start": "2026-12-11",
+    "underwriters": "한국투자증권"
+   }
+  },
+  "20261211000401": {
+   "corp_code": "01950720",
+   "corp_name": "제논",
+   "ipo": true,
+   "kind": "final",
+   "rcept_dt": "2026-12-11",
+   "report_nm": "[발행조건확정]증권신고서(지분증권)",
+   "seen_at": "2026-12-11",
+   "values": {
+    "amount": 14080000000.0,
+    "band_high": 12200.0,
+    "band_low": 9700.0,
+    "end": "2026-12-15",
+    "final_price": 8000.0,
+    "inst_ratio": 65.52,
+    "lockup_pct": 0.0,
+    "start": "2026-12-14",
+    "underwriters": "삼성증권"
+   }
+  },
+  "20261211000512": {
+   "corp_code": "00566418",
+   "corp_name": "엠디에스코리아",
+   "ipo": true,
+   "kind": "final",
+   "rcept_dt": "2026-12-11",
+   "report_nm": "[발행조건확정]증권신고서(지분증권)",
+   "seen_at": "2026-12-11",
+   "values": {
+    "amount": 25875000000.0,
+    "band_high": 11500.0,
+    "band_low": 9500.0,
+    "end": "2026-12-15",
+    "final_price": 11500.0,
+    "inst_ratio": 879.92,
+    "lockup_pct": 1.07,
+    "start": "2026-12-14",
+    "underwriters": "미래에셋증권"
+   }
+  },
+  "20261214000143": {
+   "corp_code": "01706509",
+   "corp_name": "다비오",
+   "ipo": true,
+   "kind": "report",
+   "rcept_dt": "2026-12-14",
+   "report_nm": "증권발행실적보고서",
+   "seen_at": "2026-12-14",
+   "stock_code": "0012G0",
+   "values": {
+    "list_date": "2026-12-18",
+    "retail_ratio": 5.22
+   }
+  },
+  "20261214000447": {
+   "corp_code": "01706509",
+   "corp_name": "다비오",
+   "ipo": true,
+   "kind": "report",
+   "rcept_dt": "2026-12-14",
+   "report_nm": "[기재정정]증권발행실적보고서",
+   "seen_at": "2026-12-14",
+   "stock_code": "0012G0",
+   "values": {
+    "list_date": "2026-12-18",
+    "retail_ratio": 5.22
+   }
+  },
+  "20261214000462": {
+   "corp_code": "01860700",
+   "corp_name": "인터엑스",
+   "ipo": true,
+   "kind": "report",
+   "rcept_dt": "2026-12-14",
+   "report_nm": "증권발행실적보고서",
+   "seen_at": "2026-12-14",
+   "stock_code": "480200",
+   "values": {
+    "list_date": "2026-12-21",
+    "retail_ratio": 1.61
+   }
+  },
+  "20261215000287": {
+   "corp_code": "01912128",
+   "corp_name": "태석광학",
+   "ipo": true,
+   "kind": "amend",
+   "rcept_dt": "2026-12-15",
+   "report_nm": "[기재정정]증권신고서(지분증권)",
+   "seen_at": "2026-12-15",
+   "values": {
+    "band_high": 20200.0,
+    "band_low": 17500.0,
+    "end": "2027-01-19",
+    "forecast_end": "2027-01-13",
+    "forecast_start": "2027-01-07",
+    "start": "2027-01-18",
+    "underwriters": "신한투자증권,대신증권"
+   }
+  },
+  "20261215000498": {
+   "corp_code": "01403198",
+   "corp_name": "제이앤티지",
+   "ipo": true,
+   "kind": "new",
+   "rcept_dt": "2026-12-15",
+   "report_nm": "[첨부추가]증권신고서(지분증권)",
+   "seen_at": "2026-12-15",
+   "values": {
+    "band_high": 26000.0,
+    "band_low": 21000.0,
+    "end": "2027-01-14",
+    "forecast_end": "2027-01-08",
+    "forecast_start": "2027-01-04",
+    "start": "2027-01-13",
+    "underwriters": "대신증권,NH투자증권"
+   }
+  },
+  "20261216000154": {
+   "corp_code": "01077540",
+   "corp_name": "씨아이에스케미칼",
+   "ipo": true,
+   "kind": "amend",
+   "rcept_dt": "2026-12-16",
+   "report_nm": "[기재정정]증권신고서(지분증권)",
+   "seen_at": "2026-12-16",
+   "values": {
+    "band_high": 6000.0,
+    "band_low": 5000.0,
+    "end": "2027-01-22",
+    "forecast_end": "2027-01-15",
+    "forecast_start": "2027-01-11",
+    "start": "2027-01-21",
+    "underwriters": "KB증권"
+   }
+  },
+  "20261216000247": {
+   "corp_code": "01135039",
+   "corp_name": "데스틴파워",
+   "ipo": true,
+   "kind": "report",
+   "rcept_dt": "2026-12-16",
+   "report_nm": "증권발행실적보고서",
+   "seen_at": "2026-12-16",
+   "stock_code": "273940",
+   "values": {
+    "list_date": "2026-12-22",
+    "retail_ratio": 41.38
+   }
+  },
+  "20261216000283": {
+   "corp_code": "01013612",
+   "corp_name": "피지티",
+   "ipo": true,
+   "kind": "amend",
+   "rcept_dt": "2026-12-16",
+   "report_nm": "[기재정정]증권신고서(지분증권)",
+   "seen_at": "2026-12-16",
+   "values": {
+    "band_high": 18000.0,
+    "band_low": 15000.0,
+    "end": "2027-01-27",
+    "forecast_end": "2027-01-21",
+    "forecast_start": "2027-01-15",
+    "start": "2027-01-26",
+    "underwriters": "한국투자증권,유안타증권"
+   }
+  },
+  "20261217000189": {
+   "corp_code": "00566418",
+   "corp_name": "엠디에스코리아",
+   "ipo": true,
+   "kind": "report",
+   "rcept_dt": "2026-12-17",
+   "report_nm": "증권발행실적보고서",
+   "seen_at": "2026-12-17",
+   "values": {
+    "list_date": "2026-12-23",
+    "retail_ratio": 1795.57
+   }
+  },
+  "20261217000319": {
+   "corp_code": "01950720",
+   "corp_name": "제논",
+   "ipo": true,
+   "kind": "report",
+   "rcept_dt": "2026-12-17",
+   "report_nm": "증권발행실적보고서",
+   "seen_at": "2026-12-17",
+   "values": {
+    "list_date": "2026-12-24",
+    "retail_ratio": 123.88
+   }
+  },
+  "20261221000229": {
+   "corp_code": "01044092",
+   "corp_name": "이나인페이",
+   "ipo": true,
+   "kind": "amend",
+   "rcept_dt": "2026-12-21",
+   "report_nm": "[기재정정]증권신고서(지분증권)",
+   "seen_at": "2026-12-22T18:03:25+09:00",
+   "values": {
+    "band_high": 10500.0,
+    "band_low": 7500.0,
+    "end": "2027-01-20",
+    "forecast_end": "2027-01-14",
+    "forecast_start": "2027-01-08",
+    "start": "2027-01-19",
+    "underwriters": "한국투자증권"
+   }
+  },
+  "20261221000270": {
+   "corp_code": "01625480",
+   "corp_name": "바이다",
+   "ipo": true,
+   "kind": "new",
+   "rcept_dt": "2026-12-21",
+   "report_nm": "증권신고서(지분증권)",
+   "seen_at": "2026-12-22T18:03:25+09:00",
+   "values": {
+    "band_high": 9000.0,
+    "band_low": 7000.0,
+    "end": "2027-02-03",
+    "forecast_end": "2027-01-29",
+    "forecast_start": "2027-01-25",
+    "start": "2027-02-02",
+    "underwriters": "NH투자증권"
+   }
+  },
+  "20261221000303": {
+   "corp_code": "00626011",
+   "corp_name": "아이텍",
+   "ipo": false,
+   "kind": "new",
+   "rcept_dt": "2026-12-21",
+   "report_nm": "증권신고서(지분증권)",
+   "stock_code": "119830"
+  }
+ }
+}
