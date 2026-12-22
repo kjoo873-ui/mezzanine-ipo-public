@@ -1,4 +1,4 @@
-"""첫 수집 점검용 진단 (키 값은 출력하지 않음). DART 상세 API 누락, 38 파싱 실패, KRX 401 원인 확인."""
+"""첫 수집 점검용 진단 (키 값은 출력하지 않음). DART 상세 API 누락, 공모주 기록, KRX 401 원인 확인."""
 import json, os, sys, datetime as dt, requests
 sys.path.insert(0, os.path.dirname(__file__))
 KEY = os.environ.get("DART_API_KEY", "")
@@ -44,20 +44,11 @@ for d in nd:
     for x in (lst.get("list") or [])[:10]:
         print(f"     공시목록 {x.get('rcept_dt')} {x.get('rcept_no')} {x.get('report_nm').strip()}")
 
-print("\n== 38커뮤니케이션 (수정한 접속 방식) ==")
+print("\n== 공모주 공시 기록 ==")
 import collect_ipo as ci
-for code in ("k", "r1", "nw"):
-    try:
-        r = ci.get_page(code)
-        print(f"o={code} http={r.status_code} 길이={len(r.content)} URL={r.url.split('?')[0]}")
-    except Exception as e:
-        print(f"o={code} 오류 {type(e).__name__}")
-for name, fn in ci.LISTS:
-    try:
-        items = fn()
-        print(f"{name}: {len(items)}건", [x.get("name") for x in items[:5]])
-    except Exception as e:
-        print(f"{name}: 오류 {type(e).__name__}")
+filings = ci.load_json(ci.STATE, {}).get("filings", {})
+for name, items in ci.build(ci.issues(filings)).items():
+    print(f"{name}: {len(items)}건", [x.get("name") for x in items[:5]])
 
 print("\n== KRX Open API 응답 점검 ==")
 k = os.environ.get("KRX_API_KEY", "")

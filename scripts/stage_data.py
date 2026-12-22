@@ -45,6 +45,9 @@ def stage():
             clean = public_ipo_history(json.loads(history.read_text()))
             history.write_text(json.dumps(clean, ensure_ascii=False, sort_keys=True, indent=1))
             paths.append(str(history))
+        # Parsed values of public IPO filings, so each document is read only once.
+        if Path('state/ipo_filings.json').is_file():
+            paths.append('state/ipo_filings.json')
         # Telegram deduplication keys contain event dates, issuer names and filing IDs.
         if Path('state/telegram_sent.json').is_file():
             paths.append('state/telegram_sent.json')

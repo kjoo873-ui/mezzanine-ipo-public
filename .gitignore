@@ -5,4 +5,5 @@ __pycache__/
 /.wrangler/
 /state/*
 !/state/telegram_sent.json
+!/state/ipo_filings.json
 /site/data/evidence/
