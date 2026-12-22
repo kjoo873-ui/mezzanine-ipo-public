@@ -499,6 +499,12 @@ class RefixTable(unittest.TestCase):
         self.assertEqual(r["outstanding"], 6000000000)
         self.assertEqual(r["reason"], "시가하락에 따른 조정")
 
+    def test_run_together_digits_are_ignored(self):
+        import dart_document as dd
+        rows = dd.refix(BeautifulSoup(MSDI_REFIX.replace("1,788,375", "1,788,375 " * 60), "html.parser"))
+        self.assertEqual((rows[0]["before"], rows[0]["after"]), (3355, 2992))
+        self.assertIsNone(rows[0]["shares_before"])   # 틀린 숫자보다 빈칸
+
 
 if __name__ == "__main__":
     unittest.main()

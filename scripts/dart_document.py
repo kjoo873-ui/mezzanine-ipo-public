@@ -12,6 +12,7 @@ import institutions
 from bs4 import BeautifulSoup
 
 URL = "https://opendart.fss.or.kr/api/document.xml"
+MAX_DIGITS = 15   # 원 단위 금액으로 999조원까지. 이보다 길면 숫자 하나가 아니다
 
 
 def fetch_text(key, rcept_no):
@@ -48,6 +49,8 @@ def clean(t):
 
 def num(t):
     t = re.sub(r"[^\d.]", "", t or "")
+    if len(t.split(".")[0]) > MAX_DIGITS:   # 여러 칸의 숫자가 한 칸에 이어 붙은 경우. 그대로 읽으면 무한대까지 커진다
+        return None
     try:
         return float(t) if t else None
     except ValueError:
