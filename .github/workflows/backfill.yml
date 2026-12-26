@@ -1,0 +1,97 @@
+name: 과거 데이터 백필
+
+on:
+  workflow_dispatch:
+    inputs:
+      investors_only:
+        description: "인수 기관명만 다시 수집 (from/to는 공시 접수월, 비우면 전체)"
+        type: boolean
+        default: false
+      named_only:
+        description: "인수 기관명 재수집 범위를 신탁 명의 내 정식 펀드명과 영문 Fund로 제한"
+        type: boolean
+        default: false
+      ipo_from:
+        description: "IPO 과거 목록도 수집할 시작월 (YYYY-MM, 비우면 생략)"
+        default: ""
+      refresh:
+        description: "선택 구간 공시 원문 다시 읽기 (docs=1)"
+        type: boolean
+        default: false
+      months:
+        description: "몇 개월치를 다시 모을까요"
+        default: "36"
+      from:
+        description: "구간 시작 (YYYY-MM, 비우면 months 사용). 오래된 구간은 6개월씩 나눠 받기"
+        default: ""
+      to:
+        description: "구간 끝 (YYYY-MM)"
+        default: ""
+      docs:
+        description: "공시 원문(인수자)도 읽을까요 (1=예, 0=아니오, 예는 오래 걸림)"
+        default: "1"
+
+permissions:
+  contents: write
+
+concurrency: data
+
+jobs:
+  backfill:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: 저장소 공개 범위 확인
+        id: repo
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          visibility=$(gh api "repos/$GITHUB_REPOSITORY" --jq .visibility)
+          echo "visibility=$visibility" >> "$GITHUB_OUTPUT"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - run: python -m unittest discover -s tests
+      - name: IPO 과거 상장·수요예측 수집
+        if: ${{ !inputs.investors_only && !inputs.named_only && inputs.ipo_from != '' }}
+        env:
+          DART_API_KEY: ${{ secrets.DART_API_KEY }}
+          IPO_HISTORY_FROM: ${{ inputs.ipo_from }}
+        run: python scripts/collect_ipo.py
+      - name: 인수 기관명 재수집
+        if: inputs.investors_only || inputs.named_only
+        env:
+          DART_API_KEY: ${{ secrets.DART_API_KEY }}
+          BACKFILL_FROM: ${{ inputs.from }}
+          BACKFILL_TO: ${{ inputs.to }}
+          NAMED_ONLY: ${{ inputs.named_only }}
+        run: python scripts/refresh_investors.py
+      - name: DART 백필
+        if: ${{ !inputs.investors_only && !inputs.named_only }}
+        env:
+          DART_API_KEY: ${{ secrets.DART_API_KEY }}
+          BACKFILL_MONTHS: ${{ inputs.months }}
+          REFRESH_DOCS: ${{ inputs.refresh && '1' || '0' }}
+          FETCH_DOCS: ${{ inputs.docs }}
+          BACKFILL_FROM: ${{ inputs.from }}
+          BACKFILL_TO: ${{ inputs.to }}
+        run: python scripts/collect_dart.py
+      - name: 공개 데이터 검증 및 커밋
+        env:
+          REPO_VISIBILITY: ${{ steps.repo.outputs.visibility }}
+        run: |
+          python scripts/stage_data.py
+          git config user.name "data-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git diff --cached --quiet || git commit -m "data: 백필"
+      - name: 변경분 게시
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh auth setup-git
+          git push origin HEAD:main

@@ -1,0 +1,776 @@
+{
+ "크리에이츠": {
+  "rcept_no": "20261023000137",
+  "listing_date": "2026-10-30",
+  "source": "증권발행실적보고서 기간별 배정",
+  "rows": [
+   {
+    "period": "15일",
+    "shares": 5000,
+    "release_date": "2026-11-14"
+   }
+  ]
+ },
+ "인텔리빅스": {
+  "rcept_no": "20261026000059",
+  "listing_date": "2026-10-30",
+  "source": "증권발행실적보고서 기간별 배정",
+  "rows": [
+   {
+    "period": "6개월",
+    "shares": 234200,
+    "release_date": "2027-04-30"
+   },
+   {
+    "period": "3개월",
+    "shares": 12110,
+    "release_date": "2027-01-30"
+   },
+   {
+    "period": "1개월",
+    "shares": 160250,
+    "release_date": "2026-11-30"
+   },
+   {
+    "period": "15일",
+    "shares": 822544,
+    "release_date": "2026-11-14"
+   }
+  ]
+ },
+ "이에스티": {
+  "rcept_no": "20261027000044",
+  "listing_date": "2026-11-04",
+  "source": "증권발행실적보고서 기간별 배정",
+  "rows": [
+   {
+    "period": "6개월",
+    "shares": 186000,
+    "release_date": "2027-05-04"
+   },
+   {
+    "period": "3개월",
+    "shares": 21000,
+    "release_date": "2027-02-04"
+   },
+   {
+    "period": "15일",
+    "shares": 3149,
+    "release_date": "2026-11-19"
+   }
+  ]
+ },
+ "영광": {
+  "rcept_no": "20261027000139",
+  "listing_date": "2026-11-02",
+  "source": "증권발행실적보고서 기간별 배정",
+  "rows": [
+   {
+    "period": "3개월",
+    "shares": 64000,
+    "release_date": "2027-02-02"
+   }
+  ]
+ },
+ "래블업": {
+  "rcept_no": "20261027000261",
+  "listing_date": "2026-11-03",
+  "source": "증권발행실적보고서 기간별 배정",
+  "rows": [
+   {
+    "period": "3개월",
+    "shares": 40000,
+    "release_date": "2027-02-03"
+   },
+   {
+    "period": "15일",
+    "shares": 130000,
+    "release_date": "2026-11-18"
+   }
+  ]
+ },
+ "바로팜": {
+  "rcept_no": "20261105000006",
+  "listing_date": "2026-11-11",
+  "source": "증권발행실적보고서 기간별 배정",
+  "rows": [
+   {
+    "period": "15일",
+    "shares": 5000,
+    "release_date": "2026-11-26"
+   }
+  ]
+ },
+ "동원파츠": {
+  "rcept_no": "20261105000056",
+  "listing_date": "2026-11-10",
+  "source": "증권발행실적보고서 기간별 배정",
+  "rows": [
+   {
+    "period": "6개월",
+    "shares": 144810,
+    "release_date": "2027-05-10"
+   },
+   {
+    "period": "3개월",
+    "shares": 258378,
+    "release_date": "2027-02-10"
+   },
+   {
+    "period": "1개월",
+    "shares": 197735,
+    "release_date": "2026-12-10"
+   },
+   {
+    "period": "15일",
+    "shares": 392985,
+    "release_date": "2026-11-25"
+   }
+  ]
+ },
+ "넥스아이": {
+  "rcept_no": "20261106000215",
+  "listing_date": "2026-11-12",
+  "source": "증권발행실적보고서 기간별 배정",
+  "rows": [
+   {
+    "period": "3개월",
+    "shares": 7000,
+    "release_date": "2027-02-12"
+   },
+   {
+    "period": "15일",
+    "shares": 150000,
+    "release_date": "2026-11-27"
+   }
+  ]
+ },
+ "영광와이케이엠씨": {
+  "rcept_no": "20261109000183",
+  "listing_date": "2026-11-16",
+  "source": "증권발행실적보고서 기간별 배정",
+  "rows": [
+   {
+    "period": "6개월",
+    "shares": 114703,
+    "release_date": "2027-05-16"
+   },
+   {
+    "period": "3개월",
+    "shares": 48222,
+    "release_date": "2027-02-16"
+   },
+   {
+    "period": "1개월",
+    "shares": 24062,
+    "release_date": "2026-12-16"
+   },
+   {
+    "period": "15일",
+    "shares": 768675,
+    "release_date": "2026-12-01"
+   }
+  ]
+ },
+ "옵토닉스": {
+  "rcept_no": "20261110000258",
+  "listing_date": "2026-11-17",
+  "source": "증권발행실적보고서 기간별 배정",
+  "rows": [
+   {
+    "period": "6개월",
+    "shares": 328067,
+    "release_date": "2027-05-17"
+   },
+   {
+    "period": "3개월",
+    "shares": 17840,
+    "release_date": "2027-02-17"
+   },
+   {
+    "period": "1개월",
+    "shares": 9741,
+    "release_date": "2026-12-17"
+   },
+   {
+    "period": "15일",
+    "shares": 121249,
+    "release_date": "2026-12-02"
+   }
+  ]
+ },
+ "에이엘로봇": {
+  "rcept_no": "20261111000281",
+  "listing_date": "2026-11-18",
+  "source": "증권발행실적보고서 기간별 배정",
+  "rows": [
+   {
+    "period": "6개월",
+    "shares": 23778,
+    "release_date": "2027-05-18"
+   },
+   {
+    "period": "3개월",
+    "shares": 16918,
+    "release_date": "2027-02-18"
+   },
+   {
+    "period": "1개월",
+    "shares": 1715,
+    "release_date": "2026-12-18"
+   },
+   {
+    "period": "15일",
+    "shares": 256938,
+    "release_date": "2026-12-03"
+   }
+  ]
+ },
+ "유캐스트": {
+  "rcept_no": "20261123000249",
+  "listing_date": "2026-11-30",
+  "source": "증권발행실적보고서 기간별 배정",
+  "rows": [
+   {
+    "period": "15일",
+    "shares": 10,
+    "release_date": "2026-12-15"
+   },
+   {
+    "period": "6개월",
+    "shares": 79990,
+    "release_date": "2027-05-30"
+   }
+  ]
+ },
+ "신영스팩12호": {
+  "rcept_no": "20261127001899",
+  "listing_date": "2026-12-03",
+  "source": "증권발행실적보고서 기간별 배정",
+  "rows": [
+   {
+    "period": "6개월",
+    "shares": 625000,
+    "release_date": "2027-06-03"
+   }
+  ]
+ },
+ "엔키화이트햇": {
+  "rcept_no": "20261204000207",
+  "listing_date": "2026-12-11",
+  "source": "증권발행실적보고서 기간별 배정",
+  "rows": [
+   {
+    "period": "6개월",
+    "shares": 148635,
+    "release_date": "2027-06-11"
+   },
+   {
+    "period": "3개월",
+    "shares": 240495,
+    "release_date": "2027-03-11"
+   },
+   {
+    "period": "1개월",
+    "shares": 53687,
+    "release_date": "2027-01-11"
+   },
+   {
+    "period": "15일",
+    "shares": 350781,
+    "release_date": "2026-12-26"
+   }
+  ]
+ },
+ "다비오": {
+  "rcept_no": "20261214000447",
+  "listing_date": "2026-12-18",
+  "source": "증권발행실적보고서 기간별 배정",
+  "rows": [
+   {
+    "period": "15일",
+    "shares": 3000,
+    "release_date": "2027-01-02"
+   }
+  ]
+ },
+ "인터엑스": {
+  "rcept_no": "20261214000462",
+  "listing_date": "2026-12-21",
+  "source": "증권발행실적보고서 기간별 배정",
+  "rows": [
+   {
+    "period": "3개월",
+    "shares": 1000,
+    "release_date": "2027-03-21"
+   },
+   {
+    "period": "6개월",
+    "shares": 122000,
+    "release_date": "2027-06-21"
+   }
+  ]
+ },
+ "데스틴파워": {
+  "rcept_no": "20261216000247",
+  "listing_date": "2026-12-22",
+  "source": "증권발행실적보고서 기간별 배정",
+  "rows": [
+   {
+    "period": "6개월",
+    "shares": 15000,
+    "release_date": "2027-06-22"
+   },
+   {
+    "period": "3개월",
+    "shares": 1000,
+    "release_date": "2027-03-22"
+   },
+   {
+    "period": "15일",
+    "shares": 91667,
+    "release_date": "2027-01-06"
+   }
+  ]
+ },
+ "엠디에스코리아": {
+  "rcept_no": "20261217000189",
+  "listing_date": "2026-12-23",
+  "source": "증권발행실적보고서 기간별 배정",
+  "rows": [
+   {
+    "period": "6개월",
+    "shares": 80680,
+    "release_date": "2027-06-23"
+   },
+   {
+    "period": "3개월",
+    "shares": 1550,
+    "release_date": "2027-03-23"
+   },
+   {
+    "period": "15일",
+    "shares": 20905,
+    "release_date": "2027-01-07"
+   }
+  ]
+ },
+ "제논": {
+  "rcept_no": "20261217000319",
+  "listing_date": "2026-12-24",
+  "source": "증권발행실적보고서 기간별 배정",
+  "rows": [
+   {
+    "period": "3개월",
+    "shares": 1000,
+    "release_date": "2027-03-24"
+   },
+   {
+    "period": "15일",
+    "shares": 1000,
+    "release_date": "2027-01-08"
+   }
+  ]
+ },
+ "딜리셔스": {
+  "rcept_no": "20260806000333",
+  "listing_date": "2026-08-12",
+  "source": "증권발행실적보고서 기간별 배정",
+  "rows": [
+   {
+    "period": "3개월",
+    "shares": 4000,
+    "release_date": "2026-11-12"
+   }
+  ]
+ },
+ "케이앤에스아이앤씨": {
+  "rcept_no": "20260807000525",
+  "listing_date": "2026-08-13",
+  "source": "증권발행실적보고서 기간별 배정",
+  "rows": [
+   {
+    "period": "6개월",
+    "shares": 126101,
+    "release_date": "2027-02-13"
+   },
+   {
+    "period": "3개월",
+    "shares": 79993,
+    "release_date": "2026-11-13"
+   },
+   {
+    "period": "1개월",
+    "shares": 317416,
+    "release_date": "2026-09-13"
+   },
+   {
+    "period": "15일",
+    "shares": 367358,
+    "release_date": "2026-08-28"
+   }
+  ]
+ },
+ "해치텍": {
+  "rcept_no": "20260818000023",
+  "listing_date": "2026-08-25",
+  "source": "증권발행실적보고서 기간별 배정",
+  "rows": [
+   {
+    "period": "3개월",
+    "shares": 8000,
+    "release_date": "2026-11-25"
+   },
+   {
+    "period": "15일",
+    "shares": 32000,
+    "release_date": "2026-09-09"
+   }
+  ]
+ },
+ "니어스랩": {
+  "rcept_no": "20260818000030",
+  "listing_date": "2026-08-24",
+  "source": "증권발행실적보고서 기간별 배정",
+  "rows": [
+   {
+    "period": "6개월",
+    "shares": 20000,
+    "release_date": "2027-02-24"
+   },
+   {
+    "period": "3개월",
+    "shares": 96722,
+    "release_date": "2026-11-24"
+   },
+   {
+    "period": "1개월",
+    "shares": 43352,
+    "release_date": "2026-09-24"
+   },
+   {
+    "period": "15일",
+    "shares": 55021,
+    "release_date": "2026-09-08"
+   }
+  ]
+ },
+ "스카이랩스": {
+  "rcept_no": "20260831001467",
+  "listing_date": "2026-09-04",
+  "source": "증권발행실적보고서 기간별 배정",
+  "rows": [
+   {
+    "period": "1개월",
+    "shares": 31000,
+    "release_date": "2026-10-04"
+   }
+  ]
+ },
+ "네오사피엔스": {
+  "rcept_no": "20260915000379",
+  "listing_date": "2026-09-21",
+  "source": "증권발행실적보고서 기간별 배정",
+  "rows": [
+   {
+    "period": "15일",
+    "shares": 651488,
+    "release_date": "2026-10-06"
+   }
+  ]
+ },
+ "와이즈플래닛컴퍼니": {
+  "rcept_no": "20260917000071",
+  "listing_date": "2026-09-23",
+  "source": "증권발행실적보고서 기간별 배정",
+  "rows": [
+   {
+    "period": "6개월",
+    "shares": 100784,
+    "release_date": "2027-03-23"
+   },
+   {
+    "period": "3개월",
+    "shares": 11670,
+    "release_date": "2026-12-23"
+   },
+   {
+    "period": "1개월",
+    "shares": 3444,
+    "release_date": "2026-10-23"
+   },
+   {
+    "period": "15일",
+    "shares": 538188,
+    "release_date": "2026-10-08"
+   }
+  ]
+ },
+ "빅웨이브로보틱스": {
+  "rcept_no": "20260918000412",
+  "listing_date": "2026-09-29",
+  "source": "증권발행실적보고서 기간별 배정",
+  "rows": [
+   {
+    "period": "6개월",
+    "shares": 142500,
+    "release_date": "2027-03-29"
+   },
+   {
+    "period": "3개월",
+    "shares": 192500,
+    "release_date": "2026-12-29"
+   },
+   {
+    "period": "1개월",
+    "shares": 152700,
+    "release_date": "2026-10-29"
+   },
+   {
+    "period": "15일",
+    "shares": 262100,
+    "release_date": "2026-10-14"
+   }
+  ]
+ },
+ "덕산넵코어스": {
+  "rcept_no": "20260921000143",
+  "listing_date": "2026-09-30",
+  "source": "증권발행실적보고서 기간별 배정",
+  "rows": [
+   {
+    "period": "6개월",
+    "shares": 245851,
+    "release_date": "2027-03-30"
+   },
+   {
+    "period": "3개월",
+    "shares": 261458,
+    "release_date": "2026-12-30"
+   },
+   {
+    "period": "1개월",
+    "shares": 108321,
+    "release_date": "2026-10-30"
+   },
+   {
+    "period": "15일",
+    "shares": 626145,
+    "release_date": "2026-10-15"
+   }
+  ]
+ },
+ "글로벌테크놀로지": {
+  "rcept_no": "20260921000349",
+  "listing_date": "2026-09-29",
+  "source": "증권발행실적보고서 기간별 배정",
+  "rows": [
+   {
+    "period": "15일",
+    "shares": 339000,
+    "release_date": "2026-10-14"
+   }
+  ]
+ },
+ "브릴스": {
+  "rcept_no": "20260922000214",
+  "listing_date": "2026-10-01",
+  "source": "증권발행실적보고서 기간별 배정",
+  "rows": [
+   {
+    "period": "6개월",
+    "shares": 50345,
+    "release_date": "2027-04-01"
+   },
+   {
+    "period": "3개월",
+    "shares": 31924,
+    "release_date": "2027-01-01"
+   },
+   {
+    "period": "1개월",
+    "shares": 133974,
+    "release_date": "2026-11-01"
+   },
+   {
+    "period": "15일",
+    "shares": 250656,
+    "release_date": "2026-10-16"
+   }
+  ]
+ },
+ "멜콘": {
+  "rcept_no": "20261007000189",
+  "listing_date": "2026-10-15",
+  "source": "증권발행실적보고서 기간별 배정",
+  "rows": [
+   {
+    "period": "6개월",
+    "shares": 105190,
+    "release_date": "2027-04-15"
+   },
+   {
+    "period": "3개월",
+    "shares": 201812,
+    "release_date": "2027-01-15"
+   },
+   {
+    "period": "1개월",
+    "shares": 225633,
+    "release_date": "2026-11-15"
+   },
+   {
+    "period": "15일",
+    "shares": 636122,
+    "release_date": "2026-10-30"
+   }
+  ]
+ },
+ "진코스텍": {
+  "rcept_no": "20261008000730",
+  "listing_date": "2026-10-15",
+  "source": "증권발행실적보고서 기간별 배정",
+  "rows": [
+   {
+    "period": "6개월",
+    "shares": 87393,
+    "release_date": "2027-04-15"
+   },
+   {
+    "period": "3개월",
+    "shares": 225699,
+    "release_date": "2027-01-15"
+   },
+   {
+    "period": "1개월",
+    "shares": 44526,
+    "release_date": "2026-11-15"
+   },
+   {
+    "period": "15일",
+    "shares": 81385,
+    "release_date": "2026-10-30"
+   }
+  ]
+ },
+ "엘리스": {
+  "rcept_no": "20261013000356",
+  "listing_date": "2026-10-20",
+  "source": "증권발행실적보고서 기간별 배정",
+  "rows": [
+   {
+    "period": "6개월",
+    "shares": 83438,
+    "release_date": "2027-04-20"
+   },
+   {
+    "period": "3개월",
+    "shares": 47977,
+    "release_date": "2027-01-20"
+   },
+   {
+    "period": "1개월",
+    "shares": 26689,
+    "release_date": "2026-11-20"
+   },
+   {
+    "period": "15일",
+    "shares": 264437,
+    "release_date": "2026-11-04"
+   }
+  ]
+ },
+ "엠에스바이오": {
+  "rcept_no": "20261015000326",
+  "listing_date": "2026-10-22",
+  "source": "증권발행실적보고서 기간별 배정",
+  "rows": [
+   {
+    "period": "6개월",
+    "shares": 304379,
+    "release_date": "2027-04-22"
+   },
+   {
+    "period": "3개월",
+    "shares": 134572,
+    "release_date": "2027-01-22"
+   },
+   {
+    "period": "1개월",
+    "shares": 883064,
+    "release_date": "2026-11-22"
+   },
+   {
+    "period": "15일",
+    "shares": 514304,
+    "release_date": "2026-11-06"
+   }
+  ]
+ },
+ "디티에스": {
+  "rcept_no": "20261016000472",
+  "listing_date": "2026-10-23",
+  "source": "증권발행실적보고서 기간별 배정",
+  "rows": [
+   {
+    "period": "6개월",
+    "shares": 63387,
+    "release_date": "2027-04-23"
+   },
+   {
+    "period": "3개월",
+    "shares": 126483,
+    "release_date": "2027-01-23"
+   },
+   {
+    "period": "1개월",
+    "shares": 171963,
+    "release_date": "2026-11-23"
+   },
+   {
+    "period": "15일",
+    "shares": 589926,
+    "release_date": "2026-11-07"
+   }
+  ]
+ },
+ "티앤이코리아": {
+  "rcept_no": "20261023000136",
+  "listing_date": "2026-10-29",
+  "source": "증권발행실적보고서 기간별 배정",
+  "rows": [
+   {
+    "period": "6개월",
+    "shares": 560368,
+    "release_date": "2027-04-29"
+   },
+   {
+    "period": "3개월",
+    "shares": 157833,
+    "release_date": "2027-01-29"
+   },
+   {
+    "period": "1개월",
+    "shares": 215424,
+    "release_date": "2026-11-29"
+   },
+   {
+    "period": "15일",
+    "shares": 344142,
+    "release_date": "2026-11-13"
+   }
+  ]
+ },
+ "하나에어로": {
+  "rcept_no": "20261113000458",
+  "listing_date": "2026-11-20",
+  "source": "증권발행실적보고서 기간별 배정",
+  "rows": [
+   {
+    "period": "6개월",
+    "shares": 8,
+    "release_date": "2027-05-20"
+   }
+  ]
+ }
+}

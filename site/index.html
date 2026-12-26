@@ -1,0 +1,941 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>메자닌·공모주 현황</title>
+<meta name="claude:search" content="한국 상장사의 메자닌(CB·BW·EB·RCPS·CPS)과 유상증자, 공모주 발행을 운용역 관점에서 보는 대시보드. 홈에서 이번 달 발행 규모와 30일 일정, 발행 목록에서 거래별 조건·인수자·정정 이력, 캘린더, 월간 발행동향 차트를 본다. ECM 발행 현황판, IPO 캘린더.">
+<link rel="preload" href="fonts/PretendardVariable.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/* VOICE: 증권 앱처럼 차분하고 친절하게. 결론 한 줄, 큰 숫자, 군더더기 없음.
+   IDEA: 모바일 증권 앱, 회색 바탕 위 흰 카드와 상단 탭 4개(홈·발행 목록·캘린더·월간 동향).
+   PICTURE: 홈은 이번 달 규모와 30일 일정, 월간 동향은 금액 막대+건수 선 차트(막대를 누르면 구성 거래).
+   COLOUR and TYPE: 회색 바탕 #f2f4f6, 흰 카드, 먹색 #191f28. 국내 관례대로 상승 빨강, 하락 파랑. Pretendard 한 서체.
+   LAYOUT: 920px 한 줄 흐름. 큰 제목, 수치 카드 4개, 차트 카드, 일정·수요예측·상장·메자닌 카드. */
+:root{color-scheme:light dark;--bg:light-dark(#f2f4f6,#101013);--card:light-dark(#fff,#1c1c21);--ink:light-dark(#191f28,#eceef1);--mute:light-dark(#6b7684,#8b95a1);--rule:light-dark(#eef0f3,#2a2a31);--chip:light-dark(#f2f4f6,#2a2a31);--up:light-dark(#f04452,#ff5c69);--dn:light-dark(#2f6fed,#5a8dff);--acc:light-dark(#2f6fed,#5a8dff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;word-break:keep-all;overflow-wrap:anywhere;background:var(--bg);color:var(--ink);font:16px/1.6 Pretendard,"Pretendard Variable",-apple-system,system-ui,sans-serif;overflow-x:clip;letter-spacing:-.01em}
+.wrap{max-width:920px;margin:0 auto;padding:clamp(20px,4vw,48px) 16px 40px}
+.band{background:var(--card);border-radius:20px;padding:clamp(20px,3vw,28px);margin-bottom:16px}
+header.band{background:none;padding:8px 4px 4px}
+.tab{display:inline-block;color:var(--acc);font-weight:600;font-size:14px;margin-bottom:6px}
+h1{font-weight:700;font-size:clamp(26px,4vw,36px);line-height:1.25;margin:0 0 10px;text-wrap:balance}
+h2{font-weight:700;font-size:20px;line-height:1.3;margin:0 0 4px}
+.lede{max-width:62ch;color:var(--mute);margin:0;font-size:16px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:12px;margin-top:22px}
+.kpi{background:var(--card);border-radius:16px;padding:18px 20px}
+.kpi span{display:block;font-size:14px;color:var(--mute)}
+.kpi b{display:block;font-weight:700;font-size:clamp(24px,3vw,30px);line-height:1.2;margin-top:4px;font-variant-numeric:tabular-nums}
+.fig{position:relative;min-height:520px;margin-top:8px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.legend{display:flex;flex-wrap:wrap;gap:16px;font-size:13px;color:var(--mute);margin-top:6px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.sub{color:var(--mute);font-size:14px;margin:0 0 14px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-weight:500;color:var(--mute);font-size:13px;padding:8px 10px;border-bottom:1px solid var(--rule)}
+td{padding:13px 10px;border-bottom:1px solid var(--rule);vertical-align:middle;white-space:nowrap}
+th{white-space:nowrap}td:last-child{white-space:normal;min-width:14em}
+tr:last-child td{border-bottom:0}
+tbody tr:hover td{background:var(--chip)}
+td:first-child{font-weight:600}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.up{color:var(--up)}.dn{color:var(--dn)}
+.pill{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:6px;background:var(--chip);color:var(--mute);white-space:nowrap;margin-left:4px}
+.pill.now{background:light-dark(#ffeef0,#3a1d22);color:var(--up)}
+.note{background:var(--chip);border-radius:12px;padding:14px 16px;font-size:14px;color:var(--mute);margin:0 0 16px}
+.two{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;margin-bottom:16px}
+.two>div{background:var(--card);border-radius:20px;padding:clamp(20px,3vw,28px)}
+.two.band{background:none;padding:0}
+.filters{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
+.filters button{font:inherit;font-size:14px;font-weight:600;min-height:40px;padding:0 16px;border:0;border-radius:10px;background:var(--chip);color:var(--mute);cursor:pointer}
+.filters button[aria-pressed=true]{background:var(--ink);color:var(--card)}
+button:focus-visible,a:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
+.ev{display:grid;grid-template-columns:72px minmax(0,1fr);gap:4px 14px;padding:10px 0;border-bottom:1px solid var(--rule)}
+.ev:last-child{border-bottom:0}
+.ev time{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}.ev time small{display:block;font-weight:500;color:var(--mute);font-size:12px}
+.ev ul{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.ev li{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+.tag{font-size:12px;font-weight:600;padding:1px 7px;border-radius:6px;white-space:nowrap}
+.t-ipo{background:light-dark(#e8f0fe,#1c2a45);color:var(--acc)}.t-list{background:light-dark(#ffeef0,#3a1d22);color:var(--up)}
+.t-lock{background:light-dark(#fff4e0,#3a2e17);color:light-dark(#b25e00,#f0a54a)}.t-mez{background:light-dark(#eaf7ef,#183326);color:light-dark(#11804a,#5ccf8e)}
+.est{color:var(--mute);font-size:12px}
+details{margin-top:8px}summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+dl{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr);gap:8px 16px;font-size:14px;margin:8px 0 0}dt{font-weight:600}dd{margin:0;color:var(--mute)}
+.fig.sm{min-height:300px}
+.mt{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px;margin:14px 0 6px}
+.mt>div{background:var(--chip);border-radius:14px;padding:16px 18px}
+.mt span{display:block;font-size:14px;color:var(--mute)}.mt b{display:block;font-size:26px;font-weight:700;margin:2px 0 6px;font-variant-numeric:tabular-nums}
+.mt small{display:block;font-size:13px;font-variant-numeric:tabular-nums}
+.bar3{display:flex;height:10px;border-radius:5px;overflow:hidden;margin-top:8px;background:var(--rule)}.bar3 i{display:block;height:100%}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+select{font:inherit;font-size:16px;min-height:44px;padding:0 12px;border-radius:10px;border:0;background:var(--chip);color:var(--ink)}
+.news{list-style:none;margin:0;padding:0}.news li{padding:12px 0;border-bottom:1px solid var(--rule)}.news li:last-child{border-bottom:0}
+.news a{color:var(--ink);font-weight:600}.news p{margin:4px 0 0;color:var(--mute);font-size:14px}
+footer{color:var(--mute);font-size:13px;margin-top:14px}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{white-space:normal;min-width:0;display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+
+.nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule)}
+.navin{max-width:920px;margin:0 auto;padding:0 16px;display:flex;align-items:center;gap:16px;min-height:56px;flex-wrap:wrap}
+.brand{font-size:16px}
+.gs{position:relative;flex:1;min-width:200px;max-width:360px;margin-left:auto}
+.gs input{width:100%;font:inherit;font-size:14px;border:0;border-radius:10px;padding:8px 12px;background:var(--chip);color:var(--ink)}
+.gs ul{position:absolute;left:0;right:0;top:calc(100% + 4px);list-style:none;margin:0;padding:6px;background:var(--bg);border:1px solid var(--rule);border-radius:12px;max-height:60vh;overflow:auto;box-shadow:0 8px 24px rgba(0,0,0,.08)}
+.gs li a{display:flex;justify-content:space-between;gap:8px;padding:8px 10px;border-radius:8px;color:var(--ink);text-decoration:none;font-size:14px}
+.gs li a:hover,.gs li a:focus{background:var(--chip)}
+.glance{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:12px}
+.glance .band{margin:0;padding-left:18px;padding-right:18px}
+.glance table th,.glance table td{padding-left:4px;padding-right:4px;font-size:14px;white-space:nowrap}
+.glance table{table-layout:auto;width:100%}
+.glance td:nth-child(2){white-space:normal;word-break:keep-all;min-width:7em}
+.glance td:last-child{min-width:0;white-space:nowrap}
+.sum{background:var(--chip);border-radius:12px;padding:10px 12px;font-size:14px;margin:6px 0 10px}
+.sum b{display:block;margin-bottom:2px}
+.tabs{display:flex;gap:4px;overflow-x:auto}
+.tabs a{flex:none;padding:10px 14px;border-radius:10px;color:var(--mute);font-weight:600;text-decoration:none;min-height:44px;display:flex;align-items:center}
+.tabs a[aria-current=page]{background:var(--card);color:var(--ink)}
+.status{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:var(--mute);margin:0 4px 8px}
+.status .bad{color:var(--up)}
+.hero{padding:8px 4px 4px}.hero h1{margin-bottom:6px}
+.seg{margin:14px 0}
+.kpi .est{margin-top:4px}
+input[type=search]{font:inherit;font-size:16px;min-height:44px;padding:0 14px;border-radius:10px;border:0;background:var(--chip);color:var(--ink);flex:1;min-width:200px}
+table.click tbody tr{cursor:pointer}
+h3{font-size:17px;margin:20px 0 8px}
+.kv{grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));display:grid;gap:0 24px;margin:12px 0}
+.kv>div{padding:8px 0;border-bottom:1px solid var(--rule)}.kv dt{font-size:13px;color:var(--mute);font-weight:500}.kv dd{margin:2px 0 0;color:var(--ink);font-weight:600}
+.t-put{background:light-dark(#f3e8ff,#2d1f40);color:light-dark(#7c3aed,#b794f6)}
+.legend i.nodata{background:repeating-linear-gradient(45deg,var(--rule) 0 3px,transparent 3px 6px);border-radius:2px}
+.ctl{gap:10px}
+.stk{cursor:help;text-decoration:underline dotted color-mix(in srgb,var(--mute) 60%,transparent);text-underline-offset:3px}
+.stk:focus-visible{outline:2px solid var(--acc);outline-offset:2px;border-radius:4px}
+#tip{position:fixed;z-index:50;min-width:200px;max-width:280px;background:var(--card);color:var(--ink);border-radius:14px;padding:12px 14px;box-shadow:0 8px 28px rgba(0,0,0,.16);font-size:13px;pointer-events:none}
+#tip .tip-h{display:flex;justify-content:space-between;gap:10px;align-items:baseline}#tip .tip-h span{color:var(--mute);font-size:12px}
+#tip .tip-p{margin:4px 0 6px}#tip .tip-p b{font-size:18px}
+#tip dl{margin:0 0 6px;display:grid;grid-template-columns:1fr;gap:2px}#tip dt{font-weight:400}#tip dl div{display:flex;justify-content:space-between}#tip dt{color:var(--mute)}#tip dd{margin:0;font-variant-numeric:tabular-nums}
+#tip p{margin:0;font-size:12px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
+.card{display:block;background:var(--bg);border-radius:16px;padding:14px 16px;color:inherit;text-decoration:none}
+.card.go{cursor:pointer}.card.go:hover,.card.go:focus-visible{outline:2px solid var(--acc)}
+.card .ch{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:8px}.card .ch b{font-size:16px}
+.card ul,.chg{list-style:none;margin:0;padding:0;font-size:14px;display:grid;gap:3px}
+.k{color:var(--mute);display:inline-block;min-width:5.5em}.arr{color:var(--mute)}
+.card .nx{margin:10px 0 0;padding-top:8px;border-top:1px solid var(--rule);font-size:13px;color:var(--mute)}.card .nx b{color:var(--ink)}
+.crumb{margin:0 0 4px;font-size:14px;color:var(--mute)}.crumb a{color:var(--mute)}
+.tl{list-style:none;margin:0;padding:0;position:relative}
+.tl:before{content:"";position:absolute;left:4.6em;top:6px;bottom:6px;width:2px;background:var(--rule)}
+.tl>li{display:grid;grid-template-columns:4em 1fr;gap:1.6em;padding:8px 0;position:relative}
+.tl>li:before{content:"";position:absolute;left:calc(4.6em - 4px);top:15px;width:10px;height:10px;border-radius:50%;background:var(--card);border:2px solid var(--mute)}
+.tl>li.done:before{background:var(--acc);border-color:var(--acc)}
+.tl>li.now:before{background:var(--up);border-color:var(--up)}.tl>li.now>div>b{color:var(--up)}
+.tl time{text-align:right;font-weight:600;font-variant-numeric:tabular-nums}.tl time small{display:block;font-weight:400;color:var(--mute);font-size:12px}
+.tl>li.todo time{color:var(--mute)}.tl .chg{margin-top:4px}
+.brief{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px 28px;margin-bottom:8px}
+.brief h3{margin:0 0 8px}
+.rank{margin:0;padding-left:1.3em;display:grid;gap:4px}
+.draft{margin:0 0 10px;padding-left:1.3em;display:grid;gap:6px;line-height:1.7}
+.copy{font:inherit;font-size:14px;border:0;border-radius:10px;padding:8px 14px;background:var(--chip);color:var(--ink);cursor:pointer}
+table.raw td,table.raw th{font-size:13px;white-space:normal;border:1px solid var(--rule);padding:6px 8px}
+details#evBox{margin-top:12px}details#evBox summary{cursor:pointer;color:var(--acc)}
+.warn{color:var(--up)}
+.chk{display:flex;gap:8px;align-items:center;font-size:14px;color:var(--mute);margin:0 0 12px}
+</style><link rel="stylesheet" href="dashboard.css"><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<nav class="nav"><div class="navin">
+  <a class="brand" href="#home"><svg viewBox="0 0 36 36" width="34" height="34" aria-hidden="true"><rect width="36" height="36" rx="11" fill="#266bff"/><path d="M7 24 14 11h6l-7 13z" fill="#9acaff"/><path d="M16 24 23 11h6l-7 13z" fill="white"/></svg>딜스코프</a>
+  <div class="tabs" role="tablist">
+    <a href="#home" data-v="home">대시보드</a><a href="#deals" data-v="deals">발행 목록</a><a href="#calendar" data-v="calendar">캘린더</a><a href="#monthly" data-v="monthly">월간 동향</a>
+  </div>
+  <div class="gs"><input id="gq" type="search" placeholder="종목·기관 검색" aria-label="전체 검색" autocomplete="off"><ul id="gres" hidden></ul></div>
+</div></nav>
+<div class="wrap">
+
+
+  <!-- 홈 -->
+  <main id="v-home" class="view">
+    <header class="dashTitle">
+      <h1 id="headline">시장 한눈에 보기</h1>
+      <span id="lede"></span>
+    </header>
+    <div class="board">
+      <section class="band overview">
+        <div class="ctl"><h2>월별 발행 규모</h2><div id="ranges" class="switcher"></div></div>
+        <div id="metrics"></div>
+        <div id="trend"></div>
+        <div class="chartFoot"><span id="monthHint" aria-live="polite"></span><a href="#monthly">월간 동향 ›</a></div>
+      </section>
+      <section class="band agenda">
+        <div class="ctl"><h2>다가오는 일정</h2><a href="#calendar">캘린더 ›</a></div>
+        <div class="switcher" id="eventFilter"></div>
+        <div id="agenda"></div>
+      </section>
+      <section class="band feed">
+        <div class="ctl"><h2>최근 공시</h2><a href="#deals">전체 발행 목록 ›</a></div>
+        <div id="filings"></div>
+      </section>
+      <section class="band leaders">
+        <h2>인수기관 순위</h2>
+        <p class="sub">최근 30일 발행 결정 · 메자닌 배정액 기준 · 조합·SPC의 운용사(GP)는 원문에 없으면 묶지 않습니다</p>
+        <div class="switcher" id="leaderFilter"></div>
+        <div id="leaders"></div>
+      </section>
+    </div>
+    <div class="glance" id="glance"></div>
+    <section class="band">
+      <div class="ctl"><h2 id="todayTitle">오늘 달라진 딜</h2></div>
+      <p class="sub" id="todayNote"></p>
+      <div class="cards" id="today"></div>
+    </section>
+    <section class="band">
+      <h2>최근 2주 신규·정정 공시</h2>
+      <p class="sub">최근 14일. 정정 공시는 무엇이 바뀌었는지 함께 보여 줍니다.</p>
+      <div class="scroll"><table class="stack" id="recent"><thead><tr><th>공시일</th><th>회사</th><th>상품</th><th>구분</th><th>내용</th></tr></thead><tbody></tbody></table></div>
+    </section>
+  </main>
+
+  <!-- 발행 목록 -->
+  <main id="v-deals" class="view" hidden>
+    <header class="hero"><h1>발행 목록</h1><p class="lede">상장사 발행 공시를 상품별로 모아 같은 거래는 한 번만 집계합니다.</p></header>
+    <div class="filters seg" id="dealTab"><button data-t="mezz" aria-pressed="true">메자닌</button><button data-t="rights" aria-pressed="false">유상증자</button><button data-t="ipo" aria-pressed="false">공모주</button><button data-t="inv" aria-pressed="false">인수자</button></div>
+    <section class="band" id="dealBox">
+      <div class="ctl">
+        <input id="q" type="search" placeholder="회사, 인수자, 운용사로 검색" aria-label="검색">
+        <select id="stSel" aria-label="진행 상태"><option value="">모든 상태</option><option>결정</option><option>납입 예정</option><option>납입 미확인</option><option>납입 확인</option><option>철회</option></select>
+      </div>
+      <div class="filters" id="prodSel"></div>
+      <div class="scroll"><table class="stack click" id="dealTable"><thead></thead><tbody></tbody></table></div>
+      <p class="sub" id="dealNote"></p>
+    </section>
+    <section class="band" id="detail" hidden></section>
+    <div id="ipoBox" hidden>
+      <section class="band">
+        <h2>상장 후 주가, 공모가 대비</h2>
+        <p class="sub">진한 세로선이 공모가(0%). 속이 빈 점은 시초가, 꽉 찬 점은 현재가.</p>
+        <div class="fig"><svg id="chart" role="img" aria-label="최근 상장 종목의 공모가 대비 시초가와 현재가 등락률"></svg></div>
+      </section>
+      <section class="band">
+        <h2>확약 비율이 높으면 첫날 성과도 좋았나</h2>
+        <p class="sub">스팩 제외. 가로는 의무보유확약 비율, 세로는 시초가 등락률, 점 크기는 기관경쟁률.</p>
+        <div class="fig sm"><svg id="scatter" role="img" aria-label="의무보유확약 비율과 시초가 수익률 산점도"></svg></div>
+      </section>
+      <section class="band"><h2>청약 일정</h2><div class="scroll"><table class="stack" id="subs"><thead><tr><th>종목</th><th>청약일</th><th class="n">희망밴드(원)</th><th class="n">확정공모가</th><th class="n">청약경쟁률</th><th>주관사</th></tr></thead><tbody></tbody></table></div></section>
+      <section class="band"><h2>수요예측 결과</h2><div class="scroll"><table class="stack" id="fc"><thead><tr><th>종목</th><th>예측일</th><th class="n">공모가</th><th>확정가 위치</th><th class="n">공모금액(억)</th><th class="n">기관경쟁률</th><th class="n">확약</th></tr></thead><tbody></tbody></table></div></section>
+      <section class="band"><h2>신규상장</h2><div class="scroll"><table class="stack" id="ls"><thead><tr><th>종목</th><th>상장일</th><th class="n">공모가</th><th class="n">기관경쟁률</th><th class="n">확약</th><th class="n">시초/공모</th><th class="n">첫날 종가/공모</th><th class="n">현재/공모</th></tr></thead><tbody></tbody></table></div></section>
+    </div>
+  </main>
+
+  <!-- 캘린더 -->
+  <main id="v-calendar" class="view" hidden>
+    <header class="hero"><h1>통합 캘린더</h1><p class="lede">앞으로 60일. 확약 해제는 증권발행실적보고서에서 기간별 배정 주식 수가 확인된 종목만 기본으로 보여 주고(해제 주식 수, 상장주식 대비 비율), 물량을 모르는 추정 일정은 아래 체크로 켭니다. 풋옵션은 청구 시작일과 마감일을 함께 표시합니다.</p></header>
+    <div class="filters" id="evSel"></div>
+    <label class="chk"><input type="checkbox" id="estChk"> 물량이 확인되지 않은 확약 해제 추정일도 보기 (상장일 + 15일·1·3·6개월)</label>
+    <section class="band"><div id="events"></div></section>
+  </main>
+
+  <!-- 거래 한 회차의 생애 -->
+  <main id="v-deal" class="view" hidden><div id="life"></div></main>
+
+  <!-- 인수자·운용사 이력 -->
+  <main id="v-who" class="view" hidden><div id="who"></div></main>
+
+  <!-- 월간 동향 -->
+  <main id="v-monthly" class="view" hidden>
+    <header class="hero">
+      <div class="ctl"><h1>월간 발행동향</h1><select id="mSel" aria-label="기준 월"></select></div>
+      <p class="lede" id="mBasisNote"></p>
+    </header>
+    <div class="filters seg" id="mBasis"><button data-b="decided" aria-pressed="true">발행 결정 (공시일)</button><button data-b="paid" aria-pressed="false">발행 실적 (납입 확인)</button></div>
+    <div class="mt" id="mTiles"></div>
+    <section class="band" id="mBrief"></section>
+    <section class="band">
+      <div class="ctl"><h2 id="mChartTitle">월별 추이</h2><div class="filters" id="mSeries"><button data-s="메자닌" aria-pressed="true">메자닌</button><button data-s="유상증자" aria-pressed="false">유상증자</button><button data-s="IPO" aria-pressed="false">IPO</button><button data-s="ECM" aria-pressed="false">합계(IPO 제외)</button></div></div>
+      <div class="fig sm"><svg id="mchart" role="img" aria-label="월별 발행액 막대와 건수 선. 막대를 누르면 그 달의 거래 목록"></svg></div>
+      <div class="legend"><span><i style="background:var(--acc);border-radius:2px"></i>발행액(억원, 왼쪽)</span><span><i style="background:var(--up)"></i>건수(오른쪽)</span><span>막대를 누르면 구성 거래</span></div>
+      <p class="sub" id="mEmpty"></p>
+    </section>
+    <section class="band" id="mDeals"></section>
+    <section class="band">
+      <details id="refBox"><summary>참고: 월간 ECM 브리프 시계열 (공식 시계열 아님)</summary>
+        <p class="sub" id="refNote"></p>
+        <div class="filters" id="refSeries"><button data-s="bond" aria-pressed="true">주식관련사채</button><button data-s="rights" aria-pressed="false">유상증자</button></div>
+        <div class="fig sm"><svg id="refchart" role="img" aria-label="브리프 이미지에서 가져온 참고 시계열"></svg></div>
+        <ul class="sub" id="refNotes"></ul>
+      </details>
+    </section>
+    <section class="band">
+      <h2>메자닌·유상증자·공모주 이슈</h2>
+      <div class="filters" id="isSel"></div>
+      <ul class="news" id="issues"></ul>
+    </section>
+    <section class="band">
+      <h2>집계 기준</h2>
+      <dl id="rules"></dl>
+    </section>
+  </main>
+  <p class="status" id="status"></p>
+  <footer><p id="updated"></p><p>투자 판단용이 아닌 정보 정리용입니다. 조건과 일정은 정정공시로 바뀔 수 있으니 DART 원문을 확인하세요.</p></footer>
+</div>
+
+<dialog id="dealPopup" aria-labelledby="popName">
+  <header><span class="pop-type"></span><h2 id="popName" tabindex="-1" autofocus></h2><span class="pop-code"></span><button type="button" aria-label="닫기">×</button></header>
+  <div class="pop-body"></div>
+  <div class="pop-actions"><a class="pop-source" target="_blank" rel="noopener">공시 원문 ↗</a><a class="pop-full">상세 이력 더보기 ›</a></div>
+</dialog>
+<script src="deal-popup.js"></script>
+<script>
+{
+const INLINE = null; /*INLINE_DATA*/
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $ = id => document.getElementById(id);
+const won = v => v == null ? '–' : Math.round(v).toLocaleString('ko-KR');
+const eok = v => { if (v == null) return '–'; const x = Math.round(v / 1e7) / 10; return x.toLocaleString('ko-KR', {maximumFractionDigits: 1}); };
+const fmtE = a => a == null ? '–' : a >= 10000 ? `${(a / 10000).toFixed(2)}조` : `${Math.round(a).toLocaleString('ko-KR')}억`;
+const pct = v => v == null ? '–' : `<span class="${v >= 0 ? 'up' : 'dn'}">${v > 0 ? '+' : ''}${(+v).toFixed(1)}%</span>`;
+
+const iso = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const today = new Intl.DateTimeFormat('sv-SE', {timeZone:'Asia/Seoul'}).format(new Date());
+const md = s => s ? `${+s.slice(5,7)}/${+s.slice(8,10)}` : '–';
+// 발행 결정일: 최초 공시가 수집되면 그 날, 기존 회차 정정만 있으면 이사회결의일·원문 최초제출일 (모르면 null)
+const decDt = d => d.decided_dt !== undefined ? d.decided_dt : (/정정/.test(d.filings?.[0]?.report_nm || '') ? null : d.first_rcept_dt);
+const oldTag = d => d.first_is_correction ? ' ' + tag('기존 회차 정정', 't-lock') : '';
+const serNo = d => d.series || (d.group === '메자닌' && /^\d{1,4}$/.test(String(d.id).split('-').pop()) ? String(d.id).split('-').pop() : null);
+// 증자비율 = 신주 수 / 상장주식 수 (KRX 일별 자료 기준, 추정)
+const incPct = d => { const ls = (PX.items || {})[d.stock_code || '']?.listed_shares; return d.new_shares && ls ? +(d.new_shares / ls * 100).toFixed(1) : null; };
+// 확정가 위치: 희망밴드 대비
+const bandPos = f => f.final_price == null || f.band_high == null ? null : f.final_price > f.band_high ? ['밴드 상단 초과', 'up'] : f.final_price === f.band_high ? ['밴드 상단', 'up'] : f.final_price < f.band_low ? ['밴드 하단 미만', 'dn'] : f.final_price === f.band_low ? ['밴드 하단', 'dn'] : ['밴드 안', ''];
+const addDays = (s, n, months) => { const [y, m, d] = s.split('-').map(Number); return iso(new Date(y, m - 1 + (months || 0), d + (n || 0))); };
+const shiftM = (k, n) => { let [y, m] = k.split('-').map(Number); m += n; while (m < 1) { m += 12; y--; } while (m > 12) { m -= 12; y++; } return `${y}-${String(m).padStart(2,'0')}`; };
+const dart = no => /^\d{14}$/.test(no || '') ? `https://dart.fss.or.kr/dsaf001/main.do?rcpNo=${no}` : null;
+const src = (no, txt) => dart(no) ? link(txt || '원문', dart(no)) : '';
+const link = (txt, url) => url && /^https:\/\//.test(url) ? `<a href="${esc(url)}">${esc(txt)}</a>` : esc(txt);
+const tag = (t, cls) => `<span class="tag ${cls || 't-ipo'}">${esc(t)}</span>`;
+let PX = {}, FD = {};
+const stk = (name, code) => `<b class="stk" tabindex="0" data-n="${esc(name)}" data-c="${esc(code || '')}">${esc(name)}</b>`;
+function tipHTML(el) {
+  const items = PX.items || {}, code = el.dataset.c || (PX.by_name || {})[el.dataset.n], p = code && items[code];
+  const head = `<div class="tip-h"><b>${esc(el.dataset.n)}</b>${p ? `<span>${esc(p.market || '')} ${esc(code)}</span>` : ''}</div>`;
+  if (!p) return head + `<p class="est">${PX.bas_dd ? '가격 정보 없음 (상장 전이거나 수집 대상 밖)' : '주가 수집 전 (KRX 키 등록 후 표시)'}</p>`;
+  const cls = p.chg > 0 ? 'up' : p.chg < 0 ? 'dn' : '', sg = v => v > 0 ? '+' : '';
+  const row = (k, v) => v == null ? '' : `<div><dt>${k}</dt><dd>${v}</dd></div>`;
+  return head + `<div class="tip-p"><b class="${cls}">${won(p.close)}원</b> <span class="${cls}">${p.chg != null ? `${p.chg > 0 ? '▲' : p.chg < 0 ? '▼' : ''}${won(Math.abs(p.chg))} ` : ''}${p.rate != null ? `(${sg(p.rate)}${(+p.rate).toFixed(2)}%)` : ''}</span></div>
+    <dl>${row('거래량', p.vol != null ? won(p.vol) + '주' : null)}${row('거래대금', p.val != null ? eok(p.val) + '억' : null)}${row('시가총액', p.cap != null ? fmtE(p.cap / 1e8) : null)}</dl>
+    <p class="est">${esc(PX.bas_dd)} 종가 기준 · KRX 일별 자료라 장중 실시간 아님${PX.sample ? ' · <b>샘플 값</b>' : ''}</p>`;
+}
+function initTip() {
+  const tip = document.createElement('div'); tip.id = 'tip'; tip.setAttribute('role', 'tooltip'); tip.hidden = true; document.body.appendChild(tip);
+  let cur = null;
+  const show = el => { cur = el; tip.innerHTML = tipHTML(el); tip.hidden = false;
+    const r = el.getBoundingClientRect(), w = tip.offsetWidth, h = tip.offsetHeight;
+    let x = Math.min(Math.max(8, r.left), innerWidth - w - 8), y = r.bottom + 6; if (y + h > innerHeight - 8) y = r.top - h - 6;
+    tip.style.left = x + 'px'; tip.style.top = Math.max(8, y) + 'px'; };
+  const hide = () => { cur = null; tip.hidden = true; };
+  document.addEventListener('mouseover', e => { const el = e.target.closest?.('.stk'); if (el && el !== cur) show(el); else if (!el && cur) hide(); });
+  document.addEventListener('focusin', e => { const el = e.target.closest?.('.stk'); el ? show(el) : hide(); });
+  document.addEventListener('scroll', hide, true);
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') hide(); });
+}
+const pressed = (box, attr, val) => box.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset[attr] === val));
+const onPick = (box, attr, fn) => box.addEventListener('click', e => { const b = e.target.closest('button'); if (b && box.contains(b)) { pressed(box, attr, b.dataset[attr]); fn(b.dataset[attr]); } });
+
+async function load(name) {
+  if (INLINE) return INLINE[name] || {};
+  try { const r = await fetch(`data/${name}.json`, {cache: 'no-store'}); return r.ok ? r.json() : {}; } catch { return {}; }
+}
+
+function institutionRows(rows) {
+  const grouped = new Map();
+  for (const row of rows) {
+    if (row.institution === null || row.type === '개인') continue;
+    const name = row.institution ?? row.name;
+    const key = JSON.stringify([row.deal_id, name]);
+    const current = grouped.get(key);
+    if (!current) {
+      grouped.set(key, {...row, name});
+      continue;
+    }
+    for (const field of ['amount', 'amount_first', 'amount_paid', 'share_pct']) {
+      current[field] = current[field] == null || row[field] == null ? null : current[field] + row[field];
+    }
+    if (current.share_pct != null) current.share_pct = Math.round(current.share_pct * 10) / 10;
+    current.amount_table = null;
+  }
+  return [...grouped.values()];
+}
+const unknownManager = '운용사 미확인';
+const institutionLink = name => name === unknownManager ? tag(name, 't-lock')
+  : `<a href="#inv/${encodeURIComponent(name)}"><b>${esc(name)}</b></a>`;
+
+
+// 홈은 월간 동향과 동일한 집계값을 사용한다. 금액 단위는 억원.
+function renderDashboard({M, ev, invs, deals, recent, sample}) {
+  const m = M.mtd || {}, months = (M.rows || []).filter(r => !m.current_month || r.month <= m.current_month);
+  $('lede').textContent = (sample ? '샘플 · ' : '') + (m.day ? m.current_month.replace('-', '.') + '.' + m.day + ' 집계 기준' : '집계 대기');
+  const asOf = m.day && m.current_month ? `${m.current_month}-${String(m.day).padStart(2, '0')}` : null;
+  let lag = 0;   // 기준일 다음 날부터 오늘까지 지난 평일 수 (하루 한 번 수집이면 1까지는 정상)
+  for (let d = asOf && addDays(asOf, 1); d && d <= today; d = addDays(d, 1)) { const w = new Date(d + 'T00:00:00').getDay(); if (w && w < 6) lag++; }
+  $('lede').classList.toggle('stale', lag > 1);
+  if (lag > 1) $('lede').textContent += ` · 수집 지연 (평일 ${lag}일째 갱신 없음)`;
+  const series = [['메자닌 결정','decided','메자닌'],['유상증자 결정','decided','유상증자'],['IPO 상장','ipo','IPO'],['메자닌 납입일 도래','payday','메자닌']];
+  // payday = 납입일이 지난 메자닌(납입 확인 + 예정일 경과·미확인). 사모 CB는 납입 확인 공시가 거의 없어 확인분만 보면 0에 가깝다.
+  const pick = (r, basis, key) => basis !== 'payday' ? r?.[basis]?.[key]
+    : ['paid', 'pending'].reduce((o, b) => { const x = r?.[b]?.[key]; return x ? {amt: (o?.amt || 0) + (x.amt || 0), cnt: (o?.cnt || 0) + (x.cnt || 0)} : o; }, null);
+  function switcher(id, choices, draw, active=0) {
+    const root = $(id);
+    const buttons = choices.map((html, i) => {
+      const button = document.createElement('button');
+      button.innerHTML = html;
+      button.onclick = () => {
+        buttons.forEach(b => b.setAttribute('aria-pressed', String(b === button)));
+        draw(i);
+      };
+      root.append(button);
+      return button;
+    });
+    buttons[active].click();
+  }
+  let selected = 0, range = 12;
+  function chart() {
+    const [,basis,key] = series[selected];
+    const data = months.slice(-range).map(r => ({month:r.month, ...pick(r, basis, key)}));
+    const ceiling = Math.max(1,...data.map(r => r.amt || 0));
+    const step = 10 ** Math.floor(Math.log10(ceiling/3));
+    const tick = Math.max(1,Math.ceil(ceiling/3/step*4)*step/4);
+    const label = d => d.month.replace('-', '년 ')+'월'+(d.month===m.current_month?' '+m.day+'일까지':'')+' · '+fmtE(d.amt || 0)+'원 · '+(d.cnt || 0)+'건';
+    $('trend').innerHTML = '<div class="scale">'+[3,2,1,0].map(i=>'<span>'+ (i?fmtE(i*tick):'0')+'</span>').join('')+'</div><div class="bars"></div>';
+    const bars = $('trend').lastElementChild;
+    function hint(d) { $('monthHint').textContent = d ? label(d) : '집계 자료 없음'; }
+    data.forEach((d,i) => {
+      const b = document.createElement('button');
+      b.setAttribute('aria-label',label(d));
+      b.style.setProperty('--height',100*(d.amt || 0)/(tick*3)+'%');
+      const month = +d.month.slice(-2);
+      b.innerHTML = '<i></i><span>'+(range===24 && i%3 ? '' : month===1?d.month.slice(2,4)+'.01':month+'월')+'</span>';
+      b.onfocus = b.onpointerenter = b.onclick = () => hint(d);
+      b.onblur = () => hint(data.at(-1));
+      bars.append(b);
+    });
+    bars.onpointerleave = () => hint(data.at(-1));
+    hint(data.at(-1));
+  }
+  switcher('metrics',series.map(([title,basis,key])=>{
+    const side = w => basis === 'payday' ? pick({paid: m.paid?.[w], pending: m.pending?.[w]}, 'payday', key) : m[basis]?.[w]?.[key];
+    const c = side('current'), p = side('previous')?.amt;
+    return title+'<strong>'+ (m.day ? fmtE(c?.amt || 0)+'원' : '–')+'</strong><small>전월 동기 '+(p ? pct(((c?.amt || 0)/p-1)*100) : '–')+'</small>';
+  }),i=>{selected=i;chart()});
+  switcher('ranges',['6개월','1년','2년'],i=>{range=[6,12,24][i];chart()},1);
+  const schedule = ev.filter(e=>!e[5] && e[0]>=today && e[0]<=addDays(today,30)).sort((a,b)=>a[0].localeCompare(b[0]));
+  switcher('eventFilter',['전체','청약·상장','납입','기타'],i=>{
+    $('agenda').innerHTML = schedule.filter(e=>!i || i===(['청약','상장'].includes(e[1])?1:e[1]==='납입'?2:3)).slice(0,5).map(([date,type,cls,name,detail])=>
+      `<div class="entry"><time>${date===today?'오늘':md(date)}</time><div><b>${esc(name)}</b><small>${esc(detail)}</small></div>${tag(type,cls)}</div>`).join('') || '<p class="sub">앞으로 30일간 예정된 일정이 없어요.</p>';
+  });
+  $('filings').innerHTML = recent.slice(0,6).map(d=>
+    `<a class="filing" href="#deal/${encodeURIComponent(d.id)}"><time>${md(d.last_rcept_dt)}</time><b>${esc(d.corp_name)}</b><span>${esc(d.product)}</span><strong>${d.amount==null?'–':fmtE(d.amount/1e8)+'원'}</strong>${tag(d.status==='철회'?'철회':d.revisions||d.first_is_correction?'정정':'신규',d.status==='철회'?'t-list':d.revisions||d.first_is_correction?'t-lock':'t-mez')}</a>`).join('') || '<p class="sub">최근 2주간 공시가 없어요.</p>';
+  const eligible = new Set(deals.filter(d=> d.group==='메자닌' && d.status!=='철회' && decDt(d)>=addDays(today,-29) && decDt(d)<=today).map(d=>d.id));
+  const kinds = [['전체', () => true], ['운용사·증권사', t => ['운용사','증권사','금융기관','캐피탈'].includes(t)],
+                 ['조합·펀드', t => ['펀드','신기사 조합','조합·펀드','VC','VC 조합'].includes(t)], ['SPC·법인', t => t === '일반법인']];
+  switcher('leaderFilter', kinds.map(k => k[0]), i => {
+    const totals = new Map();
+    for(const v of invs) if(eligible.has(v.deal_id) && v.name!==unknownManager && v.amount>0 && kinds[i][1](v.type))
+      totals.set(v.name,(totals.get(v.name)||0)+v.amount);
+    $('leaders').innerHTML = [...totals].sort((a,b)=>b[1]-a[1]).slice(0,6).map(([name,value],j)=>
+      `<a class="leader" href="#inv/${encodeURIComponent(name)}"><em>${j+1}</em><b>${esc(name)}</b><strong>${fmtE(value/1e8)}원</strong></a>`).join('') || '<p class="sub">확인된 배정 내역이 없어요.</p>';
+  });
+}
+
+function start([ipo, dealsF, invF, mo, issues, news, status, px, lockups, firstday]) {
+  PX = px || {}; FD = firstday || {}; initTip();
+  const curVsOffer = l => { const c = (PX.items || {})[l.stock_code || (PX.by_name || {})[l.name]]?.close; return c && l.offer && l.date <= today ? +((c / l.offer - 1) * 100).toFixed(1) : null; };
+  const deals = dealsF.deals || [], invs = institutionRows(invF.rows || []);
+  const invBy = {}; invs.forEach(v => (invBy[v.deal_id] ||= []).push(v));
+  // 상장 후 주가는 KRX 자료에서 붙인다 (공시에는 없음)
+  (ipo.listings || []).forEach(l => { l.open_vs_offer_pct ??= FD[l.name]?.open_vs_offer_pct ?? null; l.vs_offer_pct ??= curVsOffer(l); });
+  const fcBy = Object.fromEntries((ipo.forecasts || []).map(f => [f.name, f]));
+  const sample = dealsF.sample;
+
+  // 수집 상태
+  const srcName = { ipo: '공모주', dart: 'DART', krx: '주가', news: '뉴스' };
+  $('status').innerHTML = Object.entries(srcName).map(([k, n]) => {
+    const s = (status || {})[k] || {};
+    const okTxt = s.last_success ? `${s.last_success.slice(5,16).replace('T',' ').replace('-','/')}` : '아직 없음';
+    const bad = s.ok === false;
+    return `<span class="${bad ? 'bad' : ''}">${esc(n)} 마지막 정상 수집 ${esc(okTxt)}${bad && s.message ? ` · ${esc(s.message)}` : ''}</span>`;
+  }).join('');
+
+  /* ---------- 일정 (홈·캘린더 공용) ---------- */
+  const ev = [];
+  (ipo.subscriptions || []).forEach(x => { ev.push([x.start, '청약', 't-ipo', x.name, `밴드 ${won(x.band_low)}~${won(x.band_high)}원${x.spac ? ' · 스팩' : ''}`]); if (x.end !== x.start) ev.push([x.end, '청약', 't-ipo', x.name, '청약 마감']); });
+  (ipo.listings || []).forEach(l => {
+    ev.push([l.date, '상장', 't-list', l.name, `공모가 ${won(l.offer)}원`]);
+    if (l.spac || /스팩/.test(l.name)) return;
+    const conf = (lockups || {})[l.name];
+    if (conf?.rows?.length) {   // 증권발행실적보고서에서 확인된 기간별 배정 주식 수
+      const ls = (PX.items || {})[l.stock_code || (PX.by_name || {})[l.name]]?.listed_shares;
+      conf.rows.forEach(r => ev.push([r.release_date, '확약 해제', 't-lock', l.name, `${r.period} 확약 ${won(r.shares)}주 해제${ls ? ` · 상장주식의 ${(r.shares / ls * 100).toFixed(1)}%` : ''}`]));
+      return;
+    }
+    const lk = fcBy[l.name]?.lockup_pct;   // 물량을 모르면 '추정'으로만, 캘린더 필터를 켰을 때만 보인다
+    [[15, 0, '15일'], [0, 1, '1개월'], [0, 3, '3개월'], [0, 6, '6개월']].forEach(([d, m, lab]) => ev.push([addDays(l.date, d, m), '확약 해제(추정)', 't-lock', l.name, `${lab} 확약 해제 추정 · 물량 미확인${lk != null ? ` · 확약 신청률 ${lk}%` : ''}`, true]));
+  });
+  deals.filter(d => d.status !== '철회').forEach(d => {
+    if (d.pay_date) ev.push([d.pay_date, '납입', 't-mez', d.corp_name, `${d.product} ${eok(d.amount)}억${d.postponed ? ' · 연기됨' : ''}`]);
+    if (d.conv_start) ev.push([d.conv_start, '전환청구', 't-mez', d.corp_name, `${d.product} 전환·행사 시작 · ${won(d.conv_price)}원`]);
+    (d.puts || []).forEach(p => { ev.push([p.start, '풋옵션', 't-put', d.corp_name, `${d.product} 풋 청구 시작 (마감 ${md(p.end)})`]); ev.push([p.end, '풋옵션', 't-put', d.corp_name, `${d.product} 풋 청구 마감`]); });
+    if (d.sub_date) ev.push([d.sub_date, '청약', 't-ipo', d.corp_name, `유상증자 청약 · ${d.product}${d.issue_price ? ` · ${won(d.issue_price)}원` : ''}`]);
+    (d.refixes || []).forEach(r => r.apply_date && ev.push([r.apply_date, '전환가 조정', 't-put', d.corp_name, `${d.product} ${won(r.before)} → ${won(r.after)}원 적용`]));
+  });
+  const wd = s => '일월화수목금토'[new Date(+s.slice(0,4), +s.slice(5,7) - 1, +s.slice(8,10)).getDay()];
+  const evHTML = (list, days, max) => {
+    const end = addDays(today, days), by = {};
+    list.filter(e => e[0] >= today && e[0] <= end).sort((a, b) => a[0].localeCompare(b[0])).slice(0, max || 1e9).forEach(e => (by[e[0]] ||= []).push(e));
+    return Object.entries(by).map(([d, l]) => `<div class="ev"><time>${md(d)}<small>${d === today ? '오늘' : wd(d) + '요일'}</small></time><ul>${l.map(e => `<li>${tag(e[1], e[2])}${stk(e[3])}<span class="est">${esc(e[4])}</span></li>`).join('')}</ul></div>`).join('') || '<p class="sub">잡힌 일정이 없습니다.</p>';
+  };
+
+  /* ---------- 홈 ---------- */
+  const M = (mo.official || {}), mtd = M.mtd || {};
+  const recent = deals.filter(d => d.last_rcept_dt >= addDays(today, -14)).sort((a, b) => b.last_rcept_dt.localeCompare(a.last_rcept_dt));
+  renderDashboard({M, ev, invs, deals, recent, sample});
+  const chg = c => { const f = v => typeof v === 'number' ? (v > 1e6 ? eok(v) + '억' : won(v)) : /^\d{4}-/.test(v) ? md(v) : esc(v); return `${esc(c.field)} ${f(c.before)} → ${f(c.after)}`; };
+  const rowR = d => `<tr data-id="${esc(d.id)}"><td>${md(d.last_rcept_dt)}</td><td>${stk(d.corp_name, d.stock_code)}</td><td>${esc(d.product)}</td><td>${d.status === '철회' ? tag('철회', 't-list') : d.first_is_correction ? tag('기존 회차 정정', 't-lock') : d.revisions ? tag('정정 ' + d.revisions, 't-lock') : tag('신규', 't-mez')}</td><td>${d.changes?.length ? d.changes.map(chg).join(' · ') : d.status === '철회' || d.revisions || d.first_is_correction ? (dart(d.last_rcept_no) ? src(d.last_rcept_no, d.status === '철회' ? '철회 원문' : '정정 원문') : '원문 확인') : d.amount != null ? `${eok(d.amount)}억` : '<span class="est">금액 미확인</span>'}</td></tr>`;
+  const quiet = d => d.status !== '철회' && !d.changes?.length && (d.revisions || d.first_is_correction);
+  const shown = recent.filter(d => !quiet(d)), folded = recent.filter(quiet);
+  $('recent').tBodies[0].innerHTML = shown.map(rowR).join('')
+    + (folded.length ? `<tr class="fold"><td colspan="5"><button type="button" id="recentMore">바뀐 항목을 못 읽은 정정 ${folded.length}건 펼치기</button></td></tr>` + folded.map(d => rowR(d).replace('<tr ', '<tr hidden class="folded" ')).join('') : '')
+    || '<tr><td colspan="5">최근 공시가 없습니다.</td></tr>';
+  $('recentMore')?.addEventListener('click', e => { e.stopPropagation(); $('recent').querySelectorAll('tr.folded').forEach(t => t.hidden = !t.hidden); e.target.textContent = e.target.textContent.includes('펼치기') ? '접기' : `바뀐 항목을 못 읽은 정정 ${folded.length}건 펼치기`; });
+  /* ---------- 한눈에 보기 (섹션별 표 + 규칙으로 만든 한 줄 요약, AI 아님) ---------- */
+  {
+    const d10 = addDays(today, -10), d14 = addDays(today, -14), live = d => d.status !== '철회';
+    const byDec = (a, b) => (decDt(b) || '').localeCompare(decDt(a) || '') || (b.amount || 0) - (a.amount || 0);
+    const pick = g => deals.filter(d => d.group === g && !d.first_is_correction && live(d) && (decDt(d) || '') >= d10).sort(byDec);
+    const mezL = pick('메자닌'), riL = pick('유상증자');
+    const tot = l => l.reduce((a, d) => a + (d.amount || 0), 0) / 1e8;
+    const big = l => [...l].sort((a, b) => (b.amount || 0) - (a.amount || 0))[0];
+    const ym = s => s ? `${s.slice(0, 4)}.${s.slice(5, 7)}` : '';
+    const mezSum = d => {
+      if (!d) return '';
+      const iv = (invBy[d.id] || []).filter(v => v.amount && v.name !== unknownManager).sort((a, b) => b.amount - a.amount);
+      const bits = [
+        d.coupon != null || d.ytm != null ? `표면 ${d.coupon ?? '–'}% · 만기 ${d.ytm ?? '–'}%` : '',
+        d.refix_floor ? `리픽싱 하한 ${won(d.refix_floor)}원${d.refix_room_pct != null ? `(전환가 대비 -${d.refix_room_pct}%)` : ''}` : d.conv_price ? '리픽싱 하한 정보 없음' : '',
+        d.puts?.length ? `풋 ${ym(d.puts[0].start)}부터` : '',
+        d.call_pct != null ? `콜 ${d.call_pct}%` : '',
+        iv.length ? `최대 기관 배정( ${iv[0].name} ${eok(iv[0].amount)}억)` : '',
+        d.parity != null ? `패리티 ${d.parity}%` : ''];
+      return `<b>${esc(d.corp_name)} ${serNo(d) ? serNo(d) + '회 ' : ''}${esc(d.product)} ${eok(d.amount)}억</b>${esc(bits.filter(Boolean).join(' · '))}`;
+    };
+    const riSum = d => {
+      if (!d) return '';
+      const bits = [incPct(d) != null ? `증자비율 ${incPct(d)}%` : '', d.discount_pct != null ? `할인율 ${d.discount_pct}%` : '', d.issue_price ? `발행가 ${won(d.issue_price)}원` : '', d.sub_date ? `청약 ${md(d.sub_date)}` : '', d.pay_date ? `납입 ${md(d.pay_date)}` : ''];
+      return `<b>${esc(d.corp_name)} ${esc(d.product)} ${eok(d.amount)}억</b>${esc(bits.filter(Boolean).join(' · '))}`;
+    };
+    const fc = [...(ipo.forecasts || [])].filter(f => !f.spac).sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+    const ipoSum = f => { if (!f) return ''; const bp = bandPos(f); return `<b>${esc(f.name)} 확정가 ${won(f.final_price)}원${bp ? ` (${bp[0]})` : ''}</b>${esc([f.inst_ratio != null ? `기관경쟁률 ${Math.round(f.inst_ratio).toLocaleString('ko-KR')}:1` : '', f.lockup_pct != null ? `확약 ${f.lockup_pct}%` : '', f.amount_mil != null ? `공모 ${(f.amount_mil / 100).toFixed(0)}억` : ''].filter(Boolean).join(' · '))}`; };
+    const refs = deals.flatMap(d => (d.refixes || []).filter(r => (r.date || '') >= d14).map(r => ({ d, r }))).sort((a, b) => (b.r.date || '').localeCompare(a.r.date || ''));
+    const chgPct = r => r.before && r.after ? +((r.after / r.before - 1) * 100).toFixed(1) : null;
+    const refSum = x => x ? `<b>${esc(x.d.corp_name)} ${serNo(x.d) ? serNo(x.d) + '회 ' : ''}${esc(x.d.product)} 전환가 ${won(x.r.before)} → ${won(x.r.after)}원 (${pct(chgPct(x.r))})</b>${esc([x.r.apply_date ? `적용 ${md(x.r.apply_date)}` : '', x.d.parity != null ? `조정 후 패리티 ${x.d.parity}%` : '', x.r.reason || ''].filter(Boolean).join(' · '))}` : '';
+    const box = (title, sub, head, cnt, summary, cols, rows, more) => `<section class="band"><div class="ctl"><h2>${esc(title)}</h2><a href="${more}">전체 보기</a></div><p class="sub">${esc(sub)} · ${head}</p>${summary ? `<div class="sum">${summary}</div>` : ''}<div class="scroll"><table class="stack click"><thead><tr>${cols.map(c => `<th class="${/억|비율|가|회차|률|%/.test(c) ? 'n' : ''}">${esc(c)}</th>`).join('')}</tr></thead><tbody>${rows || `<tr><td colspan="${cols.length}">해당 기간 없음</td></tr>`}</tbody></table></div></section>`;
+    $('glance').innerHTML =
+      box('메자닌 발행 결정', '결정일 최근 10일, 기존 회차 정정 제외', `${mezL.length}건 · ${fmtE(tot(mezL))}`, mezL.length, mezSum(big(mezL)),
+        ['결정일', '회사', '회차·종류', '금액(억)', '콜비율'],
+        mezL.slice(0, 12).map(d => `<tr data-id="${esc(d.id)}"><td>${md(decDt(d))}</td><td>${stk(d.corp_name, d.stock_code)}</td><td class="n">${serNo(d) ? serNo(d) + '회 ' : ''}${esc(d.product)}</td><td class="n">${eok(d.amount)}</td><td class="n">${d.call_pct != null ? d.call_pct + '%' : '–'}</td></tr>`).join(''), '#deals')
+      + box('유상증자 결정', '결정일 최근 10일 · 공모·종류주·소액공모', `${riL.length}건 · ${fmtE(tot(riL))}`, riL.length, riSum(big(riL)),
+        ['결정일', '회사', '방식', '금액(억)', '증자비율'],
+        riL.slice(0, 12).map(d => `<tr data-id="${esc(d.id)}"><td>${md(decDt(d))}</td><td>${stk(d.corp_name, d.stock_code)}</td><td>${esc(d.product.replace('주주배정후 실권주 일반공모', '실권주 일반공모'))}${d.small_offering ? '·소액' : ''}</td><td class="n">${eok(d.amount)}</td><td class="n">${incPct(d) != null ? incPct(d) + '%' : '–'}</td></tr>`).join(''), '#deals')
+      + box('IPO 수요예측·상장', '최근 수요예측, 스팩 제외', `${fc.length}건`, fc.length, ipoSum(fc[0]),
+        ['예측일', '종목', '확정가 위치', '기관경쟁률', '첫날 종가/공모'],
+        fc.slice(0, 10).map(f => { const bp = bandPos(f), l = (ipo.listings || []).find(x => x.name === f.name); return `<tr><td>${md(f.date)}</td><td>${stk(f.name, f.stock_code)}${l ? ` <span class="est">상장 ${md(l.date)}</span>` : ''}</td><td>${bp ? `<span class="${bp[1]}">${bp[0]}</span>` : '–'}</td><td class="n">${f.inst_ratio != null ? Math.round(f.inst_ratio).toLocaleString('ko-KR') + ':1' : '–'}</td><td class="n">${pct(FD[f.name]?.close_vs_offer_pct)}</td></tr>`; }).join(''), '#deals')
+      + box('리픽싱 (전환가 조정)', '공시일 최근 14일, DART 전환가액 조정 공시', `${refs.length}건`, refs.length, refSum(refs[0]),
+        ['공시일', '회사', '회차', '조정 전 → 후', '변동'],
+        refs.slice(0, 12).map(x => `<tr data-id="${esc(x.d.id)}"><td>${md(x.r.date)}</td><td>${stk(x.d.corp_name, x.d.stock_code)}</td><td class="n">${serNo(x.d) ? serNo(x.d) + '회' : '–'}</td><td class="n">${won(x.r.before)} → ${won(x.r.after)}</td><td class="n ${chgPct(x.r) > 0 ? 'up' : 'dn'}">${pct(chgPct(x.r))}</td></tr>`).join(''), '#calendar');
+    $('glance').addEventListener('click', e => { const tr = e.target.closest('tr[data-id]'); if (tr && !e.target.closest('a')) openDetail(tr.dataset.id); });
+  }
+
+  /* ---------- 전체 검색 ---------- */
+  {
+    const ix = [];
+    const seen = new Set(), add = (k, label, sub, href) => { if (!seen.has(k)) { seen.add(k); ix.push({ t: label.toLowerCase(), label, sub, href }); } };
+    deals.forEach(d => add('d' + d.id, `${d.corp_name} ${serNo(d) ? serNo(d) + '회 ' : ''}${d.product}`, `${d.group} · ${eok(d.amount)}억 · ${(decDt(d) || d.first_rcept_dt || '').replaceAll('-', '.')}`, '#deal/' + encodeURIComponent(d.id)));
+    invs.filter(v => v.name !== unknownManager).forEach(v => add('i' + v.name, v.name, '인수 기관', '#inv/' + encodeURIComponent(v.name)));
+    [...(ipo.subscriptions || []), ...(ipo.forecasts || []), ...(ipo.listings || [])].forEach(x => add('p' + x.name, x.name, '공모주', '#deals'));
+    const gq = $('gq'), gres = $('gres');
+    const show = () => {
+      const t = gq.value.trim().toLowerCase();
+      if (!t) { gres.hidden = true; return; }
+      const hit = ix.filter(x => x.t.includes(t)).slice(0, 20);
+      gres.innerHTML = hit.map(x => `<li><a href="${x.href}"><span>${esc(x.label)}</span><span class="est">${esc(x.sub)}</span></a></li>`).join('') || '<li><a href="#deals"><span>결과 없음</span></a></li>';
+      gres.hidden = false;
+    };
+    gq.addEventListener('input', show);
+    gq.addEventListener('focus', show);
+    gres.addEventListener('click', () => { gres.hidden = true; gq.value = ''; });
+    document.addEventListener('click', e => { if (!e.target.closest('.gs')) gres.hidden = true; });
+    gq.addEventListener('keydown', e => { if (e.key === 'Escape') { gres.hidden = true; gq.blur(); } if (e.key === 'Enter' && !gres.hidden) { e.preventDefault(); gres.querySelector('a')?.click(); } });
+  }
+
+  $('recent').addEventListener('click', e => { const tr = e.target.closest('tr[data-id]'); if (tr && !e.target.closest('a')) openDetail(tr.dataset.id); });
+
+  /* ---------- 발행 목록 ---------- */
+  let tab = 'mezz', prod = '', q = '', st = '';
+  const mezCols = ['결정일', '회사', '회차', '상품', '금액(억)', '전환·행사가', '패리티', '리픽싱 하한', '콜비율', '상태', '인수자', '정정'];
+  const rightsCols = ['결정일', '회사', '방식', '조달액(억)', '신주(주)', '증자비율', '발행가', '할인율', '청약일', '납입일', '상태'];
+  const invCols = ['인수 기관', '유형', '인수액(억)', '회사', '상품', '근거 공시'];
+  const managers = d => [...new Set((invBy[d.id] || []).map(v => v.name))];
+  const match = (d, extra) => !q || [d.corp_name, ...(extra || [])].join(' ').toLowerCase().includes(q.toLowerCase());
+  const thead = cols => `<tr>${cols.map(c => `<th class="${/억|가|패리티|하한|신주|할인|건수|비율|회차/.test(c) ? 'n' : ''}">${esc(c)}</th>`).join('')}</tr>`;
+  const statusTag = d => ({ '철회': tag('철회', 't-list'), '납입 확인': tag('납입 확인', 't-mez'), '납입 미확인': tag('납입 미확인', 't-lock') })[d.status] || tag(d.status || '결정', 't-ipo');
+  function renderDeals() {
+    $('dealBox').hidden = false; $('ipoBox').hidden = tab !== 'ipo'; $('dealBox').hidden = tab === 'ipo';
+    if (tab === 'ipo') { $('detail').hidden = true; return; }
+    const T = $('dealTable');
+    T.dataset.mode = tab;
+    $('stSel').hidden = tab === 'inv';
+    if (tab === 'inv') {
+      $('prodSel').innerHTML = '';
+      const rows = invs.filter(v => !q || [v.name, v.corp_name].join(' ').toLowerCase().includes(q.toLowerCase()));
+      const agg = Object.create(null); rows.forEach(v => { const a = agg[v.name] ||= { m: v.name, type: v.type, deals: new Set(), amt: 0, corps: new Set() }; a.deals.add(v.deal_id); a.amt += v.amount || 0; a.corps.add(v.corp_name); });
+      const ranked = Object.values(agg).filter(a => a.m !== unknownManager).sort((a, b) => b.deals.size - a.deals.size || b.amt - a.amt);
+      const un = agg[unknownManager];
+      T.tHead.innerHTML = thead(invCols);
+      T.tBodies[0].innerHTML = rows.map(v => `<tr data-id="${esc(v.deal_id)}"><td>${institutionLink(v.name)}</td><td>${tag(v.type)}</td><td class="n">${eok(v.amount)}</td><td>${esc(v.corp_name)}</td><td>${esc(v.product)}</td><td>${link('원문', dart(v.rcept_no))}</td></tr>`).join('') || '<tr><td colspan="6">인수자 정보가 없습니다.</td></tr>';
+      $('dealNote').innerHTML = `<b>자주 참여한 기관</b> · ${ranked.slice(0, 10).map(a => `${esc(a.m)} ${a.deals.size}건 ${fmtE(a.amt / 1e8)}`).join(' · ') || '없음'}${un ? ` · 운용사 미확인 ${un.deals.size}건 ${fmtE(un.amt / 1e8)}은 순위에서 뺌` : ''}`;
+      return;
+    }
+    const grp = tab === 'mezz' ? '메자닌' : '유상증자';
+    const base = deals.filter(d => d.group === grp);
+    const prods = [...new Set(base.map(d => d.product))];
+    if (grp === '유상증자' && base.some(d => d.small_offering)) prods.push('소액공모');
+    $('prodSel').innerHTML = ['', ...prods].map(p => `<button data-p="${esc(p)}" aria-pressed="${p === prod}">${esc(p || '전체')}</button>`).join('');
+    const rows = base.filter(d => (!prod || d.product === prod || prod === '소액공모' && d.small_offering) && (!st || d.status === st) && match(d, (invBy[d.id] || []).flatMap(v => [v.name])));
+    if (grp === '메자닌') {
+      T.tHead.innerHTML = thead(mezCols);
+      T.tBodies[0].innerHTML = rows.map(d => `<tr data-id="${esc(d.id)}"><td>${md(decDt(d) || d.first_rcept_dt)}${decDt(d) && decDt(d).slice(0, 4) !== today.slice(0, 4) ? `<small class="est">${decDt(d).slice(0, 4)}</small>` : ''}</td><td>${stk(d.corp_name, d.stock_code)}</td><td class="n">${serNo(d) ? serNo(d) + '회' : '–'}</td><td>${esc(d.product)}${oldTag(d)}</td><td class="n">${eok(d.amount)}</td><td class="n">${won(d.conv_price)}</td><td class="n ${d.parity >= 100 ? 'up' : d.parity != null ? 'dn' : ''}">${d.parity ?? '–'}</td><td class="n">${d.refix_floor ? won(d.refix_floor) + (d.refix_room_pct != null ? ` (-${d.refix_room_pct}%)` : '') : '–'}</td><td class="n">${d.call_pct != null ? d.call_pct + '%' : '–'}</td><td>${statusTag(d)}${d.postponed ? ' ' + tag('연기', 't-lock') : ''}</td><td><span class="deal-managers">${esc(managers(d).join(', ') || '–')}</span></td><td>${d.revisions || ''}</td></tr>`).join('') || '<tr><td colspan="12">조건에 맞는 거래가 없습니다.</td></tr>';
+    } else {
+      T.tHead.innerHTML = thead(rightsCols);
+      T.tBodies[0].innerHTML = rows.map(d => `<tr data-id="${esc(d.id)}"><td>${md(decDt(d) || d.first_rcept_dt)}</td><td>${stk(d.corp_name, d.stock_code)}</td><td>${esc(d.product)}${d.small_offering ? ' ' + tag('소액공모', 't-lock') : ''}${oldTag(d)}</td><td class="n">${eok(d.amount)}</td><td class="n">${won(d.new_shares)}</td><td class="n">${incPct(d) != null ? incPct(d) + '%' : '–'}</td><td class="n">${won(d.issue_price)}</td><td class="n">${d.discount_pct != null ? d.discount_pct + '%' : '–'}</td><td>${md(d.sub_date)}</td><td>${md(d.pay_date)}</td><td>${statusTag(d)}</td></tr>`).join('') || '<tr><td colspan="11">조건에 맞는 거래가 없습니다. 제3자배정 보통주 유상증자는 범위에서 뺍니다.</td></tr>';
+    }
+    $('dealNote').textContent = `${rows.length}건${sample ? ' · 샘플 데이터' : ''} · 행을 누르면 발행조건, 인수자, 정정 이력, 원문을 한 화면에서 봅니다.`;
+  }
+  function openDetail(id) { popup.open(id); }
+  onPick($('dealTab'), 't', v => { tab = v; prod = ''; $('detail').hidden = true; renderDeals(); });
+  onPick($('prodSel'), 'p', v => { prod = v; renderDeals(); });
+  $('q').addEventListener('input', e => { q = e.target.value.trim(); renderDeals(); });
+  $('stSel').addEventListener('change', e => { st = e.target.value; renderDeals(); });
+  $('dealTable').addEventListener('click', e => { const tr = e.target.closest('tr[data-id]'); if (tr && !e.target.closest('a')) openDetail(tr.dataset.id); });
+  renderDeals();
+
+  /* ---------- 거래 생애·오늘 달라진 딜·인수자 이력 (공용 도구) ---------- */
+  const byId = Object.fromEntries(deals.map(d => [d.id, d]));
+  const popup = setupDealPopup({byId, invBy, esc, won, serNo, decDt, dart, unknownManager});
+  const fv = (k, v) => v == null ? '–' : typeof v === 'number' ? (v >= 1e7 ? fmtE(v / 1e8) : won(v) + (k === 'shares' ? '주' : k === 'conv_price' || k === 'issue_price' ? '원' : '')) : /^\d{4}-\d{2}-\d{2}$/.test(v) ? md(v) : esc(v);
+  const chgRow = c => `<li><span class="k">${esc(c.field)}</span> ${fv(c.key, c.before)} <span class="arr">→</span> <b>${fv(c.key, c.after)}</b>${c.key === 'shares' && c.before ? ` <span class="up">(+${((c.after / c.before - 1) * 100).toFixed(1)}%)</span>` : ''}</li>`;
+  const invRow = x => `<li><span class="k">인수자 ${esc(x.kind)}</span> ${institutionLink(x.institution || (/신탁|펀드|수탁/.test(x.name) ? unknownManager : x.name))} ${x.kind === '금액 변경' ? `${fv('a', x.before)} <span class="arr">→</span> <b>${fv('a', x.after)}</b>` : x.kind === '빠짐' ? (x.before ? fv('a', x.before) : '') : `<b>${fv('a', x.after)}</b>`}</li>`;
+  const nextCheck = d => (d.schedule || []).find(s => s.date >= today);
+  const exTag = d => d.example ? tag('예시', 't-lock') : '';
+  const dealLink = (d, txt) => `<a href="#deal/${encodeURIComponent(d.id)}">${txt ?? esc(d.corp_name + ' ' + d.product)}</a>`;
+  const invRows = invs.map(v => ({ ...v, d: byId[v.deal_id] })).filter(v => v.d);
+  const confirmed = v => v.manager && v.manager !== '미확인';
+  const year1 = addDays(today, -365);
+  async function evidence(no) {
+    if (!no) return null;
+    if (INLINE) return (INLINE.evidence || {})[no] || null;
+    try { const r = await fetch(`data/evidence/${encodeURIComponent(no)}.json`); return r.ok ? r.json() : null; } catch { return null; }
+  }
+
+  /* 홈: 오늘 달라진 딜 */
+  const changeDays = [...new Set([...deals.flatMap(d => (d.filings || []).map(f => f.rcept_dt)), ...deals.map(d => d.withdrawn_dt), ...(ipo.forecasts || []).map(f => (f.seen_at || '').slice(0, 10))].filter(x => x && x <= today))].sort();
+  const refDay = changeDays.includes(today) ? today : changeDays[changeDays.length - 1];
+  const kindOf = (d, f) => f.type === '가격 조정' ? ['전환가 조정', 't-put'] : f.type === '발행가 확정' ? ['유증 발행가 확정', 't-ipo'] : f.type === '신고서 정정' ? ['유증 신고서 정정', 't-ipo']
+    : f.type === '최초 결정' ? [d.group === '메자닌' ? `${d.product} 신규 결정` : '유증 신규 결정', 't-mez']
+    : (f.investor_changes?.length || f.changes.some(c => c.key === 'pay_date')) ? [`${d.product} 인수자·납입일 변경`, 't-lock'] : [`${d.product} 조건 정정`, 't-lock'];
+  const cards = [];
+  deals.forEach(d => (d.filings || []).filter(f => f.rcept_dt === refDay).forEach(f => {
+    const [k, cls] = kindOf(d, f), nc = nextCheck(d);
+    let body = (f.changes || []).map(chgRow).join('') + (f.investor_changes || []).filter(x => x.institution !== null).map(invRow).join('');
+    if (f.type === '최초 결정') body = `<li><span class="k">금액</span> <b>${fv('a', d.amount)}</b></li>${d.conv_price ? `<li><span class="k">전환·행사가</span> <b>${won(d.conv_price)}원</b></li>` : ''}${d.investor_count ? `<li><span class="k">인수자</span> ${d.investor_count}곳</li>` : ''}`;
+    if (f.type === '가격 조정' && f.apply_date) body += `<li><span class="k">적용일</span> ${md(f.apply_date)}</li>`;
+    if (f.type === '발행가 확정' && d.sub_date) body += `<li><span class="k">구주주 청약</span> ${md(d.sub_date)}</li>`;
+    if (f.changes?.some(c => c.key === 'pay_date') && d.postpone_count) body += `<li><span class="k">연기 횟수</span> 이번 회차 <b>${d.postpone_count}회째</b></li>`;
+    if (!body) body = '<li class="est">바뀐 값은 원문에서 확인 (정형 데이터상 차이 없음)</li>';
+    cards.push({ k, cls, html: `<div class="card go" data-href="#deal/${encodeURIComponent(d.id)}" tabindex="0"><div class="ch">${tag(k, cls)} ${exTag(d)}<b>${esc(d.corp_name)}</b><span class="est">${esc(f.type)}</span></div><ul>${body}</ul><p class="nx">${nc ? `다음 확인 <b>${md(nc.date)}</b> ${esc(nc.label)}` : '남은 일정 없음'}</p></div>` });
+  }));
+  deals.filter(d => d.withdrawn_dt === refDay).forEach(d => cards.push({ k: '철회', cls: 't-list', html: `<div class="card go" data-href="#deal/${encodeURIComponent(d.id)}" tabindex="0"><div class="ch">${tag('철회', 't-list')}<b>${esc(d.corp_name)}</b><span class="est">${esc(d.product)}</span></div><ul><li><span class="k">금액</span> ${fv('a', d.amount)} 철회</li></ul></div>` }));
+  const subBy = Object.fromEntries((ipo.subscriptions || []).map(s => [s.name, s]));
+  (ipo.forecasts || []).filter(f => (f.seen_at || '').slice(0, 10) === refDay).forEach(f => {
+    const pos = f.final_price == null ? '–' : f.final_price > f.band_high ? '밴드 상단 초과' : f.final_price === f.band_high ? '밴드 상단' : f.final_price < f.band_low ? '밴드 하단 미만' : f.final_price === f.band_low ? '밴드 하단' : '밴드 안';
+    const s = subBy[f.name];
+    cards.push({ k: '수요예측 결과', cls: 't-ipo', html: `<div class="card"><div class="ch">${tag('IPO 수요예측 결과', 't-ipo')}${stk(f.name, f.stock_code)}</div><ul><li><span class="k">확정가</span> <b>${won(f.final_price)}원</b> (${pos}, 밴드 ${won(f.band_low)}~${won(f.band_high)})</li><li><span class="k">기관경쟁률</span> ${f.inst_ratio != null ? Math.round(f.inst_ratio).toLocaleString('ko-KR') + ':1' : '–'}</li><li><span class="k">확약 신청률</span> ${f.lockup_pct != null ? f.lockup_pct + '%' : '–'}</li></ul><p class="nx">${s ? `다음 확인 <b>${md(s.start)}</b> 일반청약 시작` : '청약 일정 확인 전'}</p></div>` });
+  });
+  $('todayTitle').textContent = refDay === today ? `오늘 달라진 딜 · ${md(today)}` : `최근 달라진 딜 · ${md(refDay || today)}`;
+  $('todayNote').textContent = (refDay === today ? '' : '오늘은 아직 변경 공시가 없어 가장 최근 변경일을 보여 줍니다. ') + '공시 제목 대신 무엇이 바뀌었는지(변경 전 → 후)와 다음에 확인할 날짜를 보여 줍니다. 카드를 누르면 그 회차의 전체 생애를 봅니다.';
+  const order = ['인수자', '전환가', '발행가', '수요예측', '신규', '정정', '철회'];
+  const goCard = e => { const c = e.target.closest('.go'); if (c && !e.target.closest('a') && (e.type === 'click' || e.key === 'Enter')) openDetail(decodeURIComponent(c.dataset.href.slice(6))); };
+  $('today').addEventListener('click', goCard); $('today').addEventListener('keydown', goCard);
+  $('today').innerHTML = cards.sort((a, b) => order.findIndex(o => a.k.includes(o)) - order.findIndex(o => b.k.includes(o))).map(c => c.html).join('') || '<p class="sub">변경된 거래가 없습니다.</p>';
+
+  const payTxt = d => d.paid_confirmed ? `확인 · ${d.paid_confirmed.source}${d.paid_confirmed.date ? ` (${d.paid_confirmed.date})` : ''}` : d.status === '납입 미확인' ? '납입예정일 경과, 납입 근거 없음 (실적 제외)' : d.status === '철회' ? '철회' : '납입 전';
+  /* 거래 생애 페이지 */
+  function renderLife(id) {
+    const d = byId[id];
+    if (!d) { $('life').innerHTML = '<p class="sub">거래를 찾지 못했습니다.</p>'; return; }
+    const iv = (invBy[d.id] || []);
+    const nc = nextCheck(d);
+    const mez = d.group === '메자닌';
+    const outstanding = d.refixes?.length ? d.refixes[d.refixes.length - 1].outstanding : d.amount;
+    const potShares = mez && d.conv_price && outstanding ? Math.floor(outstanding / d.conv_price) : null;
+    const k = (lab, v, sub) => `<div class="kpi"><span>${esc(lab)}</span><b>${v}</b>${sub ? `<span>${sub}</span>` : ''}</div>`;
+    const kpis = [k('발행액', fv('a', d.amount), d.amount == null ? '금액 확인 전' : d.amount_first && d.amount_first !== d.amount ? `최초 결정 ${fv('a', d.amount_first)}` : '최초 결정과 같음')];
+    if (mez) kpis.push(k('현재 전환·행사가', d.conv_price ? won(d.conv_price) + '원' : '–', d.conv_price_issue && d.conv_price_issue !== d.conv_price ? `발행 시 ${won(d.conv_price_issue)}원 · 조정 ${d.refixes.length}회` : `리픽싱 하한 ${d.refix_floor ? won(d.refix_floor) + '원' : '–'}`),
+      k('전환 가능 주식 수', potShares ? won(potShares) + '주' : '–', d.parity != null ? `패리티 ${d.parity}%${d.parity_ref && d.product === 'EB' ? ` (${esc(d.parity_ref)} 종가)` : ''}` : d.product === 'EB' && !d.exchange_target?.self ? '교환대상 확인 전이라 패리티 공란' : '미전환 잔액 ÷ 현재 전환가'));
+    else kpis.push(k('발행가', d.issue_price ? won(d.issue_price) + '원' : '–', d.issue_price_first && d.issue_price_first !== d.issue_price ? `예정 ${won(d.issue_price_first)}원` : ''),
+      k('할인율', d.discount_disclosed != null ? d.discount_disclosed + '%' : '–', `공시상 · 청약 직전 종가 대비 ${d.discount_market_pct != null ? d.discount_market_pct + '%' : '–'}`));
+    kpis.push(k('다음 확인일', nc ? md(nc.date) : '–', nc ? esc(nc.label) : '남은 일정 없음'));
+    // 생애 타임라인: 지난 공시 + 앞으로의 일정
+    const tl = [...(d.filings || []).map(f => ({ date: f.rcept_dt, past: true, f })), ...(d.withdrawn_dt ? [{ date: d.withdrawn_dt, past: true, w: true }] : []),
+      ...(d.schedule || []).map(s => ({ date: s.date, s }))].sort((a, b) => a.date.localeCompare(b.date) || (a.past ? -1 : 1));
+    let nowPut = false;
+    const tlHTML = tl.map(x => {
+      let pre = '';
+      if (!nowPut && x.date > today) { nowPut = true; pre = `<li class="now"><time>${md(today)}</time><div><b>오늘</b></div></li>`; }
+      if (x.f) return pre + `<li class="done"><time>${md(x.date)}<small>${x.date.slice(0, 4)}</small></time><div>${tag(x.f.type, x.f.type === '최초 결정' ? 't-mez' : x.f.type === '가격 조정' ? 't-put' : 't-lock')} ${src(x.f.rcept_no)}<span class="est"> ${esc(x.f.report_nm || '')}</span><ul class="chg">${(x.f.changes || []).map(chgRow).join('')}${(x.f.investor_changes || []).filter(x => x.institution !== null).map(invRow).join('')}${x.f.apply_date ? `<li><span class="k">적용일</span> ${md(x.f.apply_date)}</li>` : ''}</ul></div></li>`;
+      if (x.w) return pre + `<li class="done"><time>${md(x.date)}</time><div>${tag('철회', 't-list')} ${src(d.withdrawn_rcept_no)}</div></li>`;
+      const past = x.date <= today;
+      return pre + `<li class="${past ? 'done' : 'todo'}"><time>${md(x.date)}<small>${x.date.slice(0, 4)}</small></time><div><b>${esc(x.s.label)}</b>${past ? ' <span class="est">지남</span>' : ''}</div></li>`;
+    }).join('') + (nowPut ? '' : `<li class="now"><time>${md(today)}</time><div><b>오늘</b></div></li>`);
+    // 인수자
+    const nth = v => { const prev = invRows.filter(x => x.name === v.name && x.d.corp_name === d.corp_name && x.d.first_rcept_dt < d.first_rcept_dt); return prev.length ? tag(`${prev.length + 1}번째 참여`, 't-put') : tag('이 회사 첫 참여', 't-ipo'); };
+    const ivHTML = mez ? `<section class="band"><h2>기관별 배정</h2><p class="sub">배정 예정은 최초 결정 공시, 최종 공시는 최근 공시 기준, 납입 확인은 납입 근거가 있는 회차만. 비중은 이 회차 발행액 대비. 조합은 조합명으로, 펀드는 운용사별로 합산합니다. 개인 배정은 제외합니다.</p>
+      <div class="scroll"><table class="stack"><thead><tr><th>인수 기관</th><th>유형</th><th class="n">배정 예정(억)</th><th class="n">최종 공시(억)</th><th class="n">납입 확인(억)</th><th class="n">비중</th><th>이력</th></tr></thead><tbody>${iv.map(v => `<tr><td>${institutionLink(v.name)}</td><td>${tag(v.type)}</td><td class="n">${v.amount_first != null ? eok(v.amount_first) : '–'}</td><td class="n">${v.amount != null ? eok(v.amount) : '–'}${v.amount_table != null && v.amount_table !== v.amount ? `<div class="est">표 기재 ${eok(v.amount_table)}</div>` : ''}</td><td class="n">${d.status === '납입 확인' ? eok(v.amount_paid ?? v.amount) : '<span class="est">미확인</span>'}</td><td class="n">${v.share_pct != null ? v.share_pct + '%' : '–'}</td><td>${v.name === unknownManager ? '–' : nth(v)}</td></tr>`).join('') || '<tr><td colspan="7">표시할 기관 없음</td></tr>'}</tbody></table></div>
+      ${dealsF.public_view ? src(d.last_rcept_no, 'DART 원문에서 배정 내역 확인') : `<details id="evBox" data-no="${esc(d.last_rcept_no || '')}"><summary>근거 원문 표 보기 (최근 공시의 대상자별 발행내역)</summary><div id="evBody" class="sub">불러오는 중…</div></details>`}</section>` : '';
+    const cond = mez ? [['회차', d.series || '–'], ['표면/만기이율', d.coupon != null || d.ytm != null ? `${d.coupon ?? '–'}% / ${d.ytm ?? '–'}%` : '–'], ['만기', d.maturity || '–'], ['전환·행사 청구기간', d.conv_start ? `${d.conv_start} ~ ${d.conv_end || ''}` : '–'],
+      ['리픽싱 하한', d.refix_floor ? won(d.refix_floor) + '원' + (d.refix_room_pct != null ? ` (발행가 대비 -${d.refix_room_pct}%)` : '') : '–'], ['풋옵션', (d.puts || []).map(p => `${p.start}~${p.end}${p.pay ? ` (상환 ${p.pay})` : ''}`).join(', ') || '원문에서 찾지 못함'], ['납입일', d.pay_date ? d.pay_date + (d.postpone_count ? ` (최초 ${d.pay_date_first}, 연기 ${d.postpone_count}회)` : '') : '–'], ['납입 확인', payTxt(d)],
+      ...(d.product === 'EB' ? [['교환대상', d.exchange_target?.self ? '자기주식(발행사 주식)' : d.exchange_target?.name ? `${d.exchange_target.name} 주식 (패리티는 이 종목 종가로 계산)` : '확인 필요 (패리티 공란)']] : [])]
+      : [['납입 확인', payTxt(d)], ['방식', d.product + (d.small_offering ? ' · 소액공모' : '')], ['신주 수', won(d.new_shares)], ['모집금액', fv('a', d.offer_amount || d.amount)], ['청약일', d.sub_date || '–'], ['납입일', d.pay_date || '–'], ['청약 직전 종가', d.pre_sub_close ? `${won(d.pre_sub_close)}원 (${d.pre_sub_close_date})` : '–']];
+    const ph = d.price_history?.length ? `<h3>발행가 이력</h3><div class="scroll"><table><thead><tr><th>공시일</th><th>구분</th><th class="n">발행가</th><th class="n">모집금액</th><th>청약일</th></tr></thead><tbody>${d.price_history.map(h => `<tr><td>${esc(h.date)}</td><td>${h.confirmed ? tag('확정', 't-mez') : tag('예정')}</td><td class="n">${won(h.issue_price)}</td><td class="n">${fv('a', h.amount)}</td><td>${md(h.sub_date)}</td></tr>`).join('')}</tbody></table></div><p class="sub">공시상 할인율(회사가 정한 기준가격 대비)과 청약 직전 종가 대비 할인율은 따로 봅니다.</p>` : '';
+    $('life').innerHTML = `<header class="hero"><p class="crumb"><a href="#deals">발행 목록</a> › ${esc(d.group)}</p><div class="ctl"><h1>${stk(d.corp_name, d.stock_code)} ${esc(d.product)}${d.series ? ` ${esc(d.series)}회` : ''}</h1><span>${statusTag(d)} ${d.postpone_count ? tag(`연기 ${d.postpone_count}회`, 't-lock') : ''} ${exTag(d)}</span></div>
+      <p class="lede">${esc(d.market || '')} · 원문 제목 「${esc(d.report_nm || '')}」 · 사이트 분류 ${esc(d.group)} › ${esc(d.product)} ${dart(d.last_rcept_no) ? ' · ' + src(d.last_rcept_no, '최근 공시 원문') : ''}</p></header>
+      <div class="kpis">${kpis.join('')}</div>
+      ${d.flags?.length ? `<p class="note">⚠ ${esc(d.flags.join(', '))}</p>` : ''}
+      <section class="band"><h2>이 회차의 생애</h2><p class="sub">최초 결정부터 정정, 가격 조정, 납입, 권리행사, 만기까지. 위쪽은 지난 공시, 오늘 아래는 앞으로 확인할 날짜.</p><ol class="tl">${tlHTML}</ol></section>
+      ${ivHTML}
+      <section class="band"><h2>발행 조건</h2><dl class="kv">${cond.map(([a, b]) => `<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join('')}</dl>${ph}${d.note ? `<p class="sub">${esc(d.note)}</p>` : ''}</section>`;
+    const eb = $('evBox');
+    if (eb) eb.addEventListener('toggle', async () => {
+      if (!eb.open || eb.dataset.done) return; eb.dataset.done = 1;
+      const e = await evidence(eb.dataset.no), t = e?.tables?.investors;
+      $('evBody').innerHTML = t ? `<div class="scroll"><table class="raw">${t.map((r, i) => `<tr>${r.map(c => i ? `<td>${esc(c)}</td>` : `<th>${esc(c)}</th>`).join('')}</tr>`).join('')}</table></div><p class="sub">접수번호 ${esc(e.rcept_no)} 원문에서 그대로 옮긴 표입니다. 위 표의 값과 다르면 원문이 맞습니다.</p>` : '원문 표를 아직 저장하지 못했습니다 (원문 수집 후 표시).';
+    });
+  }
+
+  /* 인수자·운용사 이력 페이지 */
+  function renderWho(mode, name) {
+    const rows = invRows.filter(v => mode === 'gp' ? v.manager === name : v.name === name).sort((a, b) => b.d.first_rcept_dt.localeCompare(a.d.first_rcept_dt));
+    if (!rows.length) { $('who').innerHTML = `<p class="sub">${esc(name)}의 참여 기록이 없습니다.</p>`; return; }
+    const live = rows.filter(v => v.d.status !== '철회');
+    const r12 = live.filter(v => v.d.first_rcept_dt >= year1);
+    const dealsIn = new Set(rows.map(v => v.deal_id));
+    const corps = {}; rows.forEach(v => (corps[v.d.corp_name] ||= new Set()).add(v.deal_id));
+    const repeat = Object.entries(corps).filter(([, s]) => s.size > 1);
+    const co = {};
+    invRows.filter(v => v.name !== unknownManager && dealsIn.has(v.deal_id) && !(mode === 'gp' ? v.manager === name : v.name === name)).forEach(v => { const key = mode === 'gp' ? (confirmed(v) ? v.manager : v.name) : v.name; const c = co[key] ||= { n: key, deals: new Set(), gp: mode === 'gp' && confirmed(v) }; c.deals.add(v.deal_id); });
+    const coList = Object.values(co).sort((a, b) => b.deals.size - a.deals.size).slice(0, 12);
+    const shares = rows.map(v => v.share_pct).filter(x => x != null);
+    const first = rows[0];
+    const funds = mode === 'gp' ? Object.entries(rows.reduce((m, v) => { const f = m[v.name] ||= { deals: new Set(), amt: 0 }; f.deals.add(v.deal_id); if (v.d.status !== '철회') f.amt += v.amount || 0; return m; }, {})) : [];
+    const k = (lab, v, sub) => `<div class="kpi"><span>${esc(lab)}</span><b>${v}</b>${sub ? `<span>${sub}</span>` : ''}</div>`;
+    const stTxt = d => d.status === '철회' ? tag('철회', 't-list') : d.status === '납입 확인' ? tag('납입 확인', 't-mez') : d.status === '납입 미확인' ? tag('납입 미확인', 't-lock') : tag('납입 전', 't-ipo');
+    $('who').innerHTML = `<header class="hero"><p class="crumb"><a href="#deals">발행 목록</a> › ${mode === 'gp' ? '운용사·GP' : '인수자'}</p><h1>${esc(name)}</h1>
+      <p class="lede">${esc(first.type || '')} · 같은 거래에 참여한 동일 기관의 배정액을 합산합니다.</p></header>
+      <div class="kpis">${k('참여 딜', `${dealsIn.size}건`, `발행사 ${Object.keys(corps).length}곳`)}${k('최근 12개월 납입 확인 인수액', fmtE(r12.filter(v => v.d.status === '납입 확인').reduce((a, v) => a + (v.amount_paid ?? v.amount ?? 0), 0) / 1e8), `공시 기준 ${fmtE(r12.reduce((a, v) => a + (v.amount || 0), 0) / 1e8)} 중 · 발행 당시 금액이며 현재 보유잔액이 아님`)}${k('회차 내 평균 비중', shares.length ? (shares.reduce((a, b) => a + b, 0) / shares.length).toFixed(1) + '%' : '–', '인수액 ÷ 같은 회차 발행액')}${k('같은 발행사 반복', repeat.length ? `${repeat.length}곳` : '없음', repeat.map(([c, s]) => `${c} ${s.size}회`).join(' · '))}</div>
+      ${funds.length ? `<section class="band"><h2>이 운용사의 펀드 ${funds.length}개</h2><div class="scroll"><table class="stack"><thead><tr><th>공시상 인수 명의</th><th class="n">참여 딜</th><th class="n">확인된 인수액(억)</th></tr></thead><tbody>${funds.map(([n, f]) => `<tr><td><a href="#inv/${encodeURIComponent(n)}">${esc(n)}</a></td><td class="n">${f.deals.size}</td><td class="n">${eok(f.amt)}</td></tr>`).join('')}</tbody></table></div></section>` : ''}
+      <section class="band"><h2>참여 이력</h2><p class="sub">'누가 들어오기로 했나'(배정 예정·최종 공시)와 '실제로 얼마를 집행했나'(납입 확인)를 나눠 봅니다. 철회된 딜은 합계에서 뺍니다.</p><div class="scroll"><table class="stack click" id="whoT"><thead><tr><th>최초 공시</th><th>발행사</th><th>상품</th>${mode === 'gp' ? '<th>인수 명의</th>' : ''}<th class="n">배정 예정(억)</th><th class="n">최종 공시(억)</th><th class="n">납입 확인(억)</th><th class="n">비중</th><th>상태</th><th>근거</th></tr></thead><tbody>${rows.map(v => `<tr data-id="${esc(v.deal_id)}"><td>${esc(v.d.first_rcept_dt)}</td><td>${stk(v.d.corp_name, v.d.stock_code)} ${exTag(v.d)}</td><td>${esc(v.d.product)}</td>${mode === 'gp' ? `<td>${esc(v.name)}</td>` : ''}<td class="n">${v.amount_first != null ? eok(v.amount_first) : '–'}</td><td class="n">${eok(v.amount)}</td><td class="n">${v.d.status === '납입 확인' ? eok(v.amount_paid ?? v.amount) : '–'}</td><td class="n">${v.share_pct != null ? v.share_pct + '%' : '–'}</td><td>${stTxt(v.d)}</td><td>${src(v.rcept_no) || '–'}</td></tr>`).join('')}</tbody></table></div></section>
+      <section class="band"><h2>자주 함께 들어온 ${mode === 'gp' ? '운용사·인수자' : '인수자'}</h2><p class="sub">같은 회차에 함께 이름을 올린 횟수.</p><div class="scroll"><table class="stack"><thead><tr><th>이름</th><th class="n">공동 참여</th><th>딜</th></tr></thead><tbody>${coList.map(c => `<tr><td><a href="#${c.gp ? 'gp' : 'inv'}/${encodeURIComponent(c.n)}">${esc(c.n)}</a></td><td class="n">${c.deals.size}회</td><td>${[...c.deals].map(id => byId[id] ? dealLink(byId[id]) : '').join(', ')}</td></tr>`).join('') || '<tr><td colspan="3">함께 들어온 인수자가 없습니다.</td></tr>'}</tbody></table></div></section>`;
+    $('whoT').addEventListener('click', e => { const tr = e.target.closest('tr[data-id]'); if (tr && !e.target.closest('a')) openDetail(tr.dataset.id); });
+  }
+
+  /* 월간 브리프 */
+  function mBrief() {
+    const B = (M.briefs || {})[basis]?.[sel];
+    if (!B) { $('mBrief').innerHTML = ''; return; }
+    const w = basis === 'paid' ? '납입액' : '결정액';
+    const pc = v => v == null ? '<span class="est">–</span>' : pct(v);
+    const sr = Object.entries(B.series).filter(([, s]) => s.cnt || s.prev_amt || s.yoy_amt);
+    const big = sr.find(([n]) => n === '메자닌')?.[1];
+    const ev = [...B.events, ...(issues.timeline || []).filter(t => (t.date || '').slice(0, 7) === sel).map(t => ({ kind: t.category || '이슈', corp: '', text: t.title, link: t.link }))];
+    $('mBrief').innerHTML = `<div class="ctl"><h2>${esc(sel.replace('-', '년 '))}월 브리프</h2><span class="est">${w} 기준 · 숫자와 순위는 자동 계산</span></div>
+      <div class="brief">
+        <div><h3>시장 규모</h3><div class="scroll"><table><thead><tr><th>상품</th><th class="n">${w}</th><th class="n">건수</th><th class="n">전월 대비</th><th class="n">전년 동월 대비</th></tr></thead><tbody>${sr.map(([n, s]) => `<tr><td>${esc(n)}</td><td class="n">${fmtE(s.amt)}</td><td class="n">${s.cnt}${s.unknown_cnt ? ` <span class="est">(+${s.unknown_cnt} 금액 미확인)</span>` : ''}</td><td class="n">${pc(s.mom_pct)}</td><td class="n">${pc(s.yoy_pct)}</td></tr>`).join('') || '<tr><td colspan="5">이 달 거래 없음</td></tr>'}</tbody></table></div></div>
+        <div><h3>거래 집중도 (메자닌)</h3>${big?.cnt ? `<dl class="kv"><div><dt>상위 3건 비중</dt><dd>${big.top3_share != null ? big.top3_share + '%' : '–'}</dd></div><div><dt>건당 중앙값</dt><dd>${fmtE(big.median)}</dd></div><div><dt>최대 딜</dt><dd>${byId[big.largest.id] ? dealLink(byId[big.largest.id], esc(big.largest.corp + ' ' + big.largest.product)) : esc(big.largest.corp)} ${fmtE(big.largest.amt)} (${big.largest.share}%)</dd></div><div><dt>최대 딜 제외</dt><dd>${fmtE(big.ex_largest)}</dd></div></dl>` : '<p class="sub">이 달 메자닌 거래가 없습니다.</p>'}</div>
+        <div><h3>참여자 동향</h3>${B.participants.top.length ? `<ol class="rank">${B.participants.top.map(m => `<li><a href="#inv/${encodeURIComponent(m.manager)}">${esc(m.manager)}</a> <span class="est">${fmtE(m.amt)} · ${m.deals}건</span></li>`).join('')}</ol>` : '<p class="sub">확인된 인수 기관이 없습니다.</p>'}<p class="sub">확인된 인수액 ${fmtE(B.participants.confirmed_total)} 중 운용사 미확인 ${B.participants.unknown_share != null ? B.participants.unknown_share + '%' : '–'}${B.repeat_issuers.length ? ` · 최근 12개월 반복 발행사 ${B.repeat_issuers.map(([c, n]) => `${esc(c)} ${n}회`).join(', ')}` : ''}</p></div>
+        <div><h3>월중 이슈</h3><ul class="news">${ev.map(e => `<li>${tag(e.kind, 't-lock')} ${e.id && byId[e.id] ? dealLink(byId[e.id]) : esc(e.corp)} <span class="est">${e.link ? link(e.text, e.link) : esc(e.text)}</span></li>`).join('') || '<li class="sub">반복 연기·철회·인수자 교체가 없었습니다.</li>'}</ul></div>
+      </div>
+      <h3>문장 초안</h3><p class="sub">확인된 숫자로만 쓴 초안입니다. 원인 해석(예: 투자심리 회복)은 근거를 확인한 뒤 직접 덧붙이세요.</p>
+      <ol class="draft" id="draft">${B.sentences.map(s => `<li>${esc(s)}</li>`).join('') || '<li class="sub">이 달은 쓸 숫자가 없습니다.</li>'}</ol>
+      ${B.sentences.length ? '<button class="copy" id="copyDraft" type="button">초안 복사</button>' : ''}`;
+    $('copyDraft')?.addEventListener('click', async e => { const t = B.sentences.join('\n'); try { await navigator.clipboard.writeText(t); e.target.textContent = '복사했습니다'; } catch { const r = document.createRange(); r.selectNodeContents($('draft')); const s = getSelection(); s.removeAllRanges(); s.addRange(r); e.target.textContent = '선택했습니다. Ctrl+C로 복사'; } });
+  }
+
+  /* 공모주 탭 */
+  const subRows = (ipo.subscriptions || []).slice().sort((a, b) => b.start.localeCompare(a.start));
+  $('subs').tBodies[0].innerHTML = subRows.map(x => `<tr><td>${stk(x.name, x.stock_code)} ${x.start <= today && today <= x.end ? tag('청약 중', 't-list') : ''}${x.spac ? tag('스팩') : ''}</td><td>${md(x.start)}~${md(x.end)}</td><td class="n">${won(x.band_low)}~${won(x.band_high)}</td><td class="n">${won(x.final_price)}</td><td class="n">${x.retail_ratio != null ? x.retail_ratio.toLocaleString('ko-KR') + ':1' : '–'}</td><td>${esc(x.underwriters)}</td></tr>`).join('');
+  $('fc').tBodies[0].innerHTML = (ipo.forecasts || []).map(f => { const cls = f.final_price >= f.band_high ? 'up' : f.final_price < f.band_low ? 'dn' : ''; const bp = bandPos(f); return `<tr><td>${stk(f.name, f.stock_code)}</td><td>${md(f.date)}</td><td class="n ${cls}">${won(f.final_price)}</td><td>${bp ? `<span class="${bp[1]}">${bp[0]}</span>` : '–'}</td><td class="n">${f.amount_mil != null ? (f.amount_mil / 100).toFixed(0) : '–'}</td><td class="n">${f.inst_ratio != null ? Math.round(f.inst_ratio).toLocaleString('ko-KR') + ':1' : '–'}</td><td class="n">${f.lockup_pct != null ? f.lockup_pct + '%' : '–'}</td></tr>`; }).join('');
+  $('ls').tBodies[0].innerHTML = (ipo.listings || []).map(l => { const f = fcBy[l.name] || {}; return `<tr><td>${stk(l.name, l.stock_code)} ${l.date > today ? tag('예정') : ''}</td><td>${md(l.date)}</td><td class="n">${won(l.offer)}</td><td class="n">${f.inst_ratio != null ? Math.round(f.inst_ratio).toLocaleString('ko-KR') + ':1' : '–'}</td><td class="n">${f.lockup_pct != null ? f.lockup_pct + '%' : '–'}</td><td class="n">${pct(FD[l.name]?.open_vs_offer_pct ?? l.open_vs_offer_pct)}</td><td class="n">${pct(FD[l.name]?.close_vs_offer_pct)}</td><td class="n">${pct(l.vs_offer_pct ?? curVsOffer(l))}</td></tr>`; }).join('');
+  const dumb = $('chart'), pts = (ipo.listings || []).filter(l => l.open_vs_offer_pct != null || l.vs_offer_pct != null);
+  dumb.parentElement.style.minHeight = Math.max(300, pts.length * 26 + 50) + 'px';
+  const drawDumb = () => {
+    const W = dumb.clientWidth, H = dumb.clientHeight; if (!W) return; const nar = W < 520, L = nar ? 92 : 150, R = 16, T = 24, B = 12;
+    const vals = pts.flatMap(p => [p.open_vs_offer_pct, p.vs_offer_pct]).filter(v => v != null);
+    const lo = Math.min(-80, Math.floor(Math.min(...vals) / 20) * 20), hi = Math.max(40, Math.ceil(Math.max(...vals) / 20) * 20);
+    const x = v => L + (v - lo) / (hi - lo) * (W - L - R), rh = (H - T - B) / pts.length, y = i => T + rh * i + rh / 2;
+    let g = ''; for (let t = lo; t <= hi; t += nar ? 40 : 20) g += `<line x1="${x(t)}" x2="${x(t)}" y1="${T-6}" y2="${H-B}" stroke="${t === 0 ? 'var(--mute)' : 'var(--rule)'}" stroke-width="${t === 0 ? 1.5 : 1}"/><text x="${x(t)}" y="${T-10}" text-anchor="middle" font-size="12" fill="var(--mute)">${t > 0 ? '+' : ''}${t}%</text>`;
+    g += pts.map((p, i) => { const o = p.open_vs_offer_pct, c = p.vs_offer_pct, col = c == null ? 'var(--mute)' : c >= 0 ? 'var(--up)' : 'var(--dn)', nm = nar && p.name.length > 6 ? p.name.slice(0, 6) + '…' : p.name;
+      return `<text x="${L-10}" y="${y(i)+4}" text-anchor="end" font-size="13" fill="var(--ink)">${esc(nm)}</text>` + (o != null && c != null ? `<line x1="${x(o)}" x2="${x(c)}" y1="${y(i)}" y2="${y(i)}" stroke="${col}" stroke-width="2" opacity=".45"/>` : '') + (o != null ? `<circle cx="${x(o)}" cy="${y(i)}" r="5" fill="var(--card)" stroke="var(--mute)" stroke-width="2"><title>${esc(p.name)} 시초가 ${o}%</title></circle>` : '') + (c != null ? `<circle cx="${x(c)}" cy="${y(i)}" r="6" fill="${col}"><title>${esc(p.name)} 현재가 ${c}%</title></circle>` : ''); }).join('');
+    dumb.innerHTML = g;
+  };
+  const sc = $('scatter'), sp = (ipo.listings || []).map(l => ({ ...l, f: fcBy[l.name] })).filter(p => p.f && p.f.lockup_pct != null && p.open_vs_offer_pct != null && !/스팩/.test(p.name));
+  const drawSc = () => {
+    const W = sc.clientWidth, H = sc.clientHeight; if (!W || !sp.length) return; const L = 48, R = 20, T = 16, B = 36;
+    const xm = Math.max(10, Math.ceil(Math.max(...sp.map(p => p.f.lockup_pct)) / 5) * 5), ys = sp.map(p => p.open_vs_offer_pct);
+    const y0 = Math.min(-40, Math.floor(Math.min(...ys) / 40) * 40), y1 = Math.max(40, Math.ceil(Math.max(...ys) / 40) * 40);
+    const x = v => L + v / xm * (W - L - R), y = v => T + (y1 - v) / (y1 - y0) * (H - T - B), rmax = Math.max(...sp.map(p => p.f.inst_ratio || 1));
+    let g = ''; for (let t = y0; t <= y1; t += 40) g += `<line x1="${L}" x2="${W-R}" y1="${y(t)}" y2="${y(t)}" stroke="${t === 0 ? 'var(--mute)' : 'var(--rule)'}"/><text x="${L-8}" y="${y(t)+4}" text-anchor="end" font-size="12" fill="var(--mute)">${t > 0 ? '+' : ''}${t}%</text>`;
+    for (let t = 0; t <= xm; t += 5) g += `<text x="${x(t)}" y="${H-12}" text-anchor="middle" font-size="12" fill="var(--mute)">${t}%</text>`;
+    const boxes = [], free = (bx, by, bw) => { if (boxes.some(b => bx < b[0] + b[2] && b[0] < bx + bw && Math.abs(by - b[1]) < 15)) return false; boxes.push([bx, by, bw]); return true; };
+    g += [...sp].sort((a, b) => (b.f.inst_ratio || 0) - (a.f.inst_ratio || 0)).map(p => { const v = p.open_vs_offer_pct, r = 4 + 8 * Math.sqrt((p.f.inst_ratio || 1) / rmax), cx = x(p.f.lockup_pct), cy = y(v), right = cx > W * .7, tw = p.name.length * 12, tx = right ? cx - r - 4 - tw : cx + r + 4;
+      return `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${v >= 0 ? 'var(--up)' : 'var(--dn)'}" opacity=".75"><title>${esc(p.name)} 확약 ${p.f.lockup_pct}% · 시초 ${v}% · 기관 ${p.f.inst_ratio}:1</title></circle>` + (W > 520 && free(tx, cy, tw) ? `<text x="${right ? cx - r - 4 : cx + r + 4}" y="${cy + 4}" text-anchor="${right ? 'end' : 'start'}" font-size="12" fill="var(--ink)">${esc(p.name)}</text>` : ''); }).join('');
+    sc.innerHTML = g;
+  };
+  const roI = new ResizeObserver(() => { drawDumb(); drawSc(); }); roI.observe(dumb); roI.observe(sc);
+
+  /* ---------- 캘린더 ---------- */
+  const types = ['전체', ...new Set(ev.filter(e => !e[5]).map(e => e[1]))];
+  $('evSel').innerHTML = types.map((t, i) => `<button data-e="${esc(t)}" aria-pressed="${i === 0}">${esc(t)}</button>`).join('');
+  let evType = '전체';
+  const showEv = t => { evType = t; const est = $('estChk').checked; $('events').innerHTML = evHTML(ev.filter(e => (!e[5] || est) && (t === '전체' || e[1] === t || (t === '확약 해제' && e[1] === '확약 해제(추정)'))), 60); };
+  onPick($('evSel'), 'e', showEv); showEv('전체');
+  $('estChk').addEventListener('change', () => showEv(evType));
+
+  /* ---------- 월간 동향 ---------- */
+  const rows = M.rows || [], byM = Object.fromEntries(rows.map(r => [r.month, r]));
+  let basis = 'decided', series = '메자닌', sel = rows.length ? rows[rows.length - 1].month : null;
+  pressed($('mBasis'), 'b', basis);
+  const cell = (r, b, k) => (r?.[b === 'ipo' ? 'ipo' : b] || {})[k] || { amt: 0, cnt: 0 };
+  const val = (r, s) => s === 'IPO' ? cell(r, 'ipo', 'IPO') : s === 'ECM' ? { amt: cell(r, basis, '메자닌').amt + cell(r, basis, '유상증자').amt, cnt: cell(r, basis, '메자닌').cnt + cell(r, basis, '유상증자').cnt, unk: (cell(r, basis, '메자닌').unk || 0) + (cell(r, basis, '유상증자').unk || 0) } : cell(r, basis, s);
+  $('mSel').innerHTML = [...rows].reverse().map(r => `<option value="${esc(r.month)}">${esc(r.month.replace('-', '년 '))}월</option>`).join('') || '<option>데이터 없음</option>';
+  const ruleList = [['발행 실적', '납입이 확인된 거래만 셉니다(증권발행실적보고서, 전환·신주인수·교환청구권 행사 공시, 수동 확인). 납입예정일이 지났지만 근거가 없는 거래는 실적에 넣지 않고 "납입 미확인"으로 따로 보여 줍니다. 납입이 연기되면 바뀐 달로 이동, 철회 제외.'], ['발행 결정', '최초 결정일 기준, 최초 결정 금액. 오래전에 결정된 회차의 정정공시는 새 결정으로 세지 않고 원래 결정일로 돌립니다(이사회결의일·원문의 최초제출일). 금액을 모르는 거래는 건수에만 들어가고 "금액 미확인"으로 표시합니다. 나중에 철회돼도 결정 사실은 그 달에 남습니다.'], ['IPO', '상장일 기준, 신주모집과 구주매출을 합친 총공모액. 리츠 제외, 스팩 포함.'], ['공통', '상장사만, 대형 딜도 빼지 않은 전체 금액(최대 딜 비중은 브리프에서 확인), 같은 거래의 정정공시는 한 건. 제3자배정 RCPS·CPS는 메자닌에만, 제3자배정 보통주 유상증자는 제외, 소액공모는 유상증자 안에서 따로 표시.'], ['진행 중인 달', '이번 달은 1일부터 오늘까지 누적이며, 전월 같은 기간과 비교합니다.']];
+  $('rules').innerHTML = ruleList.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('');
+  const delta = (a, b) => b == null ? '<span class="est">비교 데이터 없음</span>' : `<span class="${a - b >= 0 ? 'up' : 'dn'}">${a - b >= 0 ? '+' : ''}${Math.round(a - b).toLocaleString('ko-KR')}억${b ? ` (${a - b >= 0 ? '+' : ''}${((a - b) / b * 100).toFixed(1)}%)` : ''}</span>`;
+  function mTiles() {
+    if (!sel || !byM[sel]) { $('mTiles').innerHTML = ''; return; }
+    const r = byM[sel], cur = sel === mtd.current_month;
+    const pm = byM[shiftM(sel, -1)], py = byM[shiftM(sel, -12)];
+    const mt = b => mtd[b] || {};
+    const items = [['메자닌', '메자닌'], ['유상증자', '유상증자'], ['ECM 합계 (IPO 제외)', 'ECM'], ['IPO 상장', 'IPO']].map(([lab, s]) => {
+      const v = val(r, s);
+      let comp;
+      if (cur) { const b = s === 'IPO' ? 'ipo' : basis; const pv = s === 'ECM' ? ((mt(b).previous?.['메자닌']?.amt || 0) + (mt(b).previous?.['유상증자']?.amt || 0)) : (mt(b).previous?.[s === 'IPO' ? 'IPO' : s]?.amt || 0); comp = `<small>전월 1~${mtd.day}일 대비 ${delta(v.amt, pv)}</small>`; }
+      else comp = `<small>전월 대비 ${delta(v.amt, pm ? val(pm, s).amt : null)}</small>`;
+      const yoy = `<small>전년 동월 대비 ${py ? delta(v.amt, val(py, s).amt) : '<span class="est">비교 데이터 없음</span>'}</small>`;
+      const parts = s === '메자닌' ? ['CB', 'BW', 'EB', 'RCPS', 'CPS'].map(k => [k, cell(r, basis, k).amt]).filter(x => x[1]) : s === '유상증자' ? [['소액공모', cell(r, basis, '소액공모').amt]].filter(x => x[1]) : [];
+      const pd = basis === 'paid' && (s === '메자닌' || s === '유상증자') ? cell(r, 'pending', s) : null;
+      return `<div><span>${esc(lab)} · ${v.cnt}건</span><b>${fmtE(v.amt)}</b>${comp}${yoy}${v.unk ? `<small class="warn">금액 미확인 ${v.unk}건 포함 · 실제 합계는 더 클 수 있음</small>` : ''}${pd?.cnt ? `<small class="warn">납입 미확인 ${pd.cnt}건 ${fmtE(pd.amt)} 별도</small>` : ''}${parts.length ? `<small class="est">${parts.map(([k, a]) => `${k} ${fmtE(a)}`).join(' · ')}</small>` : ''}</div>`;
+    }).join('');
+    $('mTiles').innerHTML = items;
+    $('mBasisNote').textContent = `${sel.replace('-', '년 ')}월${cur ? ` 1~${mtd.day}일 누적` : ''} · ${basis === 'paid' ? '발행 실적, 납입일 기준' : '발행 결정, 최초 결정일 기준'} · 데이터 시작 ${M.coverage_from || '–'}${M.outside?.cnt ? ` · 데이터 시작 전에 결정된 기존 회차 정정 ${M.outside.cnt}건은 결정 집계에서 뺌` : ''}${mo.sample ? ' · 지금은 샘플 거래만 있어 숫자가 작습니다' : ''}`;
+  }
+  const ms = $('mchart');
+  function drawM() {
+    const W = ms.clientWidth, H = ms.clientHeight; if (!W) return;
+    if (!rows.length) { ms.innerHTML = ''; $('mEmpty').textContent = '공식 시계열이 아직 없습니다. GitHub Actions에서 과거 데이터 백필을 실행하세요.'; return; }
+    $('mEmpty').textContent = rows.length < 6 ? `공식 시계열은 ${M.coverage_from}부터 있습니다(그 이전은 데이터 없음, 이후 빈 달은 실제 0건). 과거 데이터 백필을 실행하면 3년치가 채워집니다.` : `${M.coverage_from} 이전은 데이터 없음, 이후 빈 달은 실제 0건입니다.`;
+    const L = 52, R = 36, T = 20, B = 28, pts = rows.map(r => ({ r, v: val(r, series) }));
+    const amax = Math.max(100, ...pts.map(p => p.v.amt)), cmax = Math.max(5, ...pts.map(p => p.v.cnt));
+    const steps = [50, 100, 200, 500, 1000, 2000, 5000, 10000, 20000], st = steps.find(s => amax / s <= 5) || 20000, atop = Math.ceil(amax / st) * st, ctop = Math.ceil(cmax / 5) * 5;
+    const bw = (W - L - R) / pts.length, x = i => L + bw * i + bw / 2, ya = a => T + (1 - a / atop) * (H - T - B), yc = c => T + (1 - c / ctop) * (H - T - B);
+    let g = '';
+    for (let a = 0; a <= atop; a += st) g += `<line x1="${L}" x2="${W-R}" y1="${ya(a)}" y2="${ya(a)}" stroke="var(--rule)"/><text x="${L-6}" y="${ya(a)+4}" text-anchor="end" font-size="11" fill="var(--mute)">${a >= 10000 ? a / 10000 + '조' : a.toLocaleString('ko-KR')}</text>`;
+    for (let c = 0; c <= ctop; c += ctop / 5) g += `<text x="${W-R+6}" y="${yc(c)+4}" font-size="11" fill="var(--mute)">${Math.round(c)}</text>`;
+    g += pts.map((p, i) => `<rect class="hit" data-m="${esc(p.r.month)}" x="${x(i) - bw / 2}" y="${T}" width="${bw}" height="${H - T - B}" fill="transparent"/><rect pointer-events="none" x="${x(i) - Math.min(bw * .32, 18)}" y="${ya(p.v.amt)}" width="${Math.min(bw * .64, 36)}" height="${Math.max(0, ya(0) - ya(p.v.amt))}" rx="3" fill="${p.r.month === sel ? 'var(--ink)' : 'var(--acc)'}"><title>${esc(p.r.month)} ${fmtE(p.v.amt)} · ${p.v.cnt}건</title></rect>`).join('');
+    if (pts.length > 1) g += `<polyline pointer-events="none" fill="none" stroke="var(--up)" stroke-width="2" points="${pts.map((p, i) => `${x(i)},${yc(p.v.cnt)}`).join(' ')}"/>`;
+    g += pts.map((p, i) => `<circle pointer-events="none" cx="${x(i)}" cy="${yc(p.v.cnt)}" r="${p.r.month === sel ? 4.5 : 3}" fill="var(--up)"/>`).join('');
+    const every = Math.max(1, Math.ceil(pts.length / (W < 520 ? 6 : 12)));
+    g += pts.map((p, i) => (pts.length - 1 - i) % every === 0 ? `<text x="${x(i)}" y="${H-8}" text-anchor="middle" font-size="11" fill="var(--mute)">${p.r.month.slice(2).replace('-', '.')}</text>` : '').join('');
+    ms.innerHTML = g;
+  }
+  function mDeals() {
+    if (!sel) { $('mDeals').innerHTML = ''; return; }
+    const inMonth = d => { if (basis === 'decided') return (decDt(d) || '').slice(0, 7) === sel; return d.status === '납입 확인' && (d.pay_date || '').slice(0, 7) === sel; };
+    let list;
+    if (series === 'IPO') {
+      const L2 = (ipo.listings || []).filter(l => l.date.slice(0, 7) === sel && l.date <= today);
+      $('mDeals').innerHTML = `<h2>${esc(sel.replace('-', '년 '))}월 IPO 상장 ${L2.length}건</h2><div class="scroll"><table class="stack"><thead><tr><th>종목</th><th>상장일</th><th class="n">공모가</th><th class="n">총공모액(억)</th></tr></thead><tbody>${L2.map(l => `<tr><td>${stk(l.name, l.stock_code)} ${/스팩/.test(l.name) ? tag('스팩') : ''}</td><td>${md(l.date)}</td><td class="n">${won(l.offer)}</td><td class="n">${fcBy[l.name]?.amount_mil != null ? (fcBy[l.name].amount_mil / 100).toFixed(0) : '–'}</td></tr>`).join('') || '<tr><td colspan="4">없음</td></tr>'}</tbody></table></div>`;
+      return;
+    }
+    list = deals.filter(d => inMonth(d) && (series === 'ECM' || d.group === series));
+    const pend = basis === 'paid' ? deals.filter(d => d.status === '납입 미확인' && (d.pay_date || '').slice(0, 7) === sel && (series === 'ECM' || d.group === series)) : [];
+    const amt = d => basis === 'decided' ? (d.amount_first ?? d.amount) : (d.paid_confirmed?.amount ?? d.amount);
+    $('mDeals').innerHTML = `<h2>${esc(sel.replace('-', '년 '))}월 ${esc(series === 'ECM' ? 'ECM' : series)} 구성 거래 ${list.length}건 · ${fmtE(list.reduce((a, d) => a + (amt(d) || 0), 0) / 1e8)}</h2><p class="sub">${basis === 'paid' ? '납입 확인 거래, 납입일 기준' : '최초 결정일 기준, 최초 결정 금액'}. 행을 누르면 상세로 이동.</p><div class="scroll"><table class="stack click" id="mDealT"><thead><tr><th>회사</th><th>상품</th><th class="n">금액(억)</th><th>${basis === 'paid' ? '최초 공시' : '결정일'}</th><th>납입일</th><th>상태</th></tr></thead><tbody>${list.map(d => `<tr data-id="${esc(d.id)}"><td>${stk(d.corp_name, d.stock_code)}</td><td>${esc(d.product)}${d.small_offering ? ' ' + tag('소액공모', 't-lock') : ''}</td><td class="n">${eok(amt(d))}${amt(d) ? '' : ' <span class="est">금액 미확인</span>'}</td><td>${md(basis === 'paid' ? d.first_rcept_dt : decDt(d))}</td><td>${md(d.pay_date)}${d.postponed ? ' ' + tag('연기', 't-lock') : ''}</td><td>${statusTag(d)}</td></tr>`).join('') || '<tr><td colspan="6">이 달 거래가 없습니다.</td></tr>'}</tbody></table></div>${pend.length ? `<p class="note">납입 미확인 ${pend.length}건 ${fmtE(pend.reduce((a, d) => a + (d.amount || 0), 0) / 1e8)}은 실적에서 뺐습니다: ${pend.map(d => dealLink(d)).join(', ')}</p>` : ''}`;
+    $('mDealT').addEventListener('click', e => { const tr = e.target.closest('tr[data-id]'); if (tr && !e.target.closest('a')) openDetail(tr.dataset.id); });
+  }
+  const mUpdate = () => { mTiles(); drawM(); mDeals(); mBrief(); };
+  $('mSel').addEventListener('change', e => { sel = e.target.value; mUpdate(); });
+  onPick($('mBasis'), 'b', v => { basis = v; mUpdate(); });
+  onPick($('mSeries'), 's', v => { series = v; drawM(); mDeals(); });
+  ms.addEventListener('click', e => { const h = e.target.closest('.hit'); if (h) { sel = h.dataset.m; $('mSel').value = sel; mUpdate(); $('mDeals').scrollIntoView({ block: 'nearest' }); } });
+  const roM = new ResizeObserver(drawM); roM.observe(ms);
+  mUpdate();
+
+  // 참고 시계열 (브리프)
+  const ref = mo.reference || {}, rr = ref.rows || [];
+  let rs = 'bond';
+  $('refNote').textContent = '공식 시계열과 섞지 않는 참고 자료입니다. 표의 정확한 수치가 있는 달(진하게)과 차트 막대 높이로 읽은 근사치(흐리게)가 섞여 있습니다.';
+  $('refNotes').innerHTML = (ref.notes || []).map(n => `<li>${esc(n)}</li>`).join('');
+  const rc = $('refchart');
+  const drawRef = () => {
+    const W = rc.clientWidth, H = rc.clientHeight; if (!W || !rr.length) return;
+    const L = 52, R = 36, T = 20, B = 28, A = r => r[rs + '_amt'] || 0, C = r => r[rs + '_cnt'] || 0;
+    const amax = Math.max(...rr.map(A)), cmax = Math.max(...rr.map(C)), st = amax > 20000 ? 10000 : 5000, atop = Math.ceil(amax / st) * st, ctop = Math.ceil(cmax / 10) * 10;
+    const bw = (W - L - R) / rr.length, x = i => L + bw * i + bw / 2, ya = a => T + (1 - a / atop) * (H - T - B), yc = c => T + (1 - c / ctop) * (H - T - B);
+    let g = ''; for (let a = 0; a <= atop; a += st) g += `<line x1="${L}" x2="${W-R}" y1="${ya(a)}" y2="${ya(a)}" stroke="var(--rule)"/><text x="${L-6}" y="${ya(a)+4}" text-anchor="end" font-size="11" fill="var(--mute)">${a >= 10000 ? a / 10000 + '조' : a.toLocaleString('ko-KR')}</text>`;
+    g += rr.map((r, i) => `<rect x="${x(i) - bw * .32}" y="${ya(A(r))}" width="${bw * .64}" height="${Math.max(0, ya(0) - ya(A(r)))}" rx="2" fill="var(--mute)" opacity="${r.source === 'brief' ? .9 : .35}"><title>${esc(r.month)} ${fmtE(A(r))} · ${C(r)}건${r.source === 'brief' ? '' : ' (근사치)'}</title></rect>`).join('');
+    g += `<polyline fill="none" stroke="var(--up)" stroke-width="1.5" points="${rr.map((r, i) => `${x(i)},${yc(C(r))}`).join(' ')}"/>`;
+    g += rr.map((r, i) => (rr.length - 1 - i) % (W < 520 ? 6 : 3) === 0 ? `<text x="${x(i)}" y="${H-8}" text-anchor="middle" font-size="11" fill="var(--mute)">${r.month.slice(2).replace('-', '.')}</text>` : '').join('');
+    rc.innerHTML = g;
+  };
+  onPick($('refSeries'), 's', v => { rs = v; drawRef(); });
+  const roR = new ResizeObserver(drawRef); roR.observe(rc);
+
+  // 이슈
+  const items = [...(issues.timeline || []).map(t => ({ ...t, pinned: true })), ...(news.items || [])].sort((a, b) => b.date.localeCompare(a.date));
+  const tagOf = { '메자닌': 't-mez', '유상증자': 't-lock', '공모주': 't-list', '제도': 't-ipo' };
+  $('isSel').innerHTML = ['전체', ...new Set(items.map(i => i.category))].map((c, i) => `<button data-c="${esc(c)}" aria-pressed="${i === 0}">${esc(c)}</button>`).join('');
+  const showIs = c => { $('issues').innerHTML = items.filter(i => c === '전체' || i.category === c).slice(0, 25).map(i => `<li>${tag(i.category, tagOf[i.category])} <span class="est">${esc(i.date)} · ${esc(i.source || '')}${i.pinned ? ' · 주요 이슈' : ''}</span><br>${link(i.title, i.link)}${i.body ? `<p>${esc(i.body)}</p>` : ''}</li>`).join('') || '<li class="sub">이슈가 없습니다.</li>'; };
+  onPick($('isSel'), 'c', showIs); showIs('전체');
+
+  $('updated').textContent = `데이터: 공모주 ${String(ipo.updated || '').slice(0, 16).replace('T', ' ')} · 거래 ${String(dealsF.updated || '').slice(0, 16).replace('T', ' ')} · 범위 ${dealsF.scope || ''}`;
+
+  /* ---------- 화면 전환 ---------- */
+  const views = ['home', 'deals', 'calendar', 'monthly', 'deal', 'who'];
+  const route = () => {
+    const [h, arg] = location.hash.slice(1).split('/').map((x, i) => i ? decodeURIComponent(x) : x);
+    if (popup.sync(h === 'peek' ? arg : null)) return;
+    const v = h === 'deal' ? 'deal' : (h === 'inv' || h === 'gp') ? 'who' : views.includes(h) ? h : 'home';
+    if (v === 'deal') renderLife(arg);
+    if (v === 'who') renderWho(h, arg);
+    views.forEach(k => { $('v-' + k).hidden = k !== v; });
+    const tabV = v === 'deal' || v === 'who' ? 'deals' : v;
+    document.querySelectorAll('.tabs a').forEach(a => a.setAttribute('aria-current', a.dataset.v === tabV ? 'page' : 'false'));
+    if (v === 'deal' || v === 'who') scrollTo(0, 0);
+    requestAnimationFrame(() => { drawDumb(); drawSc(); drawM(); drawRef(); });
+  };
+  window.addEventListener('hashchange', route);
+  route();
+}
+
+Promise.all(['ipo', 'deals', 'investors', 'monthly', 'issues', 'news', 'status', 'prices', 'lockups', 'ipo_firstday'].map(load)).then(start)
+  .catch(e => { $('headline').textContent = '데이터를 읽지 못했습니다'; $('lede').textContent = String(e); });
+}
+</script>
+</body>
+</html>

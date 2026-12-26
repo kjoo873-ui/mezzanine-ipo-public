@@ -1,0 +1,9 @@
+__pycache__/
+.env*
+.dev.vars*
+/dist/
+/.wrangler/
+/state/*
+!/state/telegram_sent.json
+!/state/ipo_filings.json
+/site/data/evidence/

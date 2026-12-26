@@ -1,0 +1,6 @@
+{
+  "name": "mezzanine-ipo-site",
+  "compatibility_date": "2026-01-01",
+  "build": { "command": "node scripts/build-site.mjs" },
+  "assets": { "directory": "./dist" }
+}
