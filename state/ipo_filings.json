@@ -5420,6 +5420,24 @@
     "start": "2027-01-25",
     "underwriters": "NH투자증권,유진투자증권,BNK투자증권"
    }
+  },
+  "20261228000244": {
+   "corp_code": "01182790",
+   "corp_name": "범한메카텍",
+   "ipo": true,
+   "kind": "amend",
+   "rcept_dt": "2026-12-28",
+   "report_nm": "[기재정정]증권신고서(지분증권)",
+   "seen_at": "2026-12-28T18:54:26+09:00",
+   "values": {
+    "band_high": 28000.0,
+    "band_low": 22800.0,
+    "end": "2027-01-26",
+    "forecast_end": "2027-01-20",
+    "forecast_start": "2027-01-14",
+    "start": "2027-01-25",
+    "underwriters": "NH투자증권,유진투자증권,BNK투자증권"
+   }
   }
  }
 }
